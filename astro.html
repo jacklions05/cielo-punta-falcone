@@ -674,7 +674,11 @@ async function apriFile(files){let n=0,prima=null;
   ST.file={path:prima.path,sha:''};ST.fatta=!!f.fatta;ST.nick=f.nickname||ST.nick;ST.opz={morto:f.morto,scarto:f.scarto,sqm:f.sqm,snr:f.snr,inizio:f.inizio};
   ST.piano={TDIG:f.piano.TDIG.map(x=>({...x,righe:x.righe.map(r=>({...r}))})),GSO:f.piano.GSO.map(x=>({...x,righe:x.righe.map(r=>({...r}))}))};
   opzUI();ridisegnaSeq();mostraSerate();aggiornaVis();disegnaAtlante();disegnaProgetti();$('stato').textContent=n>1?`Aperte ${n} serate: quella del ${f.data} è nella sequenza, tutte contano nei progetti.`:'Serata aperta dal file.'}
-function scarica(){const f=fileSerata(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(f,null,2)],{type:'application/json'}));a.download=`serata_${f.data}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
+/* dentro claude.ai i link di download non funzionano: si passa dalla capacità «downloads» dell'artifact (chiede conferma a chi guarda); fuori, link normale */
+const DL=(()=>{try{return window.claude&&window.claude.use?window.claude.use('downloads'):Promise.resolve(null)}catch(e){return Promise.resolve(null)}})();
+async function scarica(){const f=fileSerata(),testo=JSON.stringify(f,null,2),nome=`serata_${f.data}.json`;let dl=null;try{dl=await DL}catch(e){}
+  if(dl){try{await dl.save({filename:nome,data:testo});return true}catch(e){const c=e&&e.code;if(c==='declined'){toast('File non salvato');return false}if(c==='rate_limited'){toast('Aspetta un attimo e riprova');return false}if(c==='host_unavailable'){toast('Qui non si possono salvare file: apri la pagina dal browser o dal computer');return false}}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([testo],{type:'application/json'}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3);return true}
 
 /* ---------- guida passo passo: evidenzia un pezzo della pagina alla volta e spiega cosa toccare ---------- */
 const GUIDA=[
