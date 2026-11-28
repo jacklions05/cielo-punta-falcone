@@ -2089,7 +2089,7 @@ function puntoInVista(altMin=14){const s=Math.min(state.fov,140);return hor(stat
    un tappeto di musica lenta e un solo canale per gli effetti: un effetto nuovo prende il posto del precedente
    solo se è più importante, così non si sovrappongono mai due motivetti */
 const AU={on:false,c:null,k:-1,busy:0,pri:0,cur:null};
-try{AU.want=localStorage.getItem('pf-suoni')==='1';AU.effetti=localStorage.getItem('pf-effetti')!=='0'}catch(e){AU.effetti=true}
+AU.want=true;try{AU.want=localStorage.getItem('pf-suoni')!=='0';AU.effetti=localStorage.getItem('pf-effetti')!=='0'}catch(e){AU.effetti=true}
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function auInit(){if(AU.c)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;const c=AU.c=new C();
   AU.out=c.createGain();AU.out.gain.value=.8;AU.out.connect(c.destination);
@@ -2685,7 +2685,7 @@ function select(id,keep){
   if($('pTransit'))$('pTransit').onclick=()=>{setFromT(tNow()+transitShift(o)*3600000);redraw();requestAnimationFrame(()=>{draw();const [az,al]=altaz(vecOf(o));flyTo(az,Math.max(5,al),Math.min(state.fov,110))})};
   if($('pCenter'))$('pCenter').onclick=()=>puntaA(o);
   fotos.forEach((f,i)=>lazyPreview(f,o,$('th'+i)));
-  if(keep)p.scrollTop=sc;else{p.scrollTop=0;if($('catInfo'))$('catInfo').hidden=true;p.classList.remove('nuova');void p.offsetWidth;p.classList.add('nuova')}
+  if(keep)p.scrollTop=sc;else{p.scrollTop=0;{const ci=$('catInfo');if(ci&&ci.open){ci.close?ci.close():ci.removeAttribute('open')}}p.classList.remove('nuova');void p.offsetWidth;p.classList.add('nuova')}
   redraw();
 }
 function refreshPanelFacts(){
@@ -3332,7 +3332,9 @@ suoniUI();$('bSuoni').addEventListener('click',suoniUI);
 $('suFx').onchange=e=>{effetti(e.target.checked);if(e.target.checked&&!AU.on)suoni(true);suoniUI()};
 document.querySelectorAll('[name=suMus]').forEach(r=>r.onchange=()=>{sceltaMusica(r.value);suoniUI()});
 document.querySelectorAll('[name=suModo]').forEach(r=>r.onchange=()=>{AU.modo=r.value;try{localStorage.setItem('pf-modo',r.value)}catch(e){}});
-if(AU.want)document.addEventListener('pointerdown',()=>{if(!AU.on)suoni(true)},{once:true}); // il browser vuole un tocco prima di suonare
+/* la musica parte da sola al primo tocco o tasto (il browser non lascia suonare prima); chi sceglie «Muto» la ritrova spenta */
+if(AU.want){const primo=e=>{document.removeEventListener('pointerdown',primo,true);document.removeEventListener('keydown',primo,true);if(!AU.on&&AU.want&&!(e.target&&e.target.closest&&e.target.closest('#bSuoni')))suoni(true)};
+  document.addEventListener('pointerdown',primo,true);document.addEventListener('keydown',primo,true)}
 document.addEventListener('visibilitychange',()=>{if(AU.c&&AU.on){document.hidden?AU.c.suspend():AU.c.resume()}});
 $('bMenu').onclick=()=>apriMenu(menu==='tools'?null:'tools');
 const telefono=()=>matchMedia('(max-width:640px), (max-height:500px) and (min-aspect-ratio:3/2)').matches;
@@ -3353,6 +3355,7 @@ $('catalogo').onchange=()=>{fillList.last=null;fillList();$('listUl').scrollTop=
 function infoCatalogo(k){const c=CATALOGHI[k],d=$('catInfo');
   if(c){$('catInfoA').textContent='Catalogo · '+c.anno;$('catInfoT').textContent=c.nome;$('catInfoP').textContent=c.testo}
   else{$('catInfoA').textContent='Cataloghi';$('catInfoT').textContent='Perché un oggetto ha tanti nomi';$('catInfoP').textContent="Dal Settecento in poi astronomi diversi hanno fatto elenchi diversi del cielo, ognuno numerando gli oggetti a modo suo. Così la Galassia di Andromeda è M 31 nell'elenco di Messier e NGC 224 nel New General Catalogue. Scegli un catalogo per vedere gli oggetti fotografati che ne fanno parte, in ordine di numero, e premi «?» per la sua storia."}
+  d.hidden=false; // una finestra modale nascosta bloccherebbe tutta la pagina senza vedersi
   if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 $('catInfoB').onclick=()=>infoCatalogo($('catalogo').value);
 $('catInfoX').onclick=()=>$('catInfo').close?$('catInfo').close():$('catInfo').removeAttribute('open');
