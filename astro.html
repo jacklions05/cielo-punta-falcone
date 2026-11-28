@@ -224,21 +224,22 @@ h3{font-size:1rem;margin:.8rem 0 .4rem}
   <div class="card" style="max-width:900px">
     <h2>Come calcola i tempi</h2>
     <p><b>Strumenti.</b> TDIG: RC 360 mm f/8 (2880 mm) con Zeus 455M, filtri L, R, G, B, Hα, OIII, SII da 7 nm, campo 43′×29′. GSO: RC 8″ f/8 (1624 mm) con ASI2600MC, senza filtro o dual band Hα+OIII, campo 50′×33′. Efficienza quantica, ostruzione, rumore di lettura e corrente di buio sono quelli del vecchio calcolatore «SNR TDIG vs GSO».</p>
-    <p><b>Cielo.</b> SQM 20,15 senza Luna (misura di Punta Falcone); la Luna di quella notte si aggiunge con il modello di Krisciunas e Schaefer, secondo la sua fase, la sua altezza e la distanza dall'oggetto.</p>
+    <p><b>Cielo.</b> SQM 20,15 senza Luna (misura di Punta Falcone); la Luna di quella notte si aggiunge con il modello di Krisciunas e Schaefer, secondo la sua fase, la sua altezza e la distanza dall'oggetto. Anche il cielo ha un colore: senza Luna B−V 0,9 (il cielo naturale è circa 1, i lampioni a LED lo spostano verso il blu), la luce della Luna diffusa 0,55. Così nel filtro B la Luna pesa più che nel filtro R, come succede davvero.</p>
     <p><b>Luminosità degli oggetti.</b> Ogni oggetto ha una luminosità superficiale media μ (mag/″² in banda V), calcolata così:</p>
     <ul>
-      <li><b>Galassie:</b> la luminosità superficiale media entro l'isofota 25 di OpenNGC (banda B), meno 0,85 per passare alla V. Senza quel dato, la magnitudine totale divisa sull'ellisse degli assi.</li>
+      <li><b>Galassie:</b> la luminosità superficiale media entro l'isofota 25 di OpenNGC (banda B), meno il colore B−V medio del suo tipo di Hubble (Roberts e Haynes 1994: ellittiche 0,92, Sb 0,73, Sc 0,60, irregolari 0,42; 0,85 se il tipo è incerto). Le magnitudini B e V di OpenNGC non si usano per il colore: vengono da fonti diverse e danno colori sbagliati. Senza luminosità superficiale, la magnitudine totale divisa sull'ellisse degli assi.</li>
       <li><b>Ammassi globulari:</b> catalogo di Harris (2010): metà della luce (V totale + 0,75) dentro il raggio di metà luce.</li>
       <li><b>Gruppi di Hickson:</b> catalogo di Hickson (CDS VII/213): per ogni galassia del gruppo la sua magnitudine sui suoi assi, riportata sulla scala di OpenNGC (gli assi di Hickson sono interni: +3,53 mag, mediana delle 78 galassie in comune); si usa la mediana del gruppo.</li>
       <li><b>Nebulose planetarie, a emissione, resti di supernova:</b> magnitudine divisa sull'ellisse degli assi (dati della mappa, poi OpenNGC).</li>
       <li><b>Ammassi aperti:</b> qui non conta la superficie ma le stelle: si punta alle stelle deboli dell'ammasso, magnitudine V totale + 12 (tra 15 e 19), con lo stesso SNR.</li>
     </ul>
-    <p><b>Foto buona.</b> Si chiede l'SNR scelto (di base 20) su un'area di 2″×2″ delle parti deboli: μ + 1,5 per galassie, gruppi e nebulose, + 2,5 per le planetarie (gli aloni esterni), + 5 per i globulari (l'alone esterno, verso 4 raggi di metà luce). In R, G e B basta un terzo dell'SNR (vedi sotto). Con i filtri stretti le nebulose a emissione sono stimate in rayleigh (Hα, OIII e SII in proporzione al tipo).</p>
-    <p><b>Perché μ + 1,5 per le galassie.</b> La luminosità di una galassia cala dal centro verso fuori. Il contorno degli assi di catalogo (D25) è per definizione dove il disco scende a 25 mag/″² in B; per un disco normale (profilo esponenziale, contorno a circa 3 lunghezze di scala dal centro) quel contorno sta circa 1,4 mag sotto la media. Quindi μ + 1,5 vuol dire «il disco si vede fino al contorno del catalogo». Usare il contorno fisso (24,15 in V) per tutte darebbe lo stesso tempo per ogni galassia, perché il contorno ha la stessa luminosità in tutte: non direbbe più quale è difficile. Per le galassie compatte e brillanti (M82, M104) il contorno vero è più debole e il tempo indicato è ottimista se vuoi gli aloni esterni.</p>
+    <p><b>Foto buona.</b> Si chiede l'SNR scelto (di base 20) su un'area di 2″×2″ in una zona precisa dell'oggetto, non sulla media, perché la luminosità cambia da una parte all'altra. Per galassie e gruppi la zona viene dal profilo (sotto). Per le altre è una zona debole fissa: μ + 1,5 per nebulose e riflessione, + 2,5 per le planetarie (gli aloni esterni), + 5 per i globulari (l'alone esterno, verso 4 raggi di metà luce). In R, G e B basta un terzo dell'SNR (vedi sotto). La scheda di ogni oggetto dice su quale μ si calcola.</p>
+    <p><b>Galassie: il profilo.</b> La luminosità di una galassia cala dal centro verso fuori con una legge nota: I(r) ∝ exp(−(r/r<sub>s</sub>)<sup>1/n</sup>) (profilo di Sérsic), con n = 1 per i dischi delle spirali e delle irregolari, 2 per le Sa, 3 per le S0, 4 per le ellittiche (de Vaucouleurs). Due dati fissano il profilo di ogni galassia: il contorno degli assi di catalogo (D25) è per definizione dove la luminosità scende a 25 mag/″² in B, e la media dentro il contorno è la SurfBr di OpenNGC. Più la media è sopra 25, più la galassia è concentrata. Dal profilo si trova il raggio che racchiude il 90% della luce dentro il contorno, e la luminosità a quel raggio è quella su cui si chiede l'SNR: «foto buona» vuol dire che il 90% della galassia si vede pulito. Un obiettivo fisso, il contorno per tutte, darebbe lo stesso tempo a ogni galassia, perché il contorno ha la stessa luminosità in tutte. Gli aloni e le code mareali deboli oltre il contorno chiedono molto di più. È lo stesso approccio di SkyTools (a pagamento): la luminosità di ogni parte stimata dalla luminosità complessiva e dal tipo di galassia.</p>
+    <p><b>Il segnale filtro per filtro.</b> Ogni oggetto ha uno spettro, e ogni filtro ne prende una parte diversa. Per le galassie, i globulari, le nebulose a riflessione e le stelle degli ammassi lo spettro è quello di un corpo nero alla temperatura che dà il suo colore B−V (formula di Ballesteros), normalizzato perché in banda V (curva di Bessell) dia la magnitudine del catalogo: una galassia rossa ha più segnale in R che in B, una nebulosa a riflessione il contrario. Le nebulose a emissione hanno righe: Hα 656 nm, Hβ 486, OIII 501, SII 672, nei rapporti tipici del loro tipo (nebulose a emissione Hα : OIII : SII = 1 : 0,3 : 0,2; planetarie 1 : 3 : 0,1; resti di supernova 1 : 0,8 : 0,7; Hβ = 0,3 Hα). La magnitudine visuale di una nebulosa viene quasi tutta da OIII e Hβ, perché la banda V vede poco l'Hα: per questo da una magnitudine si ricava molta Hα. Si assume che metà della luce V venga dalle righe e metà dal continuo (stelle diffuse dalla polvere, continuo del gas; nel Granchio la luce di sincrotrone), l'85% per le planetarie. Ogni filtro prende le righe che cadono nella sua banda: R prende Hα e SII, G e B prendono OIII e Hβ, L tutte.</p>
     <p><b>Luminanza e colori (TDIG).</b> L'SNR vale per canale, non in totale. La luminanza (L) porta i dettagli e deve arrivare all'SNR scelto. R, G e B portano solo il colore: in elaborazione il colore si sfuma su un'area di circa 3×3 pixel (o si riprende in binning), che divide il rumore per 3, e l'occhio non vede dettagli fini nel colore. Per questo a ogni colore basta un terzo dell'SNR della L. Con la stessa luminosità ogni colore raccoglie circa un terzo dei fotoni della L, quindi le ore vengono circa L:R:G:B = 3:1:1:1, come fanno quasi tutti su AstroBin. Il tempo totale di un oggetto in LRGB è la somma dei quattro. Con Hα e OIII il discorso cambia: il filtro stretto taglia quasi tutto il cielo e tiene la riga, e il canale stretto o è l'immagine intera o viene usato come luminanza, quindi deve arrivare all'SNR pieno. Con la ASI2600MC i tre colori arrivano insieme sullo stesso sensore e conta un canale solo.</p>
     <p><b>Difficoltà.</b> Per ogni strumento: ore per una foto buona (SNR 20) in una notte senza Luna. <b>Facile</b> fino a 2 h (una serata), <b>intermedio</b> fino a 8 h (2–4 serate), <b>difficile</b> fino a 30 h (un progetto lungo), oltre <b>fuori portata</b>. Se l'oggetto è più grande del campo è segnato a parte: servirebbe un mosaico, oppure si fotografa solo una parte. Lo stesso oggetto può essere facile per il TDIG e difficile per il GSO.</p>
     <p><b>Ore utili.</b> Ore di buio astronomico con l'oggetto sopra 30°. Il tempo di orologio comprende 4 s tra una posa e l'altra e il 25% di pose perse, con un minimo di 5 pose da 30 s (per gli oggetti brillanti conviene comunque farne almeno 20–30, per togliere satelliti e pixel caldi); nella sequenza contano i valori che scegli tu.</p>
-    <p class="nota">Sono stime: servono a confrontare oggetti e strumenti e a non sottovalutare gli oggetti deboli. Se trovi una μ migliore per un oggetto, scrivila nella sua scheda: viene usata al posto della mia.</p>
+    <p class="nota">Sono stime: servono a confrontare oggetti e strumenti e a non sottovalutare gli oggetti deboli. Le parti più incerte sono la quota di righe nelle nebulose (non ho trovato misure in rayleigh da confrontare) e il profilo di galassie strane come M82. Se trovi una μ migliore per un oggetto, scrivila nella sua scheda: viene usata al posto della mia.</p>
   </div>
 </section>
 </main>
@@ -275,29 +276,45 @@ const SNR=(()=>{const TAU=.85,RAY=1.870e-6,DL=.5,GRID=[];for(let l=395;l<=705;l+
   const Q={lam:[400,425,450,475,500,525,550,575,600,625,650,675,700],mono:[.75,.85,.88,.90,.91,.89,.86,.82,.77,.71,.66,.61,.57],
     B:[.55,.70,.75,.65,.45,.20,.06,.03,.02,.02,.02,.03,.04],G:[.05,.08,.15,.40,.62,.80,.75,.50,.20,.08,.05,.05,.06],R:[.03,.02,.02,.02,.03,.05,.10,.40,.62,.62,.60,.55,.50]};
   const qe=(c,l)=>{const x=Q.lam,y=Q[c];if(l<=x[0])return y[0];if(l>=x[12])return y[12];let i=1;while(x[i]<l)i++;const t=(l-x[i-1])/(x[i]-x[i-1]);return y[i-1]+t*(y[i]-y[i-1])};
-  const LN={Ha:656.3,OIII:500.7,SII:672.4},nb=(c,w)=>[c-w/2,c+w/2];
+  const LN={Ha:656.3,Hb:486.1,OIII:500.7,SII:672.4},nb=(c,w)=>[c-w/2,c+w/2];
   const FIL={mono:{L:['L',[[400,700]],.95,{mono:1}],R:['R',[[590,700]],.95,{mono:1}],G:['G',[[490,580]],.95,{mono:1}],B:['B',[[400,510]],.95,{mono:1}],
       Ha:['Hα 7 nm',[nb(LN.Ha,7)],.9,{mono:1},1],OIII:['OIII 7 nm',[nb(LN.OIII,7)],.9,{mono:1},1],SII:['SII 7 nm',[nb(LN.SII,7)],.9,{mono:1},1]},
     osc:{NONE:['senza filtro',[[400,700]],.97,{R:.25,G:.5,B:.25}],DHA:['dual band · Hα',[nb(LN.Ha,7),nb(LN.OIII,7)],.9,{R:.25},1],DOIII:['dual band · OIII',[nb(LN.Ha,7),nb(LN.OIII,7)],.9,{G:.5,B:.25},1]}};
+  /* banda V di Bessell (1990), per riportare tutto alla magnitudine V del catalogo */
+  const VB=[[470,0],[480,.03],[490,.163],[500,.458],[510,.78],[520,.967],[530,1],[540,.973],[550,.898],[560,.792],[570,.684],[580,.574],[590,.461],[600,.359],[610,.27],[620,.197],[630,.135],[640,.081],[650,.045],[660,.025],[670,.017],[680,.013],[690,.009],[700,0]];
+  const vR=l=>{if(l<=470||l>=700)return 0;let i=1;while(VB[i][0]<l)i++;const t=(l-VB[i-1][0])/10;return VB[i-1][1]+t*(VB[i][1]-VB[i-1][1])};
+  const RIF=GRID.reduce((a,l)=>a+(550/l)*vR(l)*DL,0);
+  /* spettro in fotoni con lo stesso conteggio in V di quello piatto di riferimento: corpo nero alla temperatura che dà quel B−V (Ballesteros 2012) */
+  const FORME={};function forma(bv){const key=bv.toFixed(2);if(FORME[key])return FORME[key];const T=4600*(1/(.92*bv+1.7)+1/(.92*bv+.62)),f=l=>l**-4/(Math.exp(1.4388e7/(l*T))-1);
+    const k=RIF/GRID.reduce((a,l)=>a+f(l)*vR(l)*DL,0);return FORME[key]=l=>k*f(l)}
+  /* da una luminosità superficiale V a rayleigh delle righe: le righe insieme danno in banda V la stessa luce della magnitudine; rap = rapporti tra le righe (Hα = 1) */
+  function righe(mu,rap){const nV=1e4*10**(-.4*mu)*RIF,den=RAY*(rap.ha*vR(LN.Ha)+rap.hb*vR(LN.Hb)+rap.o3*vR(LN.OIII)+rap.s2*vR(LN.SII)),R=nV/den;
+    return {ha:R*rap.ha,hb:R*rap.hb,o3:R*rap.o3,s2:R*rap.s2}}
   const STR={TDIG:{nome:'TDIG · RC 360 f/8 + Zeus 455M',D:36,f:2880,eps:.47,kind:'mono',p:3.76,w:36,h:24,rn:1.5},
              GSO:{nome:'GSO RC8 f/8 + ASI2600MC',D:20.3,f:1624,eps:.42,kind:'osc',p:3.76,w:23.5,h:15.7,rn:1.5}};
   const C={};function ch(k,fk){const key=k+fk;if(C[key])return C[key];const s=STR[k],f=FIL[s.kind][fk],bands=f[1];
     const eff=l=>{if(!bands.some(([a,b])=>l>=a&&l<=b))return 0;let x=0;for(const c in f[3])x+=f[3][c]*qe(c,l);return f[2]*x};
-    let cont=0;for(const l of GRID){const e=eff(l);if(e)cont+=1e4*(550/l)*e*DL}
-    return C[key]={cont,pix:Object.values(f[3]).reduce((a,b)=>a+b,0),line:{Ha:eff(LN.Ha),OIII:eff(LN.OIII),SII:eff(LN.SII)}}}
+    const CC={},cont=bv=>{const key=bv.toFixed(2);if(CC[key]!=null)return CC[key];const F=forma(bv);let x=0;for(const l of GRID){const e=eff(l);if(e)x+=1e4*F(l)*e*DL}return CC[key]=x};
+    return C[key]={cont,pix:Object.values(f[3]).reduce((a,b)=>a+b,0),line:{Ha:eff(LN.Ha),Hb:eff(LN.Hb),OIII:eff(LN.OIII),SII:eff(LN.SII)}}}
   function cielo(dark,illum,moonAlt,sp,objAlt){if(illum<=0||moonAlt<=0)return dark;const k=.17,al=Math.acos(Math.min(1,Math.max(-1,2*illum-1)))*180/Math.PI;
     const I=10**(-.4*(3.84+.026*al+4e-9*al**4)),r=sp*Math.PI/180,fr=10**5.36*(1.06+Math.cos(r)**2)+10**(6.15-sp/40);
     const X=z=>1/Math.sqrt(1-.96*Math.sin(z*Math.PI/180)**2),Bm=fr*I*10**(-.4*k*X(90-moonAlt))*(1-10**(-.4*k*X(90-Math.max(objAlt,5))));
     const B0=34.08*Math.exp(20.7233-.92104*dark);return (20.7233-Math.log((B0+Bm)/34.08))/.92104}
-  /* ore di orologio per arrivare all'SNR T: o={mu} superficie, {ha,o3,s2} in rayleigh, {star:m} stella (apertura di raggio 1 FWHM, seeing 2,5″, 80% della luce) */
+  /* lo stesso con il colore del cielo: senza Luna B−V 0,9 (cielo naturale ~1, i LED lo fanno più blu), la luce della Luna diffusa 0,55 (Sole 0,65, più blu per la diffusione) */
+  const BV_BUIO=.9,BV_LUNA=.55;
+  function cieloC(dark,illum,moonAlt,sp,objAlt){const m=cielo(dark,illum,moonAlt,sp,objAlt),fd=10**(-.4*dark),fm=Math.max(0,10**(-.4*m)-fd);
+    return {m,bv:-2.5*Math.log10((fd*10**(-.4*BV_BUIO)+fm*10**(-.4*BV_LUNA))/(fd+fm))}}
+  /* ore di orologio per arrivare all'SNR T: o={mu,bv} superficie V col suo colore, {righe:{ha,hb,o3,s2}} in rayleigh, {star:m,bv} stella (apertura di raggio 1 FWHM, seeing 2,5″, 80% della luce).
+     sky: magnitudine (colore del cielo buio) oppure {m,bv} */
   function ore(k,fk,o,sky,op={}){const s=STR[k],c=ch(k,fk),A=Math.PI/4*s.D*s.D*(1-s.eps*s.eps)*TAU,ps=206.265*s.p/s.f;
     const tsub=op.tsub||(FIL[s.kind][fk][4]?300:180),oh=op.oh??4,T=op.T??20,nmin=op.nmin??5,good=op.good??.75,dark=.0007,tmin=op.tmin??30;
     const om=o.star!=null?Math.PI*2.5*2.5:4;
-    const S=o.star!=null?A*c.cont*10**(-.4*o.star)*.8:(o.ha!=null?A*RAY*(o.ha*c.line.Ha+o.o3*c.line.OIII+o.s2*c.line.SII):A*c.cont*10**(-.4*o.mu))*om;
-    const B=A*c.cont*10**(-.4*sky)*om,npx=om/ps/ps*c.pix;if(!(S>0))return Infinity;
+    const sk=typeof sky==='number'?{m:sky,bv:BV_BUIO}:sky,r=o.righe;
+    const S=o.star!=null?A*c.cont(o.bv??.6)*10**(-.4*o.star)*.8:((r?A*RAY*(r.ha*c.line.Ha+r.hb*c.line.Hb+r.o3*c.line.OIII+r.s2*c.line.SII):0)+(o.mu!=null?A*c.cont(o.bv??.7)*10**(-.4*o.mu):0))*om;
+    const B=A*c.cont(sk.bv)*10**(-.4*sk.m)*om,npx=om/ps/ps*c.pix;if(!(S>0))return Infinity;
     return Math.max(T*T*(S+B+npx*(dark+s.rn**2/tsub))/S/S*(tsub+oh)/tsub/3600,nmin*(tmin+oh)/3600)/good}
   const fov=k=>{const s=STR[k];return [s.w/s.f*206265/60,s.h/s.f*206265/60]};
-  return {STR,FIL,ore,cielo,fov,filtri:k=>Object.entries(FIL[STR[k].kind]).map(([id,f])=>[id,f[0]])}})();
+  return {STR,FIL,ore,cielo,cieloC,righe,fov,filtri:k=>Object.entries(FIL[STR[k].kind]).map(([id,f])=>[id,f[0]])}})();
 const K=['TDIG','GSO'],COL={TDIG:'#f0a04b',GSO:'#4fc1d6'};
 const FILTRI={TDIG:[['L','L'],['R','R'],['G','G'],['B','B'],['Ha','Hα'],['OIII','OIII'],['SII','SII']],GSO:[['NONE','senza filtro'],['DUAL','dual band Hα+OIII']]};
 const canali=f=>f==='DUAL'?['DHA','DOIII']:[f];
@@ -324,18 +341,46 @@ function notte(d){const [y,m,g]=d.split('-').map(Number),t0=romeToUTC(y,m-1,g,16
   for(let t=t0;t<=t0+17*3600e3;t+=600e3){const s=sunRaDec(t),mo=moonRaDec(t);T.push({t,sole:alt(s,t),luna:alt(mo,t),lunaRD:mo,illum:(1-Math.cos(sep(s,mo)*D2R))/2,buio:alt(s,t)<-18})}
   const B=T.filter(x=>x.buio);return {T,ini:B.length?B[0].t:null,fine:B.length?B[B.length-1].t+600e3:null,buio:B}}
 /* fondo cielo per un oggetto a un istante: SQM più la Luna */
-function cieloA(o,t){const s=sunRaDec(t),mo=moonRaDec(t),il=(1-Math.cos(sep(s,mo)*D2R))/2;return SNR.cielo(+ST.opz.sqm||20.15,il,alt(mo,t),sep([o.ra,o.de],mo),alt([o.ra,o.de],t))}
+function cieloA(o,t){const s=sunRaDec(t),mo=moonRaDec(t),il=(1-Math.cos(sep(s,mo)*D2R))/2;return SNR.cieloC(+ST.opz.sqm||20.15,il,alt(mo,t),sep([o.ra,o.de],mo),alt([o.ra,o.de],t))}
 /* per ogni oggetto, nella notte scelta: ore sopra 30° nel buio, culminazione, curva d'altezza */
 function visibilita(o){const N=ST.notte;if(!N.ini)return {ore:0,cul:null,curva:[]};let n=0,best=null;const curva=[];
   for(const x of N.T){const a=alt([o.ra,o.de],x.t);curva.push(a);if(x.buio){if(a>=30)n++;if(!best||a>best.a)best={t:x.t,a}}}
   return {ore:n/6,cul:best,curva}}
 /* ore per una foto buona: per strumento e filtro, con il cielo dell'istante t (di solito la culminazione) */
-function serve(o,k,f,t){const sky=t?cieloA(o,t):+ST.opz.sqm||20.15,snr=+ST.opz.snr||20,op={T:snr*(/^[RGB]$/.test(f)?COLORE:1)};
-  if((o.t==='OCl'||(o.t==='ClN'&&muDi(o)==null))&&o.ms!=null)return SNR.ore(k,f,{star:o.ms},sky,op);
-  const mu=muDi(o);if(mu==null)return NaN;const m=mu+(OFF[o.t]??1.5);
-  const nb=/^(Ha|OIII|SII|DHA|DOIII)$/.test(f);
-  if(nb){if(!EMISSIONE.has(o.t))return Infinity;const R=1e4*90*10**(-.4*m)/1.87e-6/.6;return SNR.ore(k,f,{ha:R*.5,o3:R*(o.t==='PN'?.6:.25),s2:R*.15},sky,op)}
-  return SNR.ore(k,f,{mu:m},sky,op)}
+/* galassie: profilo di Sérsic I(r) ∝ exp(−(r/r_s)^(1/n)), n dal tipo di Hubble (E 4, S0 3, Sa 2, le altre 1 = disco esponenziale).
+   Il contorno del catalogo (D25) è a 25 mag/″² in B; la media dentro il contorno (SurfBr) fissa quanto è concentrata la galassia.
+   Obiettivo: la luminosità al raggio che racchiude il 90% della luce dentro il contorno. Restituisce μ in B. */
+const LUCE_GAL=.9;
+const nSersic=h=>{h=(h||'').replace(/^(SAB|SB|SA)/,'S');return /^E/.test(h)?4:/^S0/.test(h)?3:/^Sa(?!b)/.test(h)?2:1};
+const gammaP=(k,t)=>{let s=0,u=1;for(let j=0;j<k;j++){if(j)u*=t/j;s+=u}return 1-Math.exp(-t)*s};
+const GAL_C={};
+function muGalassia(muB,hub){const n=nSersic(hub),key=n+'|'+muB.toFixed(2);if(GAL_C[key])return GAL_C[key];const k=2*n;let G=1;for(let i=2;i<k;i++)G*=i;
+  const g=t=>2.5*Math.log10(2*n*G*gammaP(k,t)*Math.exp(t)/t**k),d=25-muB;let r;
+  if(d<=g(.01))r={mu:25,t25:0,n};else{let a=.01,b=80;for(let i=0;i<50;i++){const m=(a+b)/2;g(m)<d?a=m:b=m}const t25=(a+b)/2,L=LUCE_GAL*gammaP(k,t25);
+    let c=0,e=t25;for(let i=0;i<50;i++){const m=(c+e)/2;gammaP(k,m)<L?c=m:e=m}r={mu:Math.min(25,25+1.0857*((c+e)/2-t25)),t25,n}}
+  return GAL_C[key]=r}
+/* righe di emissione per tipo, rispetto ad Hα (Hβ = Hα/3,4 con un po' di polvere): planetarie forti in OIII, resti di supernova forti in SII */
+const RIGHE={HII:{ha:1,hb:.3,o3:.3,s2:.2},Neb:{ha:1,hb:.3,o3:.3,s2:.2},ClN:{ha:1,hb:.3,o3:.3,s2:.2},PN:{ha:1,hb:.3,o3:3,s2:.1},SNR:{ha:1,hb:.3,o3:.8,s2:.7}};
+/* parte della luce in banda V che viene dalle righe; il resto è continuo (luce di stelle diffusa dalla polvere, continuo del gas, nel Granchio luce di sincrotrone), B−V 0,3 */
+const FRAZ_RIGHE={HII:.5,Neb:.5,ClN:.5,SNR:.5,PN:.85};
+/* colore B−V del continuo per tipo (galassie: dal tipo di Hubble, nel catalogo) */
+const BV_TIPO={G:.85,GGrp:.85,GCl:.7,RfN:.2,OCl:.6};
+/* che cosa deve arrivare all'SNR voluto: superficie col suo colore, righe di emissione o stelle */
+function sorgente(o){if((o.t==='OCl'||(o.t==='ClN'&&muDi(o)==null))&&o.ms!=null)return {star:o.ms,bv:.6};
+  const mu=muDi(o);if(mu==null)return null;
+  if(o.t==='G'||o.t==='GGrp'){const bv=o.bv??.85;return {mu:muGalassia(mu+bv,o.hub).mu-bv,bv}}
+  const m=mu+(OFF[o.t]??1.5);if(RIGHE[o.t]){const fr=FRAZ_RIGHE[o.t];return {righe:SNR.righe(m-2.5*Math.log10(fr),RIGHE[o.t]),mu:m-2.5*Math.log10(1-fr),bv:.3}}
+  return {mu:m,bv:BV_TIPO[o.t]??.7}}
+const STRETTO=/^(Ha|OIII|SII|DHA|DOIII)$/;
+/* riga della scheda: su quale luminosità si calcola il tempo */
+const N_NOME={1:'disco esponenziale',2:'profilo di Sérsic n = 2',3:'profilo di Sérsic n = 3',4:'profilo di de Vaucouleurs'};
+function obiettivo(o){const mu=muDi(o);if(mu==null||o.ms!=null&&(o.t==='OCl'||o.t==='ClN'&&mu==null))return '';
+  if(o.t==='G'||o.t==='GGrp'){const bv=o.bv??.85,g=muGalassia(mu+bv,o.hub);return `<br><small>Il tempo si calcola su μ <b>${virg(g.mu-bv)}</b> in V: la luminosità al raggio che racchiude il ${Math.round(LUCE_GAL*100)}% della luce dentro il contorno del catalogo (${N_NOME[g.n]}${o.hub?', tipo '+esc(o.hub):''}, B−V ${virg(bv,2)}).</small>`}
+  const m=mu+(OFF[o.t]??1.5);
+  if(RIGHE[o.t])return `<br><small>Il tempo si calcola su μ <b>${virg(m)}</b> (parti deboli): ${FRAZ_RIGHE[o.t]===.85?'l’85':'il '+Math.round(FRAZ_RIGHE[o.t]*100)}% della luce dalle righe Hα, Hβ, OIII, SII, il resto continuo.</small>`;
+  return `<br><small>Il tempo si calcola su μ <b>${virg(m)}</b> (parti deboli), B−V ${virg(BV_TIPO[o.t]??.7,2)}.</small>`}
+function oreSorgente(o,k,f,sky,op){const src=sorgente(o);if(!src)return NaN;if(STRETTO.test(f)&&!src.righe)return Infinity;return SNR.ore(k,f,src,sky,op)}
+function serve(o,k,f,t){const sky=t?cieloA(o,t):+ST.opz.sqm||20.15,snr=+ST.opz.snr||20;return oreSorgente(o,k,f,sky,{T:snr*(/^[RGB]$/.test(f)?COLORE:1)})}
 const princ=(o,k)=>k==='TDIG'?(EMISSIONE.has(o.t)&&o.t!=='ClN'?'Ha':'L'):(EMISSIONE.has(o.t)&&o.t!=='ClN'?'DUAL':'NONE');
 function serveP(o,k,t){const f=princ(o,k);if(f==='DUAL')return Math.max(serve(o,k,'DHA',t),serve(o,k,'DOIII',t));return serve(o,k,f,t)}
 
@@ -395,8 +440,7 @@ function disegnaNotte(){const N=ST.notte,mid=N.buio[Math.floor(N.buio.length/2)]
    Facile fino a 2 h (una serata), intermedio fino a 8 h (2–4 serate), difficile fino a 30 h, oltre è fuori portata */
 const DIF_NOME=['','facile','intermedio','difficile','fuori portata','più grande del campo'];
 function difficolta(o,k){const sky=+ST.opz.sqm||20.15,snr=20,f=princ(o,k);let h;
-  const one=c=>{const op={T:snr};if((o.t==='OCl'||(o.t==='ClN'&&muDi(o)==null))&&o.ms!=null)return SNR.ore(k,c,{star:o.ms},sky,op);const mu=muDi(o);if(mu==null)return NaN;const m=mu+(OFF[o.t]??1.5);
-    if(/^(Ha|OIII|SII|DHA|DOIII)$/.test(c)){const R=1e4*90*10**(-.4*m)/1.87e-6/.6;return SNR.ore(k,c,{ha:R*.5,o3:R*(o.t==='PN'?.6:.25),s2:R*.15},sky,op)}return SNR.ore(k,c,{mu:m},sky,op)};
+  const one=c=>oreSorgente(o,k,c,sky,{T:snr});
   h=f==='DUAL'?Math.max(one('DHA'),one('DOIII')):one(f);if(!isFinite(h))return {d:0,h};
   const fov=SNR.fov(k);if(o.A&&o.A>fov[0]*1.05)return {d:5,h,campo:true};
   return {d:h<=2?1:h<=8?2:h<=30?3:4,h}}
@@ -450,7 +494,7 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
     <p class="nota" style="margin-top:.2rem">${esc(o.al||'')}</p>
     <p><span style="color:var(--tdig)">TDIG</span> ${difTag(V.difTDIG)||'—'} &nbsp; <span style="color:var(--gso)">GSO</span> ${difTag(V.difGSO)||'—'}</p>
     <p>mag ${virg(o.m)} · ${o.A?virg(o.A)+'′ × '+virg(o.B||o.A)+'′':'dimensioni ignote'} · ${muDi(o)!=null?'μ <b>'+virg(muDi(o))+'</b> mag/″²':o.ms!=null?'stelle fino a mag '+virg(o.ms):'μ da trovare'}<br>
-    <small>${esc(o.met||'')}</small></p>
+    <small>${esc(o.met||'')}</small>${obiettivo(o)}</p>
     <div class="riga"><label class="riga" style="font-size:.9rem">μ tua <input id="muU" type="number" step="0.1" style="width:6rem" value="${o.muU??''}" placeholder="${o.mu??''}"></label><a href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener" style="font-size:.9rem">cerca il valore</a></div>
     <h3>Altezza nella notte</h3>${graficoAlt(curve,{w:520,h:200})}
     <p class="nota">${V.ore?`${fmtH(V.ore)} sopra 30° nel buio${V.cul?`, più alto alle ${ora(V.cul.t)} (${Math.round(V.cul.a)}°)`:''}.`:'Non sale sopra 30° nel buio di questa notte.'} Distanza dalla Luna ${Math.round(sep([o.ra,o.de],moonRaDec(t||N.T[30].t)))}°.</p>
