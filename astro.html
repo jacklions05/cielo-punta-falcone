@@ -233,7 +233,9 @@ h3{font-size:1rem;margin:.8rem 0 .4rem}
       <li><b>Nebulose planetarie, a emissione, resti di supernova:</b> magnitudine divisa sull'ellisse degli assi (dati della mappa, poi OpenNGC).</li>
       <li><b>Ammassi aperti:</b> qui non conta la superficie ma le stelle: si punta alle stelle deboli dell'ammasso, magnitudine V totale + 12 (tra 15 e 19), con lo stesso SNR.</li>
     </ul>
-    <p><b>Foto buona.</b> Si chiede l'SNR scelto (di base 20) su un'area di 2″×2″ delle parti deboli: μ + 1,5 per galassie, gruppi e nebulose, + 2,5 per le planetarie (gli aloni esterni), + 5 per i globulari (l'alone esterno, verso 4 raggi di metà luce). In R, G e B basta metà SNR. Con i filtri stretti le nebulose a emissione sono stimate in rayleigh (Hα, OIII e SII in proporzione al tipo).</p>
+    <p><b>Foto buona.</b> Si chiede l'SNR scelto (di base 20) su un'area di 2″×2″ delle parti deboli: μ + 1,5 per galassie, gruppi e nebulose, + 2,5 per le planetarie (gli aloni esterni), + 5 per i globulari (l'alone esterno, verso 4 raggi di metà luce). In R, G e B basta un terzo dell'SNR (vedi sotto). Con i filtri stretti le nebulose a emissione sono stimate in rayleigh (Hα, OIII e SII in proporzione al tipo).</p>
+    <p><b>Perché μ + 1,5 per le galassie.</b> La luminosità di una galassia cala dal centro verso fuori. Il contorno degli assi di catalogo (D25) è per definizione dove il disco scende a 25 mag/″² in B; per un disco normale (profilo esponenziale, contorno a circa 3 lunghezze di scala dal centro) quel contorno sta circa 1,4 mag sotto la media. Quindi μ + 1,5 vuol dire «il disco si vede fino al contorno del catalogo». Usare il contorno fisso (24,15 in V) per tutte darebbe lo stesso tempo per ogni galassia, perché il contorno ha la stessa luminosità in tutte: non direbbe più quale è difficile. Per le galassie compatte e brillanti (M82, M104) il contorno vero è più debole e il tempo indicato è ottimista se vuoi gli aloni esterni.</p>
+    <p><b>Luminanza e colori (TDIG).</b> L'SNR vale per canale, non in totale. La luminanza (L) porta i dettagli e deve arrivare all'SNR scelto. R, G e B portano solo il colore: in elaborazione il colore si sfuma su un'area di circa 3×3 pixel (o si riprende in binning), che divide il rumore per 3, e l'occhio non vede dettagli fini nel colore. Per questo a ogni colore basta un terzo dell'SNR della L. Con la stessa luminosità ogni colore raccoglie circa un terzo dei fotoni della L, quindi le ore vengono circa L:R:G:B = 3:1:1:1, come fanno quasi tutti su AstroBin. Il tempo totale di un oggetto in LRGB è la somma dei quattro. Con Hα e OIII il discorso cambia: il filtro stretto taglia quasi tutto il cielo e tiene la riga, e il canale stretto o è l'immagine intera o viene usato come luminanza, quindi deve arrivare all'SNR pieno. Con la ASI2600MC i tre colori arrivano insieme sullo stesso sensore e conta un canale solo.</p>
     <p><b>Difficoltà.</b> Per ogni strumento: ore per una foto buona (SNR 20) in una notte senza Luna. <b>Facile</b> fino a 2 h (una serata), <b>intermedio</b> fino a 8 h (2–4 serate), <b>difficile</b> fino a 30 h (un progetto lungo), oltre <b>fuori portata</b>. Se l'oggetto è più grande del campo è segnato a parte: servirebbe un mosaico, oppure si fotografa solo una parte. Lo stesso oggetto può essere facile per il TDIG e difficile per il GSO.</p>
     <p><b>Ore utili.</b> Ore di buio astronomico con l'oggetto sopra 30°. Il tempo di orologio comprende 4 s tra una posa e l'altra e il 25% di pose perse, con un minimo di 5 pose da 30 s (per gli oggetti brillanti conviene comunque farne almeno 20–30, per togliere satelliti e pixel caldi); nella sequenza contano i valori che scegli tu.</p>
     <p class="nota">Sono stime: servono a confrontare oggetti e strumenti e a non sottovalutare gli oggetti deboli. Se trovi una μ migliore per un oggetto, scrivila nella sua scheda: viene usata al posto della mia.</p>
@@ -302,6 +304,8 @@ const canali=f=>f==='DUAL'?['DHA','DOIII']:[f];
 const nomeCanale=(k,c)=>({DHA:'Hα (dual band)',DOIII:'OIII (dual band)',NONE:'senza filtro',Ha:'Hα'}[c]||c);
 const TIPO_NOME={G:'galassia',GGrp:'gruppo di galassie',GCl:'globulare',OCl:'ammasso aperto',PN:'planetaria',HII:'nebulosa a emissione',Neb:'nebulosa',RfN:'riflessione',SNR:'resto di supernova',ClN:'ammasso e nebulosa',DrkN:'nebulosa oscura',Ast:'asterismo',Oth:'altro'};
 const EMISSIONE=new Set(['HII','Neb','PN','SNR','ClN']);
+/* nei filtri R, G, B basta un terzo dell'SNR della luminanza: il colore si sfuma su ~3×3 pixel (rumore ÷3) e l'occhio vede i dettagli nella luminosità, non nel colore. Dà il classico L:R:G:B ≈ 3:1:1:1 */
+const COLORE=1/3;
 const OFF={G:1.5,GGrp:1.5,GCl:5,PN:2.5,HII:1.5,Neb:1.5,SNR:1.5,ClN:1.5,RfN:1.5};
 
 /* ---------- stato ---------- */
@@ -326,7 +330,7 @@ function visibilita(o){const N=ST.notte;if(!N.ini)return {ore:0,cul:null,curva:[
   for(const x of N.T){const a=alt([o.ra,o.de],x.t);curva.push(a);if(x.buio){if(a>=30)n++;if(!best||a>best.a)best={t:x.t,a}}}
   return {ore:n/6,cul:best,curva}}
 /* ore per una foto buona: per strumento e filtro, con il cielo dell'istante t (di solito la culminazione) */
-function serve(o,k,f,t){const sky=t?cieloA(o,t):+ST.opz.sqm||20.15,snr=+ST.opz.snr||20,op={T:snr*(/^[RGB]$/.test(f)?.5:1)};
+function serve(o,k,f,t){const sky=t?cieloA(o,t):+ST.opz.sqm||20.15,snr=+ST.opz.snr||20,op={T:snr*(/^[RGB]$/.test(f)?COLORE:1)};
   if((o.t==='OCl'||(o.t==='ClN'&&muDi(o)==null))&&o.ms!=null)return SNR.ore(k,f,{star:o.ms},sky,op);
   const mu=muDi(o);if(mu==null)return NaN;const m=mu+(OFF[o.t]??1.5);
   const nb=/^(Ha|OIII|SII|DHA|DOIII)$/.test(f);
@@ -431,7 +435,9 @@ function qualita(o,t){const lv=[[10,'appena accettabile'],[20,'buona'],[30,'otti
   const r=K.map(k=>{const h=serveP(o,k,t);if(!isFinite(h))return '';const base=h/(snr/20)**2;
     return `<tr><td style="color:${COL[k]}"><b>${k}</b> <small>${princ(o,k)==='DUAL'?'dual band':nomeCanale(k,princ(o,k))}</small></td>${lv.map(([s])=>`<td>${fmtH(base*(s/20)**2)}</td>`).join('')}</tr>`}).join('');
   if(!r)return '<p class="nota">Senza luminosità superficiale non posso calcolarlo: scrivi la μ qui sopra.</p>';
-  return `<table><tr><th></th>${lv.map(([s,n])=>`<th>${n}<br><small>SNR ${s}</small></th>`).join('')}</tr>${r}</table>
+  const lrgb=(()=>{if(princ(o,'TDIG')!=='L')return '';const h=['L','R','G','B'].map(c=>serve(o,'TDIG',c,t));if(!h.every(isFinite))return '';
+    return `<p class="nota"><b>TDIG in LRGB</b>, foto buona: L ${fmtH(h[0])} + R ${fmtH(h[1])} + G ${fmtH(h[2])} + B ${fmtH(h[3])} = <b>${fmtH(h.reduce((a,b)=>a+b,0))}</b>. Ai colori basta un terzo dell'SNR della luminanza.</p>`})();
+  return `<table><tr><th></th>${lv.map(([s,n])=>`<th>${n}<br><small>SNR ${s}</small></th>`).join('')}</tr>${r}</table>${lrgb}
     <p class="nota">L'SNR (segnale/rumore) dice quanto il segnale dell'oggetto si stacca dal rumore nelle parti deboli. Cresce come la radice del tempo: raddoppiando le ore migliora del 41%, e per raddoppiarlo serve 4 volte il tempo. Per questo il salto da 1 a 2 ore si vede molto più di quello da 100 a 200. La «buona» è un buon compromesso; oltre l'«ottima» il guadagno costa caro.</p>`}
 function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.get(id),N=ST.notte,t=V.cul&&V.cul.t;
   document.querySelectorAll('#tab tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
@@ -503,7 +509,7 @@ function disegnaPiano(){const N=ST.notte;
   $('piano').innerHTML=K.map(k=>{const B=blocchi(k);return `<div class="strum"><h3><span style="color:${COL[k]}">${SNR.STR[k].nome}</span>${ST.piano[k].length>1?`<button class="mini" data-dist="${k}" title="Divide la notte tra gli oggetti, ognuno quando è più alto">Distribuisci nella notte</button>`:''}</h3>`+B.map((b,i)=>{const it=b.it,o=oggDiIt(it),tm=(b.da+b.a)/2,sc=(+ST.opz.scarto||0)/100;
       const fs=[...new Set(it.righe.flatMap(r=>canali(r.f)))];const okN=o&&N.buio.length?N.buio.filter(x=>alt([o.ra,o.de],x.t)>=30).length/6:0;
       const tab=fs.map(c=>{const st=it.righe.filter(r=>canali(r.f).includes(c)).reduce((s,r)=>s+(+r.n||0)*(+r.t||0),0)*(1-sc)/3600,pr=fatteOre(k,it.id,c),sv=serveIt(k,it,c,tm),tot=pr+st,
-          pc=isFinite(sv)&&sv>0?Math.min(100,tot/sv*100):0,snrT=(+ST.opz.snr||20)*(/^[RGB]$/.test(c)?.5:1),snrO=isFinite(sv)&&sv>0?snrT*Math.sqrt(tot/sv):NaN,notti=isFinite(sv)&&sv>tot&&okN>0?Math.ceil((sv-tot)/(okN*(1-sc))):0;
+          pc=isFinite(sv)&&sv>0?Math.min(100,tot/sv*100):0,snrT=(+ST.opz.snr||20)*(/^[RGB]$/.test(c)?COLORE:1),snrO=isFinite(sv)&&sv>0?snrT*Math.sqrt(tot/sv):NaN,notti=isFinite(sv)&&sv>tot&&okN>0?Math.ceil((sv-tot)/(okN*(1-sc))):0;
         return `<tr><td>${nomeCanale(k,c)}</td><td>${fmtH(pr)}</td><td>${fmtH(st)}</td><td><b>${fmtH(tot)}</b></td><td>${fmtH(sv)}</td><td>${isFinite(sv)?(tot>=sv?'<span class="ok">fatto</span>':fmtH(sv-tot)+(notti?`<small> · ${notti===1?'1 notte':'~'+notti+' notti'}</small>`:'')):'—'}</td><td>${isFinite(snrO)?`<b class="${snrO>=snrT?'ok':''}">${Math.round(snrO)}</b>/${Math.round(snrT)}`:'—'}</td><td><span class="bar"><i style="width:${pc}%;background:${COL[k]}"></i></span></td></tr>`}).join('');
       let basso=false;if(o)for(let t=b.da;t<=b.a;t+=600e3)if(alt([o.ra,o.de],t)<30)basso=true;
       return `<div class="blk" style="border-left-color:${COL[k]}"><div class="top"><b>${esc(it.nome)}</b><span>${ora(b.da)}–${ora(b.a)}</span>
