@@ -179,7 +179,7 @@ h3{font-size:1rem;margin:.8rem 0 .4rem}
   <div class="card">
     <div class="riga" style="justify-content:space-between"><h2 style="margin:0">Sequenza della serata</h2>
       <div class="riga"><input id="nick" placeholder="il tuo nickname" maxlength="30" style="width:11rem"><label class="riga"><input type="checkbox" id="fatta"> serata fatta</label>
-        <button class="pri" id="salva">Salva</button><button id="nuova">Nuova</button><button id="scarica">Scarica il file</button></div></div>
+        <button class="pri" id="salva">Salva</button><button id="nuova">Nuova</button><button id="scarica">Scarica il file</button><button id="apriFile">Apri un file</button><input type="file" id="fileIn" accept=".json,application/json" multiple hidden></div></div>
     <p class="nota" id="stato"></p>
     <div class="seqTop">
       <label>Inizio (vuoto = fine del crepuscolo)<input type="time" id="oInizio"></label>
@@ -616,6 +616,11 @@ $('uAgg').onclick=()=>{const n=$('uNome').value.trim().replace(/[<>&"`]/g,'').sl
 /* ---------- salvataggio: un file JSON per serata nel repository delle sessioni (lo stesso della mappa) ---------- */
 const REPO='jacklions05/cielo-punta-falcone-sessioni',API=`https://api.github.com/repos/${REPO}/contents/`;
 const tk=()=>['kXBx1anzHUQJJ2GDWwDY','C2YPkMzFo8sPBaNQnBl9sD2ikaY0yfID2H0yiQ9_','9FPrlTpdq8O90QGK7UQB11_tap_buhtig'].join('').split('').reverse().join('');
+/* senza token (la copia nell'artifact di claude.ai, fatta da strumenti/artifact_locale.py) non si scrive su GitHub:
+   «Salva» scarica il file sul dispositivo e lo ricorda in questo browser; «Apri un file» lo ricarica */
+const LOCALE=!tk();
+const leggiLocali=()=>{try{return (JSON.parse(localStorage.getItem('pf-astro-serate')||'[]')||[]).map(x=>({path:x.path,sha:'',f:pulisci(x.f),mia:true,locale:true})).filter(x=>x.f)}catch(e){return []}};
+const scriviLocali=()=>{try{localStorage.setItem('pf-astro-serate',JSON.stringify(ST.tutte.filter(x=>x.locale).map(x=>({path:x.path,f:x.f}))))}catch(e){}};
 const TIPI_OK=new Set(Object.keys(TIPO_NOME));
 function fileSerata(){const pul=it=>{const x={id:it.id,nome:it.nome,ora:/^\d\d:\d\d$/.test(it.ora||'')?it.ora:undefined,mu:/^[0-9]{1,2}([.,][0-9]{1,2})?$/.test(String(it.mu||''))?String(it.mu):'',righe:it.righe.map(r=>({f:r.f,t:+r.t||0,n:+r.n||0}))};
     if(it.ra!=null){Object.assign(x,{ra:+it.ra,de:+it.de,t:it.t});for(const c of ['m','A','B','mu0'])if(it[c]!=null&&isFinite(+it[c]))x[c]=+it[c]}return x};
@@ -634,25 +639,41 @@ function pulisci(f){if(!f||typeof f!=='object'||f.tipo!=='serata'||f.versione!==
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
 async function salva(){const nick=($('nick').value||'').trim().replace(/[^\w .àèéìòù-]/gi,'').slice(0,30);if(!nick){toast('Scrivi il tuo nickname');$('nick').focus();return}
   if(!ST.piano.TDIG.length&&!ST.piano.GSO.length){toast('Aggiungi almeno un oggetto');return}
-  ST.nick=nick;salvaPref();const f=fileSerata(),path=ST.file?ST.file.path:`serate/${f.data}_${nick.replace(/\s+/g,'-')}_${Date.now().toString(36)}.json`;
+  ST.nick=nick;salvaPref();const f=fileSerata();
+  if(LOCALE||(ST.file&&ST.file.path.startsWith('locale/'))){const path=ST.file&&ST.file.path.startsWith('locale/')?ST.file.path:`locale/${f.data}_${nick.replace(/\s+/g,'-')}_${Date.now().toString(36)}.json`;
+    ST.file={path,sha:''};ST.tutte=ST.tutte.filter(x=>x.path!==path).concat([{path,sha:'',f:pulisci(f),mia:true,locale:true}]);scriviLocali();scarica();
+    $('stato').textContent=(f.fatta?'Serata salvata come fatta: le ore entrano nei totali. ':'Serata salvata. ')+'Il file è scaricato sul tuo dispositivo: tienilo, con «Apri un file» la riapri anche da un altro dispositivo.';mostraSerate();return}
+  const path=ST.file?ST.file.path:`serate/${f.data}_${nick.replace(/\s+/g,'-')}_${Date.now().toString(36)}.json`;
   $('salva').disabled=true;$('stato').textContent='Salvo…';
   try{const body={message:`Serata ${f.data}`,content:b64(JSON.stringify(f,null,2))};if(ST.file)body.sha=ST.file.sha;
     const r=await fetch(API+path,{method:'PUT',headers:{Authorization:'Bearer '+tk(),'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);const j=await r.json();
     ST.file={path,sha:j.content.sha};ST.tutte=ST.tutte.filter(x=>x.path!==path).concat([{path,sha:j.content.sha,f:pulisci(f),mia:true}]);$('stato').textContent=f.fatta?'Serata salvata come fatta: le ore entrano nei totali.':'Serata salvata.';caricaTutte()}
   catch(e){$('stato').textContent='Non sono riuscito a salvare ('+e.message+'). Puoi scaricare il file e riprovare più tardi.'}
   $('salva').disabled=false}
-async function caricaTutte(){const box=$('salvate');try{const r=await fetch(API+'serate',{cache:'no-store'});
-    if(r.status===404){ST.tutte=[];box.innerHTML='<li class="nota">Ancora nessuna serata salvata.</li>';return}
+async function caricaTutte(){const box=$('salvate');for(const x of leggiLocali())if(!ST.tutte.some(y=>y.path===x.path))ST.tutte.push(x);
+  if(LOCALE){mostraSerate();return}
+  try{const r=await fetch(API+'serate',{cache:'no-store'});
+    if(r.status===404){ST.tutte=ST.tutte.filter(x=>x.mia);mostraSerate();return}
     const L=(await r.json()).filter(x=>x.name.endsWith('.json'));
     const F=await Promise.all(L.filter(x=>x.size<30000).slice(0,1500).map(x=>fetch(x.download_url+'?'+x.sha.slice(0,8)).then(r=>r.json()).then(f=>({path:x.path,sha:x.sha,f:pulisci(f)})).catch(()=>null)));
     const mie=ST.tutte.filter(x=>x.mia&&!F.some(y=>y&&y.path===x.path&&y.sha===x.sha));ST.tutte=F.filter(x=>x&&x.f).filter(x=>!mie.some(m=>m.path===x.path)).concat(mie);
-    const D=ST.tutte.filter(x=>x.f.data===ST.data);
-    box.innerHTML=D.length?D.map(x=>`<li><b>${esc(x.f.nickname)}</b>${x.f.fatta?' <span class="ok">fatta</span>':''} · ${K.flatMap(k=>x.f.piano[k].map(it=>`${esc(it.nome)} (${k})`)).join(', ')||'vuota'} <button class="mini" data-apri="${esc(x.path)}">apri</button></li>`).join(''):'<li class="nota">Nessuna serata salvata per questa data.</li>';
+    mostraSerate()}
+  catch(e){mostraSerate('Elenco delle serate su GitHub non raggiungibile.')}}
+function mostraSerate(err){const box=$('salvate'),D=ST.tutte.filter(x=>x.f.data===ST.data);
+    box.innerHTML=(err?`<li class="nota">${err}</li>`:'')+(D.length?D.map(x=>`<li><b>${esc(x.f.nickname)}</b>${x.f.fatta?' <span class="ok">fatta</span>':''} · ${K.flatMap(k=>x.f.piano[k].map(it=>`${esc(it.nome)} (${k})`)).join(', ')||'vuota'} ${x.locale?' <small>(sul dispositivo)</small>':''} <button class="mini" data-apri="${esc(x.path)}">apri</button></li>`).join(''):(err?'':`<li class="nota">Nessuna serata salvata per questa data${LOCALE?' su questo dispositivo. Le serate fatte altrove si riaprono con «Apri un file»':''}.</li>`));
     box.querySelectorAll('[data-apri]').forEach(b=>b.onclick=()=>{const x=ST.tutte.find(y=>y.path===b.dataset.apri);if(!x)return;const f=x.f;ST.file={path:x.path,sha:x.sha};ST.fatta=!!f.fatta;ST.nick=f.nickname||ST.nick;
       ST.opz={morto:f.morto,scarto:f.scarto,sqm:f.sqm,snr:f.snr,inizio:f.inizio};ST.piano={TDIG:f.piano.TDIG.map(x=>({...x,righe:x.righe.map(r=>({...r}))})),GSO:f.piano.GSO.map(x=>({...x,righe:x.righe.map(r=>({...r}))}))};
       opzUI();$('stato').textContent='Serata aperta: le modifiche si salvano sullo stesso file.';ridisegnaSeq()});
     aggiornaVis();disegnaAtlante();disegnaProgetti()}
-  catch(e){box.innerHTML='<li class="nota">Elenco delle serate non raggiungibile.</li>'}}
+/* «Apri un file»: serate scaricate prima (anche più file insieme); la prima della lista si apre, tutte contano nei progetti */
+async function apriFile(files){let n=0,prima=null;
+  for(const fl of files){try{const f=pulisci(JSON.parse(await fl.text()));if(!f)continue;const path='locale/'+fl.name.replace(/[^\w.-]/g,'_');
+      ST.tutte=ST.tutte.filter(x=>x.path!==path).concat([{path,sha:'',f,mia:true,locale:true}]);n++;prima=prima||{path,f}}catch(e){}}
+  if(!n){toast('Questo file non è una serata della pagina Astro');return}
+  scriviLocali();const f=prima.f;if(f.data!==ST.data){ST.data=f.data;$('data').value=f.data;try{await aggiorna()}catch(e){}}
+  ST.file={path:prima.path,sha:''};ST.fatta=!!f.fatta;ST.nick=f.nickname||ST.nick;ST.opz={morto:f.morto,scarto:f.scarto,sqm:f.sqm,snr:f.snr,inizio:f.inizio};
+  ST.piano={TDIG:f.piano.TDIG.map(x=>({...x,righe:x.righe.map(r=>({...r}))})),GSO:f.piano.GSO.map(x=>({...x,righe:x.righe.map(r=>({...r}))}))};
+  opzUI();ridisegnaSeq();mostraSerate();aggiornaVis();disegnaAtlante();disegnaProgetti();$('stato').textContent=n>1?`Aperte ${n} serate: quella del ${f.data} è nella sequenza, tutte contano nei progetti.`:'Serata aperta dal file.'}
 function scarica(){const f=fileSerata(),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(f,null,2)],{type:'application/json'}));a.download=`serata_${f.data}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
 
 /* ---------- guida passo passo: evidenzia un pezzo della pagina alla volta e spiega cosa toccare ---------- */
@@ -695,7 +716,8 @@ $('tab').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)dettaglio(tr
 ['oInizio','oMorto','oScarto','oSqm','oSnr'].forEach(i=>$(i).onchange=()=>{ST.opz={inizio:$('oInizio').value,morto:+$('oMorto').value||0,scarto:+$('oScarto').value||0,sqm:+$('oSqm').value||20.15,snr:+$('oSnr').value||20};
   salvaPref();aggiornaVis();disegnaAtlante();ridisegnaSeq();if(ST.sel)dettaglio(ST.sel)});
 $('nick').onchange=()=>{ST.nick=$('nick').value;salvaPref()};$('fatta').onchange=()=>{ST.fatta=$('fatta').checked};
-$('salva').onclick=salva;$('scarica').onclick=scarica;$('nuova').onclick=()=>{ST.file=null;ST.fatta=false;ST.piano={TDIG:[],GSO:[]};$('stato').textContent='';opzUI();ridisegnaSeq()};
+$('salva').onclick=salva;$('scarica').onclick=scarica;$('apriFile').onclick=()=>$('fileIn').click();$('fileIn').onchange=e=>{apriFile([...e.target.files]);e.target.value=''};
+if(LOCALE){$('salva').textContent='Salva sul dispositivo';$('salva').title='In questa versione le serate non vanno su GitHub: si scaricano come file e si riaprono con «Apri un file»'}$('nuova').onclick=()=>{ST.file=null;ST.fatta=false;ST.piano={TDIG:[],GSO:[]};$('stato').textContent='';opzUI();ridisegnaSeq()};
 const cambiaData=d=>{ST.data=d;$('data').value=d;aggiorna()};
 const spostaData=n=>{const [y,m,g]=ST.data.split('-').map(Number),x=new Date(Date.UTC(y,m-1,g)+n*864e5);cambiaData(x.toISOString().slice(0,10))};
 $('data').onchange=()=>{if($('data').value)cambiaData($('data').value)};$('dPrima').onclick=()=>spostaData(-1);$('dDopo').onclick=()=>spostaData(1);
