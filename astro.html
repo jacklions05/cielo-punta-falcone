@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astro · pianificare le riprese a Punta Falcone</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Cpath d='M8 50h48' stroke='%234a4a52' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 50C18 18 46 18 56 50' fill='none' stroke='%23f0a04b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 12l2.4 5.4 5.4 2.4-5.4 2.4L32 27.6l-2.4-5.4-5.4-2.4 5.4-2.4z' fill='%234fc1d6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23ecebe7'/%3E%3Ccircle cx='50' cy='12' r='1.6' fill='%23ecebe7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icona-astro-32.png">
+<link rel="apple-touch-icon" href="img/icona-astro-180.png">
+<meta name="theme-color" content="#0b0b0c">
 <style>
 :root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0a04b;--tdig:#f0a04b;--gso:#4fc1d6;--ok:#6fcf7f;--mah:#e7c55a;--no:#e46d5d;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
@@ -98,6 +102,11 @@ h3{font-size:1rem;margin:.8rem 0 .4rem}
 @media (max-width:1350px){#atl{grid-template-columns:240px minmax(0,1fr)}#det{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);max-height:none;z-index:8;border-radius:0;transform:translateX(105%);transition:transform .2s;box-shadow:-10px 0 30px rgba(0,0,0,.6)}#det.aperto{transform:none}}
 #detX{display:none}@media (max-width:1350px){#detX{display:inline-block}}
 </style>
+<script>/* statistiche GoatCounter (jacklionse), come nella mappa: #non-contarmi nella mappa esclude anche questa pagina (stesso localStorage) */
+(function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+function conta(path,title){try{if(!window.PF_NOCONTA&&window.goatcounter&&goatcounter.count)goatcounter.count({path:path,title:title||path,event:true})}catch(e){}}
+</script>
 </head>
 <body>
 <header>
@@ -639,7 +648,7 @@ function pulisci(f){if(!f||typeof f!=='object'||f.tipo!=='serata'||f.versione!==
 const b64=s=>btoa(unescape(encodeURIComponent(s)));
 async function salva(){const nick=($('nick').value||'').trim().replace(/[^\w .àèéìòù-]/gi,'').slice(0,30);if(!nick){toast('Scrivi il tuo nickname');$('nick').focus();return}
   if(!ST.piano.TDIG.length&&!ST.piano.GSO.length){toast('Aggiungi almeno un oggetto');return}
-  ST.nick=nick;salvaPref();const f=fileSerata();
+  ST.nick=nick;salvaPref();const f=fileSerata();conta('astro/salva',f.fatta?'Astro: serata fatta salvata':'Astro: serata salvata');
   if(LOCALE||(ST.file&&ST.file.path.startsWith('locale/'))){const path=ST.file&&ST.file.path.startsWith('locale/')?ST.file.path:`locale/${f.data}_${nick.replace(/\s+/g,'-')}_${Date.now().toString(36)}.json`;
     ST.file={path,sha:''};ST.tutte=ST.tutte.filter(x=>x.path!==path).concat([{path,sha:'',f:pulisci(f),mia:true,locale:true}]);scriviLocali();scarica();
     $('stato').textContent=(f.fatta?'Serata salvata come fatta: le ore entrano nei totali. ':'Serata salvata. ')+'Il file è scaricato sul tuo dispositivo: tienilo, con «Apri un file» la riapri anche da un altro dispositivo.';mostraSerate();return}
@@ -709,7 +718,7 @@ addEventListener('keydown',e=>{if(G<0||!$('guida'))return;if(e.key==='Escape')gu
 addEventListener('resize',()=>{if($('guida'))guida(G)});
 /* ---------- interfaccia ---------- */
 function opzUI(){$('nick').value=ST.nick;$('fatta').checked=ST.fatta;$('oInizio').value=ST.opz.inizio||'';$('oMorto').value=ST.opz.morto;$('oScarto').value=ST.opz.scarto;$('oSqm').value=ST.opz.sqm;$('oSnr').value=ST.opz.snr}
-function scheda(t){document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-'+t);
+function scheda(t){if(scheda.ult!==t){scheda.ult=t;conta('astro/scheda/'+t,'Astro: scheda '+t)}document.querySelectorAll('nav [data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=='s-'+t);
   try{history.replaceState(null,'','#'+t)}catch(e){}if(t==='seq')ridisegnaSeq();if(t==='prj')disegnaProgetti();if(t==='miei')disegnaMiei()}
 document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>scheda(b.dataset.t));
 addEventListener('keydown',e=>{if(e.key==='Escape')$('det').classList.remove('aperto')});

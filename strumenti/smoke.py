@@ -4,9 +4,12 @@ PAGINA=(QUI.parent/'index.html').as_uri()
 from playwright.sync_api import sync_playwright
 import sys
 URL='http://localhost:8765/index.html'
+def lancia(p):
+    try: return p.chromium.launch()
+    except Exception: return p.chromium.launch(executable_path='/usr/bin/google-chrome')
 def run(vp,tag):
     with sync_playwright() as p:
-        br=p.chromium.launch(); errs=[]; pg=br.new_page(viewport=vp)
+        br=lancia(p); errs=[]; pg=br.new_page(viewport=vp)
         pg.on('pageerror',lambda e:errs.append('PAGEERR '+str(e)+' | '+str(getattr(e,'stack',''))[:600]))
         pg.on('console',lambda m:errs.append('CONSOLE '+m.text) if m.type=='error' else None)
         pg.goto(URL); pg.wait_for_timeout(4000)
@@ -55,6 +58,12 @@ def run(vp,tag):
         clk('#tPark'); pg.wait_for_timeout(6000)
         clk('#bCupola'); pg.wait_for_timeout(800)
         clk('#bSuoni'); pg.wait_for_timeout(500); clk('#bSuoni')
+        # galleria: tutte le categorie e tutti gli oggetti
+        clk('#bGlr'); pg.wait_for_timeout(600)
+        note.append(('galleria categorie', ev("$('glrCorpo').querySelectorAll('[data-cat]').length")))
+        note.append(('galleria oggetti provati', ev("""(()=>{let k=0;for(const c of GLR_CAT){glrVai(c[0]);for(const b of [...$('glrCorpo').querySelectorAll('[data-ogg]')]){glrVai(c[0],b.dataset.ogg);k++}}glrVai(null);return k})()""")))
+        pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+        note.append(('galleria chiusa', ev("$('glr').hidden")))
         pg.screenshot(path=f'smoke_{tag}.png')
         br.close()
         return errs,note
