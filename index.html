@@ -3592,8 +3592,9 @@ function glrCat(o){if(o.kind!=='dso')return o.kind==='asteroide'?'cometa':(GLR_C
 const glrOgg=()=>OGGETTI.filter(o=>!o.dafare&&o.foto.length);
 const glrFoto=o=>o.foto.slice().sort((a,b)=>b.data.localeCompare(a.data));
 const glrUltima=o=>o.foto.reduce((m,f)=>f.data>m?f.data:m,'');
-/* la foto che rappresenta l'oggetto: la più recente con un'immagine, preferendo il sito attuale */
-function glrRappr(o){const F=glrFoto(o);return F.find(f=>f.img&&f.fonte==='nuovo')||F.find(f=>f.img)||F[0]}
+/* la foto che rappresenta l'oggetto: quella scelta a mano in GLR_SCELTA (immagine pulita, senza scritte o frecce), altrimenti la più recente con un'immagine, preferendo il sito attuale */
+const GLR_SCELTA={"N7331":"https://web.astropiombino.org/galassia-ngc-7331-ottobre-2023/","M87":"https://www.astropiombino.org/index.php?title=M_87_26-04-19","SATURNO":"https://web.astropiombino.org/giove-saturno-13-11-2020/","NEOWISE":"https://web.astropiombino.org/cometa-c-2020-f3-neowise-luglio-2020/","M57":"https://www.astropiombino.org/index.php?title=M_57_10-05-2018","GIOVE":"https://www.astropiombino.org/index.php?title=Giove_-_opposizione_07_04_2017","M53":"https://web.astropiombino.org/ammasso-globulare-m-53-31-05-2021/"};
+function glrRappr(o){const F=glrFoto(o),sc=GLR_SCELTA[o.id]&&F.find(f=>f.url===GLR_SCELTA[o.id]&&f.img);if(sc)return sc;return F.find(f=>f.img&&f.fonte==='nuovo')||F.find(f=>f.img)||F[0]}
 function glrHD(f,o){const v=IMGO[f.url+'#'+o.id]||IMG[f.url];return v?IMGB[v[0]]+v.slice(2):null}
 let GLR_RIP=null; /* data di ripresa letta dal titolo, come nella timeline */
 function glrRip(f){if(!GLR_RIP){GLR_RIP={};try{for(const v of tlVoci())GLR_RIP[v.url]=v.rip}catch(e){}}return GLR_RIP[f.url]}
