@@ -212,30 +212,30 @@ button.mini{font-size:.72rem;padding:.3rem .6rem}
 #tl .tlCorpo{max-width:1100px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 #tl .tlAnno{position:sticky;top:var(--tl-testa,120px);z-index:2;background:linear-gradient(#0a0908 70%,rgba(10,9,8,0));padding:14px 0 6px;font:600 1.05rem var(--f-display);color:var(--accent);display:flex;gap:8px;align-items:baseline}
 #tl .tlAnno small{color:var(--muted);font:400 .75rem var(--f-ui)}
-#tl .tlVoce{display:grid;grid-template-columns:144px minmax(0,1fr) 196px;gap:14px;padding:12px 0;border-top:1px solid #1c1b19;align-items:start}
-#tl .tlTh{width:144px;height:108px;padding:0;border-radius:8px;overflow:hidden;background:#151413;border:1px solid var(--rule);position:relative;display:block}
-#tl .tlTh img{width:100%;height:100%;object-fit:cover;display:block}
-#tl .tlTh span{position:absolute;left:0;right:0;bottom:0;font:500 .68rem/1 var(--f-ui);padding:.35rem .4rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;text-align:left;opacity:.9}
-#tl .tlTh:hover{border-color:var(--accent)}
-#tl .tlTit{font:600 .98rem/1.25 var(--f-ui);margin:0 0 4px;text-transform:none;letter-spacing:normal;color:var(--ink)}
-#tl .tlTit a{color:var(--ink);text-decoration:none}
-#tl .tlTit a:hover{text-decoration:underline;color:var(--accent)}
-#tl dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.8rem}
-#tl dt{color:var(--muted)}
-#tl dd{margin:0;min-width:0}
-#tl .tlOgg{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-#tl .tlOgg button{font-size:.75rem;padding:.35rem .6rem;border-radius:12px}
-#tl .tlOgg button i{font-style:normal;color:var(--muted)}
-#tl .tlBadge{display:inline-block;font:500 .66rem/1 var(--f-ui);padding:.2rem .4rem;border-radius:6px;border:1px solid #5a4a2e;color:var(--accent);margin-left:6px;vertical-align:2px}
-#tl .tlMappa{width:196px}
-#tl .tlMappa canvas{width:196px;height:130px;max-width:100%;display:block;border-radius:8px;border:1px solid var(--rule);background:#060606;cursor:pointer}
-#tl .tlMappa div{font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.3}
+#tl .tlVoce,#glr .glrArt .tlVoce{display:grid;grid-template-columns:144px minmax(0,1fr) 196px;gap:14px;padding:12px 0;border-top:1px solid #1c1b19;align-items:start}
+#tl .tlTh,#glr .glrArt .tlTh{width:144px;height:108px;padding:0;border-radius:8px;overflow:hidden;background:#151413;border:1px solid var(--rule);position:relative;display:block}
+#tl .tlTh img,#glr .glrArt .tlTh img{width:100%;height:100%;object-fit:cover;display:block}
+#tl .tlTh span,#glr .glrArt .tlTh span{position:absolute;left:0;right:0;bottom:0;font:500 .68rem/1 var(--f-ui);padding:.35rem .4rem;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff;text-align:left;opacity:.9}
+#tl .tlTh:hover,#glr .glrArt .tlTh:hover{border-color:var(--accent)}
+#tl .tlTit,#glr .glrArt .tlTit{font:600 .98rem/1.25 var(--f-ui);margin:0 0 4px;text-transform:none;letter-spacing:normal;color:var(--ink)}
+#tl .tlTit a,#glr .glrArt .tlTit a{color:var(--ink);text-decoration:none}
+#tl .tlTit a:hover,#glr .glrArt .tlTit a:hover{text-decoration:underline;color:var(--accent)}
+#tl dl,#glr .glrArt dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:.8rem}
+#tl dt,#glr .glrArt dt{color:var(--muted)}
+#tl dd,#glr .glrArt dd{margin:0;min-width:0}
+#tl .tlOgg,#glr .glrArt .tlOgg{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+#tl .tlOgg button,#glr .glrArt .tlOgg button{font-size:.75rem;padding:.35rem .6rem;border-radius:12px}
+#tl .tlOgg button i,#glr .glrArt .tlOgg button i{font-style:normal;color:var(--muted)}
+#tl .tlBadge,#glr .glrArt .tlBadge{display:inline-block;font:500 .66rem/1 var(--f-ui);padding:.2rem .4rem;border-radius:6px;border:1px solid #5a4a2e;color:var(--accent);margin-left:6px;vertical-align:2px}
+#tl .tlMappa,#glr .glrArt .tlMappa{width:196px}
+#tl .tlMappa canvas,#glr .glrArt .tlMappa canvas{width:196px;height:130px;max-width:100%;display:block;border-radius:8px;border:1px solid var(--rule);background:#060606;cursor:pointer}
+#tl .tlMappa div,#glr .glrArt .tlMappa div{font-size:.7rem;color:var(--muted);margin-top:4px;line-height:1.3}
 #tl .tlVuoto{color:var(--muted);padding:30px 0;text-align:center}
 @media (max-width:760px){
-  #tl .tlVoce{grid-template-columns:112px minmax(0,1fr);gap:10px}
-  #tl .tlTh{width:112px;height:84px}
-  #tl .tlMappa{grid-column:1 / -1;width:100%}
-  #tl .tlMappa canvas{width:100%;height:110px}
+  #tl .tlVoce,#glr .glrArt .tlVoce{grid-template-columns:112px minmax(0,1fr);gap:10px}
+  #tl .tlTh,#glr .glrArt .tlTh{width:112px;height:84px}
+  #tl .tlMappa,#glr .glrArt .tlMappa{grid-column:1 / -1;width:100%}
+  #tl .tlMappa canvas,#glr .glrArt .tlMappa canvas{width:100%;height:110px}
   #tl .tlFiltri select{flex:1 1 40%}
   #tl #tlFiltriB{display:inline-block}
   #tl .tlFiltri:not(.aperti) select,#tl .tlFiltri:not(.aperti) #tlAzzera{display:none}
@@ -267,7 +267,7 @@ button.mini{font-size:.72rem;padding:.3rem .6rem}
    Restano selezionabili i campi e i testi informativi (si seleziona tenendo premuto lì sopra) */
 html{-webkit-tap-highlight-color:transparent}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea,select,#panel h2,#panel .hint,#panel dl,#panel .photo .t,#tl dl,#tl .tlTit,#cf .cfInfo,#ocuInfo,#sctTesto,#toast{-webkit-user-select:text;user-select:text}
+input,textarea,select,#panel h2,#panel .hint,#panel dl,#panel .photo .t,#tl dl,#tl .tlTit,#cf .cfInfo,#ocuInfo,#sctTesto,#toast,#glr .glrArt dl,#glr .glrArt .tlTit{-webkit-user-select:text;user-select:text}
 canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* ===== Visita l'osservatorio: contatti e prenotazione ===== */
 /* serate di astrofotografia (parte soci) */
@@ -3596,8 +3596,6 @@ const glrUltima=o=>o.foto.reduce((m,f)=>f.data>m?f.data:m,'');
 const GLR_SCELTA={"N7331":"https://web.astropiombino.org/galassia-ngc-7331-ottobre-2023/","M87":"https://www.astropiombino.org/index.php?title=M_87_26-04-19","SATURNO":"https://web.astropiombino.org/giove-saturno-13-11-2020/","NEOWISE":"https://web.astropiombino.org/cometa-c-2020-f3-neowise-luglio-2020/","M57":"https://www.astropiombino.org/index.php?title=M_57_10-05-2018","GIOVE":"https://www.astropiombino.org/index.php?title=Giove_-_opposizione_07_04_2017","M53":"https://web.astropiombino.org/ammasso-globulare-m-53-31-05-2021/"};
 function glrRappr(o){const F=glrFoto(o),sc=GLR_SCELTA[o.id]&&F.find(f=>f.url===GLR_SCELTA[o.id]&&f.img);if(sc)return sc;return F.find(f=>f.img&&f.fonte==='nuovo')||F.find(f=>f.img)||F[0]}
 function glrHD(f,o){const v=IMGO[f.url+'#'+o.id]||IMG[f.url];return v?IMGB[v[0]]+v.slice(2):null}
-let GLR_RIP=null; /* data di ripresa letta dal titolo, come nella timeline */
-function glrRip(f){if(!GLR_RIP){GLR_RIP={};try{for(const v of tlVoci())GLR_RIP[v.url]=v.rip}catch(e){}}return GLR_RIP[f.url]}
 /* immagine: miniatura subito, poi la 720×480 sopra quando arriva */
 function glrBox(f,o,extra){const hd=f&&!GLR.noHD?glrHD(f,o):null;
   return `<div class="glrImg"${f&&!f.img?` data-carta="${o.id}"`:''}>${f&&f.img?`<img src="${f.img}" alt="" loading="lazy" decoding="async">`:''}${hd&&hd!==f.img?`<img class="hd" data-hd="${hd}" alt="" decoding="async" referrerpolicy="no-referrer">`:''}${extra||''}</div>`}
@@ -3646,12 +3644,17 @@ function glrOggetto(){const o=OGGETTI.find(x=>x.id===GLR.ogg);if(!o){GLR.ogg=nul
     <dt>Foto</dt><dd>${glrN(F.length,'foto','foto')}${F.length>1?' dal '+tlData(F[F.length-1].data)+' al '+tlData(F[0].data):' del '+tlData(F[0].data)}</dd>${s?`<dt>Strumenti</dt><dd>${s}</dd>`:''}</dl>
     <div class="glrBott">${o.kind!=='evento'?`<button class="mini" id="glrCielo">Mostra nel cielo</button>`:''}${F.length>1?`<button class="mini" id="glrCf">Confronta le foto</button>`:''}${wikiUrl(o)?`<a class="wiki" href="${wikiUrl(o)}" target="_blank" rel="noopener">Wikipedia ↗</a>`:''}</div></div>
     ${glrBox(r,o)}</div>
-    <div class="glrGriglia piccola">${F.map(f=>{const rip=glrRip(f),sito=f.fonte==='storico'?(f.url.includes('win.astropiombino')?'sito 1999–2008':'sito storico'):f.fonte==='esterno'?'sito UAI':'';
-      return `<a class="glrCard glrFoto" href="${f.url}" target="_blank" rel="noopener" aria-label="${f.titolo}, apri l'articolo">${glrBox(f,o)}
-      <div class="glrTesto"><b>${f.titolo}</b>${f.fonte==='storico'&&!f.url.includes('win.astropiombino')?'Immagine del ':'Pubblicata il '}${tlData(f.data)}${rip?'<br>Ripresa: '+rip:''}${f.str.length?'<br>'+glrNomeStr(f.str):''}${f.altri.length?'<br>Anche: '+f.altri.map(x=>(CATALOGO[x]||SPECIALI[x]||[x])[0]).join(', '):''}${sito?'<br>'+sito:''}<br><i>Apri l’articolo ↗</i></div></a>`}).join('')}</div>`;
+    <div class="glrArt">${glrArticoli(o).map(tlVoce).join('')}</div>`;
+  {const C=$('glrCorpo');if(GLR.cobs)GLR.cobs.disconnect();
+   GLR.cobs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){GLR.cobs.unobserve(e.target);tlDisegna(e.target)}}),{root:$('glr'),rootMargin:'300px'});
+   C.querySelectorAll('.glrArt canvas[data-k]').forEach(c=>{GLR.cobs.observe(c);c.onclick=()=>{glrApri(false);vaiA(o)}});
+   C.querySelectorAll('.glrArt [data-vai]').forEach(b=>b.onclick=()=>{const x=OGGETTI.find(y=>y.id===b.dataset.vai);if(x){glrApri(false);vaiA(x)}})}
   if($('glrCielo'))$('glrCielo').onclick=()=>{glrApri(false);vaiA(o)};
   if($('glrCf'))$('glrCf').onclick=()=>cfApri(o.id);
   glrBriciAttiva()}
+/* gli articoli dell'oggetto con la stessa scheda della timeline (tlVoce): l'oggetto aperto per primo e la sua immagine */
+function glrArticoli(o){return tlVoci().filter(v=>v.og.some(x=>x.id===o.id)).sort((a,b)=>b.data.localeCompare(a.data)||b.k-a.k)
+  .map(v=>Object.assign({},v,{og:[o,...v.og.filter(x=>x.id!==o.id)],img:imgDi(v.url,o.id)}))}
 function glrBriciAttiva(){$('glrBrici').querySelectorAll('[data-su]').forEach(b=>b.onclick=()=>glrVai(b.dataset.su||null))}
 function glrMostra(){if(GLR.ogg)glrOggetto();else if(GLR.cat)glrCategoria();else glrCategorie();glrAttiva();
   const h='#galleria'+(GLR.cat?'/'+GLR.cat+(GLR.ogg?'/'+GLR.ogg:''):'');if(location.hash!==h)history.replaceState(null,'',h)}
