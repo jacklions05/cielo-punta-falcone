@@ -159,6 +159,7 @@ function conta(path,title){try{if(!window.PF_NOCONTA&&window.goatcounter&&goatco
       <label><input type="checkbox" data-li="messier" checked> Messier</label>
       <label><input type="checkbox" data-li="facile" checked> Consigliati facili</label>
       <label><input type="checkbox" data-li="rasc" checked> RASC Finest NGC</label>
+      <label><input type="checkbox" data-li="altri" checked> Altri consigliati</label>
       <label><input type="checkbox" data-li="hcg" checked> Gruppi di Hickson</label>
       <label><input type="checkbox" data-li="miei" checked> Oggetti miei</label>
       <h3>Tipo</h3>
@@ -492,6 +493,19 @@ function qualita(o,t){const lv=[[10,'appena accettabile'],[20,'buona'],[30,'otti
     return `<p class="nota"><b>TDIG in LRGB</b>, foto buona: L ${fmtH(h[0])} + R ${fmtH(h[1])} + G ${fmtH(h[2])} + B ${fmtH(h[3])} = <b>${fmtH(h.reduce((a,b)=>a+b,0))}</b>. Ai colori basta un terzo dell'SNR della luminanza.</p>`})();
   return `<table><tr><th></th>${lv.map(([s,n])=>`<th>${n}<br><small>SNR ${s}</small></th>`).join('')}</tr>${r}</table>${lrgb}
     <p class="nota">L'SNR (segnale/rumore) dice quanto il segnale dell'oggetto si stacca dal rumore nelle parti deboli. Cresce come la radice del tempo: raddoppiando le ore migliora del 41%, e per raddoppiarlo serve 4 volte il tempo. Per questo il salto da 1 a 2 ore si vede molto più di quello da 100 a 200. La «buona» è un buon compromesso; oltre l'«ottima» il guadagno costa caro.</p>`}
+/* foto di riferimento su AstroBin e altrove, fatte con strumenti simili al TDIG (o utili per confronto) */
+const RIF={NGC2170X:[
+  ['RCOS 14,5″ f/9 · STL11000 · 45 h LRGB (mosaico di 2 campi)','Rob Gendler','http://www.robgendlerastropics.com/NGC2170AU.html'],
+  ['PlaneWave CDK14 (356 mm) · FLI PL16803','Casey Good','https://www.astrobin.com/mwbn63/'],
+  ['PlaneWave CDK17 · STXL-11002 · 16 h 20 min','Michael Haller','https://app.astrobin.com/i/k4i2qv'],
+  ['PlaneWave CDK17 · QHY600 · 10 h LRGB','','https://app.astrobin.com/i/t5enwc'],
+  ['PlaneWave CDK17 · STXL-11002 · 20 h LRGB','AAPOD2','https://www.aapod2.com/blog/ngc2170'],
+  ['RCOS 20″ f/8 · STL-11000M','Russell Croman','https://www.astrobin.com/cjgpte/'],
+  ['GSO RC10 f/8 · ASI2600MM · 4 h 45 min LRGB','Michael Broyles','https://app.astrobin.com/i/pdhzk4'],
+  ['GSO RC10 con riduttore 0,67× · SX-H694 · 24,5 h HaLRGB','noodle','https://www.astrobin.com/j64r5u/B/'],
+  ['PlaneWave CDK24 · QHY600 · 7 h LRGB','Juan García','https://app.astrobin.com/i/lp3dtn'],
+  ['PlaneWave CDK24 · ASI6200MM · 25 h 50 min LRGB','Ani Shastry','https://app.astrobin.com/i/a667ar']]};
+const rifHtml=id=>RIF[id]?`<h3>Foto di riferimento</h3><ul class="rif">${RIF[id].map(([t,a,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${a?' · '+esc(a):''}</li>`).join('')}</ul><p class="nota">Quasi tutte da siti remoti con cielo buio e l'oggetto più alto che da Punta Falcone: prendi i tempi come minimo.</p>`:'';
 function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.get(id),N=ST.notte,t=V.cul&&V.cul.t;
   document.querySelectorAll('#tab tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
   const curve=[{v:V.curva,col:'#ecebe7',nome:o.n},{v:curvaLuna(),col:'#8a8880',dash:'5 4',w:1.5,nome:'Luna'}];
@@ -513,6 +527,7 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
     <h3>Tempo per filtro</h3>
     <table><tr><th></th><th>filtro</th><th>servono</th><th>fatte</th><th>mancano</th></tr>${righe}</table>
     <p class="nota">Con il cielo di questa notte all'ora in cui l'oggetto è più alto; SNR ${ST.opz.snr} (metà in R, G, B).</p>
+    ${rifHtml(id)}
     <p class="riga"><button class="pri" data-agg="TDIG">+ alla sequenza del TDIG</button><button class="pri" data-agg="GSO">+ alla sequenza del GSO</button></p>
     <p class="link">${o.li.some(x=>x==='hcg'||x==='miei')?'':`<a href="./#${encodeURIComponent(o.n.replace(/\s/g,''))}" target="mappa">Dov'è nel cielo (mappa)</a>`} <a href="https://www.astrobin.com/search/?q=${encodeURIComponent(o.n)}" target="_blank" rel="noopener">Foto su AstroBin</a> <a href="https://telescopius.com/" target="_blank" rel="noopener">Telescopius</a></p>`;
   $('detX').onclick=()=>$('det').classList.remove('aperto');
