@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Astro · pianificare le riprese a Punta Falcone</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Cpath d='M8 50h48' stroke='%234a4a52' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M8 50C18 18 46 18 56 50' fill='none' stroke='%23f0a04b' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M32 12l2.4 5.4 5.4 2.4-5.4 2.4L32 27.6l-2.4-5.4-5.4-2.4 5.4-2.4z' fill='%234fc1d6'/%3E%3Ccircle cx='14' cy='14' r='2' fill='%23ecebe7'/%3E%3Ccircle cx='50' cy='12' r='1.6' fill='%23ecebe7'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CclipPath id='p'%3E%3Ccircle cx='32' cy='32' r='13'/%3E%3C/clipPath%3E%3CclipPath id='f'%3E%3Crect x='0' y='32' width='64' height='32'/%3E%3C/clipPath%3E%3CradialGradient id='g' cx='.38' cy='.35' r='.75'%3E%3Cstop offset='0' stop-color='%23f3dfb0'/%3E%3Cstop offset='.7' stop-color='%23d6b47a'/%3E%3Cstop offset='1' stop-color='%238a6c3e'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23141416'/%3E%3Ccircle cx='9' cy='12' r='1.3' fill='%23ecebe7'/%3E%3Ccircle cx='55' cy='9' r='1' fill='%23ecebe7'/%3E%3Ccircle cx='52' cy='55' r='1.2' fill='%23ecebe7'/%3E%3Cg transform='rotate(-20 32 32)'%3E%3Cellipse cx='32' cy='32' rx='27' ry='8' fill='none' stroke='%23cdb78c' stroke-width='3.4'/%3E%3Cellipse cx='32' cy='32' rx='21.5' ry='6.1' fill='none' stroke='%23a8915f' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='13' fill='url(%23g)'/%3E%3Cg clip-path='url(%23p)' opacity='.55'%3E%3Crect x='15' y='24' width='34' height='2.4' fill='%23b38a50'/%3E%3Crect x='15' y='29' width='34' height='1.6' fill='%23f1dcaa'/%3E%3Crect x='15' y='36.5' width='34' height='2.6' fill='%23a97f48'/%3E%3Crect x='15' y='41' width='34' height='1.8' fill='%239a7444'/%3E%3Cellipse cx='32' cy='35.6' rx='22' ry='3' fill='%232a2116'/%3E%3C/g%3E%3Cg clip-path='url(%23f)'%3E%3Cellipse cx='32' cy='32' rx='27' ry='8' fill='none' stroke='%23cdb78c' stroke-width='3.4'/%3E%3Cellipse cx='32' cy='32' rx='21.5' ry='6.1' fill='none' stroke='%23a8915f' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="img/icona-astro-32.png">
 <link rel="apple-touch-icon" href="img/icona-astro-180.png">
 <meta name="theme-color" content="#0b0b0c">
@@ -159,7 +159,6 @@ function conta(path,title){try{if(!window.PF_NOCONTA&&window.goatcounter&&goatco
       <label><input type="checkbox" data-li="messier" checked> Messier</label>
       <label><input type="checkbox" data-li="facile" checked> Consigliati facili</label>
       <label><input type="checkbox" data-li="rasc" checked> RASC Finest NGC</label>
-      <label><input type="checkbox" data-li="altri" checked> Altri consigliati</label>
       <label><input type="checkbox" data-li="hcg" checked> Gruppi di Hickson</label>
       <label><input type="checkbox" data-li="miei" checked> Oggetti miei</label>
       <h3>Tipo</h3>
@@ -493,19 +492,18 @@ function qualita(o,t){const lv=[[10,'appena accettabile'],[20,'buona'],[30,'otti
     return `<p class="nota"><b>TDIG in LRGB</b>, foto buona: L ${fmtH(h[0])} + R ${fmtH(h[1])} + G ${fmtH(h[2])} + B ${fmtH(h[3])} = <b>${fmtH(h.reduce((a,b)=>a+b,0))}</b>. Ai colori basta un terzo dell'SNR della luminanza.</p>`})();
   return `<table><tr><th></th>${lv.map(([s,n])=>`<th>${n}<br><small>SNR ${s}</small></th>`).join('')}</tr>${r}</table>${lrgb}
     <p class="nota">L'SNR (segnale/rumore) dice quanto il segnale dell'oggetto si stacca dal rumore nelle parti deboli. Cresce come la radice del tempo: raddoppiando le ore migliora del 41%, e per raddoppiarlo serve 4 volte il tempo. Per questo il salto da 1 a 2 ore si vede molto più di quello da 100 a 200. La «buona» è un buon compromesso; oltre l'«ottima» il guadagno costa caro.</p>`}
-/* foto di riferimento su AstroBin e altrove, fatte con strumenti simili al TDIG (o utili per confronto) */
-const RIF={NGC2170X:[
-  ['RCOS 14,5″ f/9 · STL11000 · 45 h LRGB (mosaico di 2 campi)','Rob Gendler','http://www.robgendlerastropics.com/NGC2170AU.html'],
-  ['PlaneWave CDK14 (356 mm) · FLI PL16803','Casey Good','https://www.astrobin.com/mwbn63/'],
-  ['PlaneWave CDK17 · STXL-11002 · 16 h 20 min','Michael Haller','https://app.astrobin.com/i/k4i2qv'],
-  ['PlaneWave CDK17 · QHY600 · 10 h LRGB','','https://app.astrobin.com/i/t5enwc'],
-  ['PlaneWave CDK17 · STXL-11002 · 20 h LRGB','AAPOD2','https://www.aapod2.com/blog/ngc2170'],
-  ['RCOS 20″ f/8 · STL-11000M','Russell Croman','https://www.astrobin.com/cjgpte/'],
-  ['GSO RC10 f/8 · ASI2600MM · 4 h 45 min LRGB','Michael Broyles','https://app.astrobin.com/i/pdhzk4'],
-  ['GSO RC10 con riduttore 0,67× · SX-H694 · 24,5 h HaLRGB','noodle','https://www.astrobin.com/j64r5u/B/'],
-  ['PlaneWave CDK24 · QHY600 · 7 h LRGB','Juan García','https://app.astrobin.com/i/lp3dtn'],
-  ['PlaneWave CDK24 · ASI6200MM · 25 h 50 min LRGB','Ani Shastry','https://app.astrobin.com/i/a667ar']]};
-const rifHtml=id=>RIF[id]?`<h3>Foto di riferimento</h3><ul class="rif">${RIF[id].map(([t,a,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${a?' · '+esc(a):''}</li>`).join('')}</ul><p class="nota">Quasi tutte da siti remoti con cielo buio e l'oggetto più alto che da Punta Falcone: prendi i tempi come minimo.</p>`:'';
+/* immagine dell'oggetto da Wikipedia (solo in questa pagina): riassunto della voce inglese, che segue i rinvii (Messier 31 → Andromeda Galaxy) */
+const WIKI_IMG=new Map();
+function wikiTitolo(o){if(o.li.includes('miei'))return null;const n=o.n.trim();let m;
+  if((m=n.match(/^M\s*(\d+)$/)))return 'Messier '+m[1];
+  if((m=n.match(/^HCG\s*(\d+)$/)))return 'Hickson Compact Group '+m[1];
+  return /^(NGC|IC)\s*\d+/.test(n)?n.replace(/\s+/,' '):null}
+async function wikiImmagine(o){const t=wikiTitolo(o);if(!t)return null;if(WIKI_IMG.has(t))return WIKI_IMG.get(t);
+  let r=null;try{const j=await (await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(t))).json();
+    const im=j.originalimage||j.thumbnail;if(im&&im.source)r={src:(j.thumbnail&&j.thumbnail.source)||im.source,pag:j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page,tit:j.title}}catch(e){}
+  WIKI_IMG.set(t,r);return r}
+function mostraWiki(o){const box=$('wikiImg');if(!box)return;wikiImmagine(o).then(r=>{if(ST.sel!==o.id||!$('wikiImg'))return;
+  $('wikiImg').innerHTML=r?`<a href="${esc(r.pag||'#')}" target="_blank" rel="noopener"><img src="${esc(r.src)}" alt="${esc(o.n)}" loading="lazy" style="width:100%;max-height:260px;object-fit:cover;border-radius:10px;display:block"></a><p class="nota" style="margin:.25rem 0 0">Immagine da Wikipedia (${esc(r.tit||'')}), non fatta da noi.</p>`:''})}
 function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.get(id),N=ST.notte,t=V.cul&&V.cul.t;
   document.querySelectorAll('#tab tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===id));
   const curve=[{v:V.curva,col:'#ecebe7',nome:o.n},{v:curvaLuna(),col:'#8a8880',dash:'5 4',w:1.5,nome:'Luna'}];
@@ -515,6 +513,7 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
   $('det').classList.add('aperto');
   $('det').innerHTML=`<div class="riga" style="justify-content:space-between"><h2 style="margin:0">${esc(o.n)}</h2><span class="riga"><span class="tipo">${TIPO_NOME[o.t]||o.t}</span><button class="mini" id="detX" aria-label="Chiudi la scheda">✕</button></span></div>
     <p class="nota" style="margin-top:.2rem">${esc(o.al||'')}</p>
+    <div id="wikiImg"></div>
     <p><span style="color:var(--tdig)">TDIG</span> ${difTag(V.difTDIG)||'—'} &nbsp; <span style="color:var(--gso)">GSO</span> ${difTag(V.difGSO)||'—'}</p>
     <p>mag ${virg(o.m)} · ${o.A?virg(o.A)+'′ × '+virg(o.B||o.A)+'′':'dimensioni ignote'} · ${muDi(o)!=null?'μ <b>'+virg(muDi(o))+'</b> mag/″²':o.ms!=null?'stelle fino a mag '+virg(o.ms):'μ da trovare'}<br>
     <small>${esc(o.met||'')}</small>${obiettivo(o)}</p>
@@ -527,10 +526,10 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
     <h3>Tempo per filtro</h3>
     <table><tr><th></th><th>filtro</th><th>servono</th><th>fatte</th><th>mancano</th></tr>${righe}</table>
     <p class="nota">Con il cielo di questa notte all'ora in cui l'oggetto è più alto; SNR ${ST.opz.snr} (metà in R, G, B).</p>
-    ${rifHtml(id)}
     <p class="riga"><button class="pri" data-agg="TDIG">+ alla sequenza del TDIG</button><button class="pri" data-agg="GSO">+ alla sequenza del GSO</button></p>
     <p class="link">${o.li.some(x=>x==='hcg'||x==='miei')?'':`<a href="./#${encodeURIComponent(o.n.replace(/\s/g,''))}" target="mappa">Dov'è nel cielo (mappa)</a>`} <a href="https://www.astrobin.com/search/?q=${encodeURIComponent(o.n)}" target="_blank" rel="noopener">Foto su AstroBin</a> <a href="https://telescopius.com/" target="_blank" rel="noopener">Telescopius</a></p>`;
   $('detX').onclick=()=>$('det').classList.remove('aperto');
+  mostraWiki(o);
   $('muU').onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(isFinite(v)&&v>10&&v<30)ST.mu[id]=v;else delete ST.mu[id];salvaPref();catalogo();aggiornaVis();disegnaAtlante();dettaglio(id)};
   $('det').querySelectorAll('[data-agg]').forEach(b=>b.onclick=()=>aggiungi(b.dataset.agg,id))}
 /* campo dei due strumenti con l'oggetto (ellisse) o le galassie del gruppo */
