@@ -450,6 +450,14 @@ table.sesMet td.ok{background:rgba(70,160,90,.28)} table.sesMet td.mah{backgroun
 #gal .galTesto p{margin:0 0 .85em}
 #gal .galLargo{max-width:820px}
 #gal .galFig{margin:0 0 14px;background:#efe8d8;border-radius:10px;padding:12px;color:#2a241c}
+.galPan{margin:10px 0 12px;background:#efe8d8;border-radius:14px;padding:10px 12px 12px;color:#2a241c}
+.galPan h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#6b5a3e}
+.galPan img{display:block;max-width:100%;max-height:150px;width:auto;height:auto;margin:0 auto 6px;mix-blend-mode:multiply;cursor:pointer}
+.galPan p{margin:0 0 8px;font-size:.82rem;line-height:1.45;color:#2a241c;user-select:text;-webkit-user-select:text}
+.galPan .galPanCap{font-size:.72rem;color:#5a4e40;text-align:center;margin-bottom:6px}
+.galPan button{width:100%;background:#2a241c;color:#efe8d8;border:0;border-radius:999px;padding:8px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.galPan button:hover{background:#463c2e}
+#glr .galPan{max-width:520px;margin:14px 0 18px}
 #gal .galFig img{display:block;width:100%;height:auto;margin:0 auto;mix-blend-mode:multiply}
 #gal .galFig figcaption{font-size:.78rem;line-height:1.4;margin-top:8px;color:#4a4136}
 #gal .galFig.galStretta img{max-width:260px}
@@ -2834,7 +2842,7 @@ function select(id,keep){
     <dl class="facts" id="pFacts"></dl>
     ${o.kind==='evento'?'':`<div class="ctrls">${o.kind!=='paesaggio'?'<button id="pTransit">Porta il cielo al transito</button>':''}<button id="pCenter">${o.kind==='paesaggio'?"Guarda verso l'Elba":'Centra'}</button></div>`}
     ${o._sn?`<p class="hint">Supernova fotografata qui: ${o._sn.map(([n,i])=>`<b>${n}</b> (${i})`).join(', ')}</p>`:''}
-    ${o.foto.length?`<button class="pConfronta" id="pConfronta">${o.foto.length>1?'Confronta le foto ('+o.foto.length+')':'Foto in grande'}</button>`:''}
+    ${galPan(o)}${o.foto.length?`<button class="pConfronta" id="pConfronta">${o.foto.length>1?'Confronta le foto ('+o.foto.length+')':'Foto in grande'}</button>`:''}
     <h3>Su Astroimmagini · ${fotos.length} ${fotos.length===1?'articolo':'articoli'}</h3>${fotos.some(f=>f.fonte==='storico')&&fotos.some(f=>f.fonte!=='storico')?'<p class="legenda"><span class="src-nuovo">■ sito attuale</span> <span class="src-storico">■ sito storico</span></p>':''}
     ${fotos.length?'':`<p class="hint">${o.foto.length?'Nessun articolo pubblicato entro questa data.':'Nessun articolo ancora nell\'archivio.'}</p>`}
     <div class="photos">${fotos.map(cardFoto).join('')}</div>${altri(o)}`;
@@ -3737,7 +3745,7 @@ function glrOggetto(){const o=OGGETTI.find(x=>x.id===GLR.ogg);if(!o){GLR.ogg=nul
     <dl><dt>Tipo</dt><dd>${o.tipo}</dd>${o.cost?`<dt>Costellazione</dt><dd>${o.cost}</dd>`:''}${o._sigle&&o._sigle.filter(g=>!/^SN /.test(g)).length?`<dt>Nei cataloghi</dt><dd>${o._sigle.filter(g=>!/^SN /.test(g)).join(' · ')}</dd>`:''}${sn?`<dt>Supernove</dt><dd>${sn}</dd>`:''}
     <dt>Foto</dt><dd>${glrN(F.length,'foto','foto')}${F.length>1?' dal '+tlData(F[F.length-1].data)+' al '+tlData(F[0].data):' del '+tlData(F[0].data)}</dd>${s?`<dt>Strumenti</dt><dd>${s}</dd>`:''}</dl>
     <div class="glrBott">${o.kind!=='evento'?`<button class="mini" id="glrCielo">Mostra nel cielo</button>`:''}${F.length>1?`<button class="mini" id="glrCf">Confronta le foto</button>`:''}${wikiUrl(o)?`<a class="wiki" href="${wikiUrl(o)}" target="_blank" rel="noopener">Wikipedia ↗</a>`:''}</div></div>
-    ${glrBox(r,o)}</div>
+    ${glrBox(r,o)}</div>${galPan(o)}
     <div class="glrArt">${glrArticoli(o).map(tlVoce).join('')}</div>`;
   {const C=$('glrCorpo');if(GLR.cobs)GLR.cobs.disconnect();
    GLR.cobs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){GLR.cobs.unobserve(e.target);tlDisegna(e.target)}}),{root:$('glr'),rootMargin:'300px'});
@@ -4039,6 +4047,22 @@ document.addEventListener('keydown',e=>{if(!GAL.aperta||($('ocu')&&!$('ocu').hid
 addEventListener('resize',()=>{if(GAL.aperta&&GAL.tappa==='giove'&&$('galGCv'))galGDisegna(galOss(GAL.i))});
 {const m=/^#galileo(?:\/([a-z]+))?$/.exec(location.hash);if(m){if(m[1])GAL.tappa=m[1];galApri(true)}}
 
+
+/* riquadro «Visto da Galileo» nel pannello e nella galleria degli oggetti che Galileo ha osservato: il suo disegno e il rimando alla tappa.
+   Dati dentro la funzione (non in un const) perché select() può girare prima che questa parte dello script sia letta. */
+function galPan(o){const D={
+  LUNA:['luna','luna-4.png','Una delle cinque Lune del <i>Sidereus Nuncius</i> (1610)','Tra novembre e dicembre 1609 Galileo vede che la Luna non è liscia: ha montagne e crateri, e dalle ombre ne stima l\'altezza.'],
+  M42:['stelle','orione.png','Cintura e spada di Orione nel <i>Sidereus Nuncius</i>','Nel gennaio 1610 conta nella cintura e nella spada di Orione 80 stelle in più di quelle note. La nebulosa nel suo disegno non c\'è.'],
+  M45:['stelle','pleiadi.png','Le Pleiadi nel <i>Sidereus Nuncius</i>','Alle 6 stelle visibili a occhio nudo Galileo ne aggiunge altre 30: la prova che il cannocchiale mostra stelle che nessuno aveva mai visto.'],
+  M44:['stelle','presepe.png','Il Presepe nel <i>Sidereus Nuncius</i>','La «nebulosa» del Presepe, col cannocchiale, si scioglie in un gruppo di 36 stelle.'],
+  GIOVE:['giove','giove/13.png','Giove e tre «stelline», 7 gennaio 1610','In pochi giorni Galileo capisce che quelle stelline girano intorno a Giove: sono i satelliti che chiamerà medicei. Nella modalità Galileo ci sono tutte le sue 65 osservazioni, confrontate col calcolo.'],
+  SATURNO:['saturno','saturno-1610-1616.jpg','Saturno disegnato da Galileo nel 1610 e nel 1616','Nel luglio 1610 lo vede «tricorporeo», con due compagni ai lati che poi spariscono e ritornano. Gli anelli li spiegherà Huygens nel 1655.'],
+  VENERE:['venere','venere-fasi.jpg','Le fasi di Venere nel <i>Saggiatore</i> (1623)','Dall\'autunno 1610 segue Venere: piccola e quasi piena, poi grande e sottile come una falce. Con Venere che gira intorno al Sole torna, con il sistema di Tolomeo no.'],
+  SOLE:['sole','macchie-1612.jpg','Il Sole del 23 giugno 1612, disegnato da Galileo per proiezione','Seguendo le macchie giorno per giorno vede che si spostano tutte insieme: il Sole ruota su sé stesso.']}[o.id];
+  if(!D)return'';const [t,img,cap,txt]=D;
+  return `<div class="galPan"><h4>Visto da Galileo</h4><img src="img/galileo/${img}" alt="${cap.replace(/<[^>]+>/g,'')}" loading="lazy" data-galapri="${t}"><div class="galPanCap">${cap}</div><p>${txt}</p><button data-galapri="${t}">La storia nella modalità Galileo →</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-galapri]');if(!b)return;e.stopPropagation();
+  GAL.tappa=b.dataset.galapri;conta('galileo/da-oggetto/'+GAL.tappa,'Galileo da un oggetto');galApri(true);$('gal').scrollTop=0},true);
 
 /* ===== CONFRONTA: le foto di un oggetto in grande, due alla volta, senza uscire dalla mappa =====
    Le foto grandi vengono dal sito AAP: su GitHub Pages si vedono, dentro claude.ai no (le immagini esterne sono bloccate)
