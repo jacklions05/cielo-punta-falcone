@@ -430,6 +430,75 @@ table.sesMet td.ok{background:rgba(70,160,90,.28)} table.sesMet td.mah{backgroun
   #glr .glrCmd{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px}
   #glr .glrCmd>*{flex:0 0 auto}
 }
+
+/* ===== GALILEO (#gal): stesso impianto della galleria, disegni su carta chiara ===== */
+#gal{position:fixed;inset:0;z-index:70;background:#0a0908;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#gal .galTesta{position:sticky;top:0;z-index:3;background:rgba(10,9,8,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+#gal .galRiga{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#gal h2{margin:0;font:600 1.35rem/1.1 var(--f-display)}
+#gal .galSot{color:var(--muted);font-size:.78rem;margin-top:3px}
+#gal .galTappe{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#gal .galTappe::-webkit-scrollbar{display:none}
+#gal .galB{font-size:.78rem;padding:.38rem .7rem;border-radius:14px;flex:0 0 auto;white-space:nowrap}
+#gal .galB[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+#gal .galCorpo{max-width:1180px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+#gal .galTit{margin:4px 0 16px;font:600 1.6rem/1.15 var(--f-display);text-transform:none;letter-spacing:0;color:var(--ink)}
+#gal .galTit small{display:block;text-transform:none;letter-spacing:0;font:500 .85rem var(--f-ui);color:var(--muted);margin-top:4px}
+#gal .galDue{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:26px;align-items:start;margin-top:10px}
+#gal .galDue>div:first-child{position:sticky;top:120px}
+#gal .galTesto{font-size:.95rem;line-height:1.6;color:var(--ink)}
+#gal .galTesto p{margin:0 0 .85em}
+#gal .galLargo{max-width:820px}
+#gal .galFig{margin:0 0 14px;background:#efe8d8;border-radius:10px;padding:12px;color:#2a241c}
+#gal .galFig img{display:block;width:100%;height:auto;margin:0 auto;mix-blend-mode:multiply}
+#gal .galFig figcaption{font-size:.78rem;line-height:1.4;margin-top:8px;color:#4a4136}
+#gal .galFig.galStretta img{max-width:260px}
+#gal .galFig.galLarga img{max-width:560px}
+#gal .galFila{display:flex;gap:8px;flex-wrap:wrap}
+#gal .galFila .galMini{flex:1 1 70px;max-width:110px;padding:6px;margin:0}
+#gal .galMini figcaption{text-align:center;margin-top:4px}
+#gal .galGriglia{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#gal .galGriglia .galFig{margin:0}
+#gal .galData{color:var(--muted);font-size:.8rem}
+#gal .galFormula{font:500 1.05rem/1.4 Georgia,'Times New Roman',serif;text-align:center;background:#141210;border:1px solid var(--rule);border-radius:8px;padding:.6em .8em;margin:.4em 0 .5em;overflow-x:auto;white-space:nowrap}
+#gal .galSpiega{font-size:.84rem;color:var(--muted);line-height:1.5}
+#gal .galBox{border:1px solid var(--rule);border-radius:12px;padding:14px;margin:0 0 1em;background:#100f0d}
+#gal .galBox .galDestra{float:right;width:42%;max-width:190px;margin:0 0 8px 12px;padding:8px}
+#gal .galBox::after{content:"";display:block;clear:both}
+#gal .galCmd{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#gal .galAvviso{border-left:3px solid #e0703a;padding:.5em .8em;background:#1a110c;font-size:.88rem}
+#gal .galSchema{display:block;width:100%;max-width:420px;margin:0 auto 14px}
+#gal .galNav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:16px;border-top:1px solid var(--rule)}
+#gal .galNav .galSu{border-color:var(--accent);color:var(--accent)}
+#gal .galFonti li{margin-bottom:.55em;font-size:.88rem}
+#gal .galFonti h3{font:600 1.05rem var(--f-display);margin:1.2em 0 .5em}
+#gal .galFonti a{color:var(--accent)}
+/* Giove */
+#gal .galGiove{border:1px solid var(--rule);border-radius:14px;background:#0e0d0c;padding:14px;margin:6px 0 24px}
+#gal .galGTesta{display:flex;align-items:center;gap:8px}
+#gal .galGTesta input[type=range]{flex:1;min-width:0;accent-color:var(--accent)}
+#gal .galGTesta .galB:disabled{opacity:.35}
+#gal .galGData{font-size:.88rem;margin:10px 0;color:var(--ink)}
+#gal .galGData .galN{color:var(--muted);font-size:.78rem;margin-left:6px;white-space:nowrap}
+#gal .galGCarta,#gal .galGCalc{position:relative;border-radius:8px;overflow:hidden;margin-bottom:8px}
+#gal .galGCarta{background:#efe8d8;padding:22px 10px 10px}
+#gal .galGCarta img{display:block;width:100%;max-width:560px;margin:0 auto;mix-blend-mode:multiply}
+#gal .galGCalc{padding-top:20px;background:#07090d}
+#gal .galGCalc canvas{display:block;width:100%}
+#gal .galGEt{position:absolute;left:10px;top:4px;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:#8b8170}
+#gal .galGCarta .galGEt{color:#6b5f4c}
+#gal .galGNote{font-size:.86rem;line-height:1.5}
+#gal .galGNote ul{margin:.3em 0 .6em;padding-left:1.2em;color:var(--muted)}
+#gal .galNota{margin:.2em 0 .5em;padding:.5em .75em;border-left:3px solid var(--accent);background:#151310}
+#gal .galLeg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.76rem;color:var(--muted);margin:.4em 0 0}
+#gal .galLeg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+@media (max-width:800px){
+  #gal .galDue{grid-template-columns:1fr;gap:6px}
+  #gal .galDue>div:first-child{position:static}
+  #gal .galTit{font-size:1.35rem}
+  #gal .galFormula{font-size:.95rem}
+}
+@media (max-width:420px){#gal .galGriglia{grid-template-columns:1fr 1fr;gap:8px}#gal .galFig{padding:8px}}
 </style>
 
 <div id="app">
@@ -446,6 +515,7 @@ table.sesMet td.ok{background:rgba(70,160,90,.28)} table.sesMet td.mah{backgroun
       <button id="bList" aria-pressed="false">Oggetti fotografati</button>
       <button id="bTl" aria-pressed="false" title="L'archivio in ordine di pubblicazione, con i filtri">Timeline</button>
       <button id="bGlr" aria-pressed="false" title="Le foto divise per tipo: galassie, nebulose, ammassi, pianeti…">Galleria</button>
+      <button id="bGal" aria-pressed="false" title="Le osservazioni di Galileo del 1609–1613, con i suoi disegni">Galileo</button>
       <button id="bElba">Verso l'Elba</button>
       <button id="bAll">Tutto il cielo</button>
       <button id="bLay" aria-pressed="false" aria-controls="layers">Livelli</button>
@@ -556,6 +626,14 @@ table.sesMet td.ok{background:rgba(70,160,90,.28)} table.sesMet td.mah{backgroun
     <div class="glrCmd" id="glrCmd"></div>
   </div>
   <div class="glrCorpo" id="glrCorpo"></div>
+</div>
+
+<div id="gal" hidden role="dialog" aria-label="Con gli occhi di Galileo">
+  <div class="galTesta">
+    <div class="galRiga"><div><h2>Con gli occhi di Galileo</h2><div class="galSot">Le prime osservazioni col cannocchiale, 1609–1613, con i suoi disegni</div></div><button id="galChiudi" aria-label="Chiudi e torna alla mappa">✕ Mappa</button></div>
+    <div class="galTappe" id="galTappe"></div>
+  </div>
+  <div class="galCorpo" id="galCorpo"></div>
 </div>
 
 <div id="cf" hidden role="dialog" aria-label="Confronta le foto">
@@ -3685,6 +3763,283 @@ $('glrChiudi').onclick=()=>glrApri(false);
 document.addEventListener('keydown',e=>{if(!GLR.aperta||!$('cf').hidden)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();glrSu()}else if(/^Arrow|^Page|^Home$|^End$| /.test(e.key))e.stopPropagation()},true);
 {const m=/^#galleria(?:\/([a-z]+))?(?:\/([^\/]+))?$/.exec(location.hash);if(m){GLR.cat=m[1]&&GLR_CAT.some(c=>c[0]===m[1])?m[1]:null;GLR.ogg=GLR.cat&&m[2]?decodeURIComponent(m[2]):null;glrApri(true)}}
 
+/* ===== CON GLI OCCHI DI GALILEO: pulsante «Galileo» o indirizzo #galileo (anche #galileo/giove).
+   Un giro in sette tappe tra le osservazioni del 1609–1613, con i disegni originali (img/galileo/, tutti di pubblico
+   dominio tranne la foto IAU delle macchie, CC BY 4.0: crediti nella tappa «Fonti») e una spiegazione.
+   Giove: le 65 figure del Sidereus Nuncius (7 gennaio – 2 marzo 1610) confrontate col calcolo dei satelliti
+   (Meeus, Astronomical Algorithms, cap. 44, teoria di bassa precisione) da Padova, all'ora scritta da Galileo
+   («N ore dopo il tramonto»). X positivo verso ovest: a destra, come «Occ.» nei disegni. */
+const GAL={aperta:false,tappa:'cannocchiale',i:0,play:0};
+const GAL_IMG='img/galileo/';
+const GAL_PADOVA=[45.4064,11.8768];
+/* figura, mese, giorno, ore e minuti dopo il tramonto, ora scritta nel testo (0 = non indicata: si usa 1 h) */
+const GAL_OSS=[[13,1,7,1,0,1],[14,1,8,1,0,0],[15,1,10,1,0,0],[16,1,11,1,0,0],[17,1,12,1,0,1],[18,1,13,1,0,0],
+[19,1,15,3,0,1],[20,1,15,7,0,1],[21,1,16,1,0,1],[22,1,17,0,30,1],[23,1,17,5,0,1],[24,1,18,0,20,1],
+[25,1,19,2,0,1],[26,1,19,5,0,1],[27,1,20,1,15,1],[28,1,20,6,0,1],[29,1,20,7,0,1],[30,1,21,0,30,1],
+[31,1,22,2,0,1],[32,1,22,6,0,1],[33,1,23,0,40,1],[34,1,23,5,0,1],[35,1,24,1,0,0],[36,1,24,6,0,1],
+[37,1,25,1,40,1],[38,1,26,0,40,1],[39,1,26,5,0,1],[40,1,27,1,0,1],[41,1,30,1,0,1],[42,1,31,2,0,1],
+[43,1,31,4,0,1],[44,2,1,2,0,1],[45,2,2,1,0,0],[77,2,2,7,0,1],[78,2,3,7,0,1],[79,2,4,2,0,1],[80,2,4,7,0,1],
+[81,2,6,1,0,0],[82,2,7,1,0,0],[83,2,8,1,0,1],[84,2,9,0,30,1],[85,2,10,1,30,1],[86,2,11,1,0,1],[87,2,11,3,0,1],
+[88,2,11,5,30,1],[89,2,12,0,40,1],[107,2,13,0,30,1],[108,2,15,1,0,1],[90,2,15,5,0,1],[91,2,15,6,0,1],
+[92,2,16,6,0,1],[93,2,17,1,0,1],[94,2,18,1,0,1],[95,2,18,6,0,1],[96,2,19,0,40,1],[97,2,21,1,30,1],
+[98,2,25,1,30,1],[99,2,26,0,30,1],[100,2,26,5,0,1],[101,2,26,5,0,1],[102,2,27,1,4,1],[103,2,28,1,0,1],
+[104,2,28,5,0,1],[105,3,1,0,40,1],[106,3,2,0,40,1]];
+/* note di Galileo nelle notti chiave, riassunte */
+const GAL_NOTE={13:'Prima notte: vede tre «stelline» in fila con Giove, parallele all\'eclittica, e le prende per stelle fisse.',
+14:'Le tre stelle sono tutte a ovest. Galileo pensa a un errore delle tavole: Giove dovrebbe andare verso ovest, non verso est.',
+15:'Il 9 è nuvoloso. Il 10 ne vede solo due, a est: la terza, pensa, è nascosta dietro Giove. Capisce che a muoversi sono le stelle, non Giove.',
+16:'Due stelle a est, una tre volte più lontana dell\'altra. Conclusione: tre stelle erranti girano attorno a Giove, come Venere e Mercurio attorno al Sole.',
+18:'Per la prima volta vede quattro stelline.',
+17:'Da questa notte Galileo segna anche l\'ora: le posizioni cambiano nel giro di poche ore.',
+19:'Tutte e quattro a ovest, quasi in fila.',
+23:'Quattro ore dopo compare una terza stella a est: prima, scrive, era unita a un\'altra.',
+101:'La stessa sera Galileo comincia a misurare Giove rispetto a una stella fissa vicina, per vedere il moto del pianeta lungo lo zodiaco.',
+103:'La stella fissa cade perpendicolare alla linea dei satelliti: Giove si è spostato rispetto a lei.',
+106:'Ultima figura del libro. Il Sidereus Nuncius esce a Venezia undici giorni dopo, il 13 marzo 1610.'};
+const GAL_MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const GAL_SAT=[['I','Io','#e8c35a'],['II','Europa','#d9d2c2'],['III','Ganimede','#9fc3e6'],['IV','Callisto','#c79b7a']];
+
+/* --- calcoli --- */
+function galJD(ms){return ms/864e5+2440587.5}
+function galSoleAlt(J){const D=Math.PI/180,n=J-2451545,L=280.46+.9856474*n,g=(357.528+.9856003*n)*D,
+  la=(L+1.915*Math.sin(g)+.02*Math.sin(2*g))*D,e=(23.439-4e-7*n)*D,
+  ra=Math.atan2(Math.cos(e)*Math.sin(la),Math.cos(la)),de=Math.asin(Math.sin(e)*Math.sin(la)),
+  H=((280.46061837+360.98564736629*n)%360+GAL_PADOVA[1])*D-ra,f=GAL_PADOVA[0]*D;
+  return Math.asin(Math.sin(f)*Math.sin(de)+Math.cos(f)*Math.cos(de)*Math.cos(H))/D}
+/* tramonto a Padova (UT, in ms), Sole a −0,833° */
+function galTramonto(m,g){let a=Date.UTC(1610,m-1,g,14),b=Date.UTC(1610,m-1,g,19);
+  for(let k=0;k<40;k++){const c=(a+b)/2;if(galSoleAlt(galJD(c))>-.833)a=c;else b=c}return (a+b)/2}
+/* satelliti medicei, Meeus cap. 44: X verso ovest e Y verso nord in raggi di Giove; rad = raggio di Giove in primi */
+function galLune(J){const D=Math.PI/180,s=x=>Math.sin(x*D),c=x=>Math.cos(x*D),d=J-2451545;
+  const V=172.74+.00111588*d,M=357.529+.9856003*d,N=20.020+.0830853*d+.329*s(V),Jl=66.115+.9025179*d-.329*s(V);
+  const A=1.915*s(M)+.020*s(2*M),B=5.555*s(N)+.168*s(2*N),K=Jl+A-B;
+  const R=1.00014-.01671*c(M)-.00014*c(2*M),r=5.20872-.25208*c(N)-.00611*c(2*N);
+  const De=Math.sqrt(r*r+R*R-2*r*R*c(K)),psi=Math.asin(R/De*s(K))/D;
+  const lam=34.35+.083091*d+.329*s(V)+B,DS=3.12*s(lam+42.8),DE=DS-2.22*s(psi)*c(lam+22)-1.30*(r-De)/De*s(lam-100.5);
+  const t=d-De/173,G=331.18+50.310482*t,H=87.45+21.569231*t;
+  let u1=163.8069+203.4058646*t+psi-B,u2=358.4140+101.2916335*t+psi-B,u3=5.7176+50.2345180*t+psi-B,u4=224.8092+21.4879800*t+psi-B;
+  const c1=.473*s(2*(u1-u2)),c2=1.065*s(2*(u2-u3));u1+=c1;u2+=c2;u3+=.165*s(G);u4+=.843*s(H);
+  const r1=5.9057-.0244*c(2*(u1-u2)),r2=9.3966-.0882*c(2*(u2-u3)),r3=14.9883-.0216*c(G),r4=26.3627-.1939*c(H);
+  const L=[[r1,u1],[r2,u2],[r3,u3],[r4,u4]].map(([rr,u])=>({x:rr*s(u),y:-rr*c(u)*s(DE)}));
+  return {L,rad:71492/(De*149597870.7)*180/Math.PI*60,De}}
+function galOss(i){const [f,m,g,h,mi,ok]=GAL_OSS[i],tr=galTramonto(m,g),t=tr+(h*60+mi)*6e4+100e3; /* ΔT ≈ 100 s nel 1610 */
+  const Z=galLune(galJD(t));return {f,m,g,h,mi,ok,tr,t,...Z}}
+const galOra=ms=>{const d=new Date(ms+GAL_PADOVA[1]/15*36e5);return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+const galPrimi=v=>{const a=Math.abs(v);return a<1?Math.round(a*60)+'″':(a.toFixed(1).replace('.',','))+'′'};
+
+/* schema delle fasi di Venere: ogni Venere ha la metà illuminata rivolta verso il Sole */
+function galVenereSchema(){const ven=(x,y,sx,sy)=>{const a=Math.atan2(sy-y,sx-x)*180/Math.PI,r=6;
+    return `<circle cx="${x}" cy="${y}" r="${r}" fill="#2b2824"/><path d="M${x} ${y-r}A${r} ${r} 0 0 1 ${x} ${y+r}Z" fill="#f4ecd8" transform="rotate(${a.toFixed(1)} ${x} ${y})"/>`};
+  const T=[80,158],S1=[80,22],C1=[80,92],S2=[240,85],E2=[240,160];let v='';
+  [0,60,120,180,240,300].forEach(g=>{const r=g*Math.PI/180,x=C1[0]+30*Math.cos(r),y=C1[1]+30*Math.sin(r);v+=ven(+x.toFixed(1),+y.toFixed(1),S1[0],S1[1])});
+  [0,60,120,180,240,300].forEach(g=>{const r=g*Math.PI/180,x=S2[0]+46*Math.cos(r),y=S2[1]+46*Math.sin(r);v+=ven(+x.toFixed(1),+y.toFixed(1),S2[0],S2[1])});
+  return `<svg class="galSchema" viewBox="0 0 320 185" role="img" aria-label="A sinistra il sistema di Tolomeo: Venere resta tra la Terra e il Sole e dalla Terra se ne vede soprattutto la parte in ombra, cioè falci. A destra Venere gira attorno al Sole e mostra tutte le fasi, anche quasi piena quando è dietro al Sole.">
+  <g fill="none" stroke="#5d564b" stroke-dasharray="3 3"><circle cx="${C1[0]}" cy="${C1[1]}" r="30"/><circle cx="${S2[0]}" cy="${S2[1]}" r="46"/><path d="M${T[0]} ${T[1]}L${S1[0]} ${S1[1]}"/></g>
+  <circle cx="${S1[0]}" cy="${S1[1]}" r="10" fill="#f2c14e"/><circle cx="${S2[0]}" cy="${S2[1]}" r="10" fill="#f2c14e"/>
+  <circle cx="${T[0]}" cy="${T[1]}" r="6" fill="#6fa8dc"/><circle cx="${E2[0]}" cy="${E2[1]}" r="6" fill="#6fa8dc"/>${v}
+  <g font-family="system-ui,sans-serif" font-size="10" fill="#c9bfae" text-anchor="middle"><text x="80" y="180">Tolomeo: solo falci</text><text x="240" y="180">Attorno al Sole: tutte le fasi</text><text x="${T[0]+16}" y="${T[1]+4}" font-size="8" text-anchor="start">Terra</text><text x="${E2[0]+16}" y="${E2[1]+4}" font-size="8" text-anchor="start">Terra</text><text x="${S1[0]+16}" y="${S1[1]+4}" font-size="8" text-anchor="start">Sole</text></g></svg>`}
+/* --- le tappe --- */
+const galFig=(src,cap,cls)=>`<figure class="galFig${cls?' '+cls:''}"><img src="${GAL_IMG+src}" alt="${cap.replace(/<[^>]+>/g,'')}" loading="lazy"><figcaption>${cap}</figcaption></figure>`;
+const galVai=(id,txt)=>`<button class="galB" data-galvai="${id}">✦ ${txt||'Mostra nel cielo di oggi'}</button>`;
+const galOcu=(id,txt)=>`<button class="galB" data-galocu="${id}">◎ ${txt||'Guardalo al Meade della cupola'}</button>`;
+const GAL_TAPPE=[
+['cannocchiale','Il cannocchiale','estate – dicembre 1609',()=>`
+<div class="galDue"><div>
+${galFig('cannocchiale.png','Dal <i>Sidereus Nuncius</i>: lo schema con cui Galileo spiega perché col cannocchiale un oggetto si vede sotto un angolo più grande.','galLarga')}
+<p class="galData">Padova e Venezia, 1609</p>
+</div><div class="galTesto">
+<p>Nella primavera del 1609 arriva a Venezia la notizia di un «occhiale» olandese che fa sembrare vicine le cose lontane. Galileo non ne ha mai visto uno: ricostruisce il principio e se lo fabbrica da solo, molando le lenti nella sua bottega di Padova. Ad agosto ne presenta uno da circa 9 ingrandimenti al Senato di Venezia; entro la fine dell'anno arriva a circa 20.</p>
+<p><b>Come funziona.</b> Davanti c'è una lente convergente (l'obiettivo), vicino all'occhio una lente divergente (l'oculare), messa prima del punto in cui l'obiettivo formerebbe l'immagine. L'ingrandimento è il rapporto tra le due focali:</p>
+<p class="galFormula">G = f<sub>ob</sub> / f<sub>oc</sub></p>
+<p class="galSpiega">G è l'ingrandimento angolare, f<sub>ob</sub> la focale dell'obiettivo, f<sub>oc</sub> il valore assoluto della focale dell'oculare (che è negativa). Con f<sub>ob</sub> ≈ 1 m e f<sub>oc</sub> ≈ 5 cm si ha G ≈ 20.</p>
+<p>L'immagine è dritta, ma il campo è piccolo: nei due cannocchiali di Galileo conservati al Museo Galileo di Firenze (circa 14 e 21 ingrandimenti) si vede un pezzo di cielo largo più o meno un quarto di grado, la metà della Luna piena. Galileo copriva parte dell'obiettivo per ridurre i difetti delle lenti, così l'apertura utile era di 2–3 cm.</p>
+<p>Il Meade 14″ della cupola ha un'apertura di 356 mm: raccoglie circa 200 volte la luce di quei cannocchiali, e con l'oculare da 26 mm ingrandisce 109 volte.</p>
+</div></div>`],
+['luna','La Luna','30 novembre – 18 dicembre 1609',()=>`
+<div class="galDue"><div>
+${galFig('luna-sidereus.jpg','Le cinque incisioni della Luna nel <i>Sidereus Nuncius</i> (Venezia, 1610), dai disegni ad acquerello di Galileo.')}
+<div class="galFila">${[1,2,3,4,5].map(n=>galFig('luna-'+n+'.png','Fig. '+n,'galMini')).join('')}</div>
+</div><div class="galTesto">
+<p>Per Aristotele la Luna era una sfera perfetta e liscia. Galileo la guarda per settimane, mentre la linea tra luce e ombra (il terminatore) si sposta, e vede tre cose che con una sfera liscia non tornano:</p>
+<p>il terminatore non è una linea netta ma frastagliata; nella parte buia, vicino al confine, compaiono punti luminosi che col passare delle ore si allargano e si uniscono alla parte illuminata; nella parte chiara ci sono macchie scure con l'ombra sempre dalla parte opposta al Sole, che si accorcia man mano che il Sole sale. Sono <b>montagne e valli</b>: le cime prendono il Sole prima della pianura, come sulla Terra all'alba.</p>
+<p>Il grande cratere rotondo sul terminatore, al centro di alcune figure, è quasi certamente Albategnius, disegnato più grande del vero per farlo vedere.</p>
+<p>Spiega anche la <b>luce cinerea</b>, il chiarore della parte buia della Luna nei giorni vicini alla Luna nuova: è la luce del Sole riflessa dalla Terra.</p>
+<div class="galBox"><b>Quanto sono alte le montagne?</b>
+${galFig('montagne.png','La figura del <i>Sidereus</i>: il cerchio è la Luna, D una cima già illuminata oltre il terminatore.','galDestra')}
+<p>Una cima nella parte buia è illuminata dal raggio di Sole che sfiora la Luna nel punto del terminatore. La cima, quel punto e il centro della Luna formano un triangolo rettangolo:</p>
+<p class="galFormula">(R + h)<sup>2</sup> = R<sup>2</sup> + d<sup>2</sup> &nbsp;⇒&nbsp; h = √(R<sup>2</sup> + d<sup>2</sup>) − R ≈ d<sup>2</sup>/(2R)</p>
+<p class="galSpiega">R è il raggio della Luna, h l'altezza della cima, d la distanza della cima dal terminatore misurata sulla superficie. Galileo vede punti luminosi fino a 1/20 del diametro, cioè d = R/10: risulta h ≈ R/200. Con R = 1737 km fa circa 9 km.</p>
+<p>Galileo conclude che le montagne della Luna superano le 4 miglia italiane, più alte di quelle che conosceva sulla Terra. Il valore è un po' alto, ma l'ordine di grandezza è giusto: i bordi dei grandi crateri superano i 4–5 km.</p>
+</div>
+<p class="galCmd">${galVai('LUNA')}${galOcu('LUNA','Guardala al Meade della cupola')}</p>
+</div></div>`],
+['stelle','Stelle mai viste','gennaio 1610',()=>`
+<div class="galDue"><div>
+<div class="galGriglia">
+${galFig('orione.png','Cintura e spada di Orione: alle stelle note Galileo ne aggiunge 80.')}
+${galFig('pleiadi.png','Le Pleiadi: ai 6 astri visibili a occhio nudo ne aggiunge altri 30.')}
+${galFig('testa-orione.png','La «nebulosa» della testa di Orione, attorno a λ Orionis: 21 stelle.')}
+${galFig('presepe.png','La «nebulosa» del Presepe nel Cancro: 36 stelle, oltre ai due Asinelli.')}
+</div></div><div class="galTesto">
+<p>Puntando il cannocchiale tra le stelle fisse, Galileo ne trova moltissime che a occhio nudo non si vedono: oltre sei classi di grandezza sotto l'ultima visibile, scrive (un'esagerazione, come si vede sotto). Per dimostrarlo disegna quattro campi.</p>
+<p><b>Perché ne vede di più.</b> Il flusso raccolto cresce come l'area dell'apertura. Con 2,6 cm di apertura contro i circa 7 mm della pupilla al buio il guadagno è</p>
+<p class="galFormula">(D / d)<sup>2</sup> ≈ (26 / 7)<sup>2</sup> ≈ 14 &nbsp;⇒&nbsp; Δm = 2,5 log<sub>10</sub> 14 ≈ 2,9</p>
+<p class="galSpiega">D è il diametro utile dell'obiettivo, d quello della pupilla, Δm il guadagno in magnitudini (ogni magnitudine in più è un fattore 2,5 in luminosità). Con lenti del Seicento il guadagno reale è minore, circa 2 magnitudini.</p>
+<p>Le «nebulose» degli astronomi antichi, il Presepe e la testa di Orione, sono per Galileo gruppi di stelline troppo fitte per essere distinte a occhio nudo. Lo stesso per la <b>Via Lattea</b>: «una congerie di innumerevoli stelle».</p>
+<p>Un'altra osservazione decisiva: col cannocchiale i pianeti diventano dischetti, le stelle no. Restano punti, perché sono molto più lontane.</p>
+<p>Curiosità: nella spada di Orione Galileo disegna le stelle ma non la grande nebulosa M42, che col nostro Meade è l'oggetto più spettacolare del cielo invernale.</p>
+<p class="galCmd">${galVai('M42','Orione oggi')}${galVai('M45','Le Pleiadi oggi')}${galVai('M44','Il Presepe oggi')}</p>
+</div></div>`],
+['giove','I satelliti di Giove','7 gennaio – 2 marzo 1610',()=>`
+<div class="galTesto galLargo">
+<p>La sera del 7 gennaio 1610 Galileo vede accanto a Giove tre stelline in fila. Le notti successive cambiano posto, spariscono e ricompaiono: in pochi giorni capisce che sono <b>quattro lune che girano attorno a Giove</b>. Le chiama «Stelle Medicee» in onore di Cosimo II de' Medici; i nomi Io, Europa, Ganimede e Callisto li proporrà Simon Marius nel 1614.</p>
+<p>Sotto ci sono tutte le 65 figure del <i>Sidereus Nuncius</i> e, per ognuna, dove erano davvero i satelliti a quell'ora da Padova, calcolati oggi. Est a sinistra e ovest a destra, come nei disegni («Ori.» e «Occ.»).</p>
+</div>
+<div class="galGiove" id="galGiove">
+  <div class="galGTesta"><button class="galB" id="galGPrima" aria-label="Notte precedente">◀</button><input type="range" id="galGR" min="0" max="${GAL_OSS.length-1}" value="0" aria-label="Osservazione"><button class="galB" id="galGDopo" aria-label="Notte successiva">▶</button><button class="galB" id="galGPlay" aria-pressed="false">▶ Scorri</button></div>
+  <div class="galGData" id="galGData"></div>
+  <div class="galGCarta"><span class="galGEt">Disegno di Galileo</span><img id="galGImg" alt="Disegno di Galileo di Giove e dei satelliti"></div>
+  <div class="galGCalc"><span class="galGEt">Calcolo di oggi per quel momento</span><canvas id="galGCv"></canvas></div>
+  <div class="galGNote" id="galGNote"></div>
+</div>
+<div class="galDue"><div>
+${galFig('giove-pagina.jpg','Una pagina del <i>Sidereus Nuncius</i> con le osservazioni di inizio febbraio 1610 (copia della University of Oklahoma).')}
+</div><div class="galTesto">
+<p><b>Perché è una scoperta enorme.</b> Contro Copernico si diceva: se la Terra girasse attorno al Sole, la Luna resterebbe indietro. Giove dimostra che un pianeta in moto si porta dietro le sue lune. Ed è la prova che non tutto gira attorno alla Terra.</p>
+<p><b>Dal disegno alla massa di Giove.</b> Dai periodi e dalle distanze dei satelliti si ricava la massa del pianeta con la terza legge di Keplero:</p>
+<p class="galFormula">a<sup>3</sup> / T<sup>2</sup> = G M / (4π<sup>2</sup>)</p>
+<p class="galSpiega">a è il raggio dell'orbita del satellite, T il suo periodo, G la costante di gravitazione, M la massa di Giove. Per Callisto a = 1,88·10<sup>6</sup> km e T = 16,69 giorni: ne viene M ≈ 1,9·10<sup>27</sup> kg, 318 volte la Terra. Lo stesso valore esce da Io (a = 4,22·10<sup>5</sup> km, T = 1,77 giorni).</p>
+<p>Galileo misurò i periodi negli anni seguenti e pubblicò i primi valori nel 1612. Una curiosità: il 28 dicembre 1612 e il 27–28 gennaio 1613, seguendo i satelliti, segnò accanto a Giove una «stella fissa» che si era spostata. Era Nettuno, che sarebbe stato scoperto solo nel 1846.</p>
+<p class="galCmd">${galVai('GIOVE','Giove oggi')}${galOcu('GIOVE','Giove al Meade della cupola')}</p>
+</div></div>`],
+['saturno','Saturno con le «orecchie»','luglio 1610 – 1616',()=>`
+<div class="galDue"><div>
+${galFig('saturno-1610.jpg','Lettera a Belisario Vinta, Padova, 30 luglio 1610: «la stella di Saturno non è una sola, ma un composto di 3». Il riquadro verde è aggiunto da chi ha pubblicato l\'immagine.')}
+${galFig('saturno-1610-1616.jpg','Saturno disegnato da Galileo nel 1610 e nel 1616.','galStretta')}
+</div><div class="galTesto">
+<p>Nel luglio 1610 Galileo vede Saturno come un globo grande con due globi più piccoli ai lati, fermi e attaccati. Per assicurarsi la priorità senza svelare la scoperta la manda in anagramma: SMAISMRMILMEPOETALEUMIBUNENUGTTAUIRAS, cioè <i>Altissimum planetam tergeminum observavi</i>, «ho osservato il pianeta più alto in forma triplice».</p>
+<p>Alla fine del 1612 i due compagni spariscono. Galileo è sconcertato e scrive che forse Saturno ha divorato i suoi figli, come nel mito. Poi tornano, e nel 1616 li disegna come due «anse», due manici attaccati al globo.</p>
+<p><b>Cosa stava vedendo.</b> Gli anelli, che con il suo cannocchiale non poteva risolvere. Il piano degli anelli è inclinato di circa 27° rispetto all'orbita di Saturno; durante i 29,5 anni dell'orbita lo vediamo ora da sopra, ora da sotto, e due volte di taglio, a circa 15 anni di distanza. Di taglio gli anelli, spessi poche decine di metri, spariscono: è quello che successe nel 1612, e l'ultima volta a marzo 2025.</p>
+<p>La spiegazione giusta, un anello sottile e piatto che non tocca il pianeta, la diede Christiaan Huygens nel 1659.</p>
+<p class="galCmd">${galVai('SATURNO','Saturno oggi')}${galOcu('SATURNO','Saturno al Meade della cupola')}</p>
+</div></div>`],
+['venere','Le fasi di Venere','autunno 1610 – 1611',()=>`
+<div class="galDue"><div>
+${galFig('venere-fasi.jpg','Le fasi di Venere nel <i>Saggiatore</i> (Roma, 1623): da destra, piccola e quasi piena, poi grande e falcata.')}
+${galVenereSchema()}
+</div><div class="galTesto">
+<p>Dall'autunno del 1610 Galileo segue Venere per mesi. All'inizio è un dischetto piccolo e quasi pieno; poi diventa più grande e a metà illuminato; infine una falce sottile e molto più grande. L'11 dicembre lo annuncia, ancora in anagramma: <i>Cynthiae figuras aemulatur mater amorum</i>, «la madre degli amori imita le forme di Cinzia», cioè Venere ha le fasi come la Luna.</p>
+<p><b>Perché conta.</b> Nel sistema di Tolomeo Venere gira su un piccolo cerchio sempre tra la Terra e il Sole: avremmo davanti quasi sempre la sua parte in ombra e vedremmo solo falci. Le fasi quasi piene sono possibili solo se Venere passa dietro al Sole, cioè se gli gira attorno.</p>
+<p>Il cambio di dimensione conferma la distanza variabile. Il diametro apparente va come l'inverso della distanza:</p>
+<p class="galFormula">θ = D<sub>V</sub> / Δ</p>
+<p class="galSpiega">θ è il diametro apparente in radianti, D<sub>V</sub> = 12 104 km il diametro di Venere, Δ la distanza dalla Terra. Da Δ ≈ 1,72 UA (dietro al Sole) a Δ ≈ 0,28 UA (tra Terra e Sole) θ passa da circa 10″ a circa 60″: sei volte più grande.</p>
+<p>Le fasi escludono Tolomeo, ma da sole non provano Copernico: sono compatibili anche con il sistema di Tycho Brahe, in cui i pianeti girano attorno al Sole e il Sole attorno alla Terra.</p>
+<p class="galCmd">${galVai('VENERE','Venere oggi')}</p>
+</div></div>`],
+['sole','Le macchie solari','1611 – 1613',()=>`
+<div class="galDue"><div>
+${galFig('macchie-1612.jpg','Il Sole del 23 giugno 1612, disegnato da Galileo per proiezione.')}
+${galFig('macchie-forme.jpg','Dall\'<i>Istoria e dimostrazioni intorno alle macchie solari</i> (Roma, 1613): come cambiano forma due macchie nel corso di alcuni giorni.','galStretta')}
+</div><div class="galTesto">
+<p class="galAvviso">Mai guardare il Sole, né a occhio né con un binocolo o un telescopio senza un filtro solare certificato montato davanti all'obiettivo: si rischia di perdere la vista in un istante.</p>
+<p>Le macchie si vedevano già dal 1611, anche in Inghilterra e in Germania. Il gesuita Christoph Scheiner sosteneva che fossero piccoli corpi in orbita attorno al Sole, per salvarne la perfezione. Galileo, che le studia proiettando l'immagine del Sole su un foglio (un metodo suggerito dal suo allievo Benedetto Castelli), risponde nel 1613 con tre lettere raccolte nell'<i>Istoria</i>.</p>
+<p><b>Le sue prove che stanno sulla superficie.</b> Vicino al bordo le macchie appaiono schiacciate e lente, al centro larghe e veloci. È proprio ciò che succede a qualcosa di disegnato su una sfera che ruota: una macchia a un angolo α dal centro del disco, vista da lontano, è accorciata in direzione radiale di un fattore</p>
+<p class="galFormula">ℓ' = ℓ cos α</p>
+<p class="galSpiega">ℓ è la larghezza vera della macchia, ℓ' quella che si vede, α l'angolo al centro del Sole tra la macchia e la direzione della Terra. Anche lo spostamento apparente sul disco è ridotto dallo stesso fattore, per questo vicino al bordo le macchie sembrano rallentare. Un corpo in orbita lontano dalla superficie non si comporterebbe così, e non cambierebbe forma come le nuvole.</p>
+<p>Dal moto delle macchie Galileo ricava che il Sole <b>ruota su se stesso</b> in circa un mese. Oggi sappiamo che all'equatore, visto dalla Terra, impiega circa 27 giorni.</p>
+<p class="galCmd">${galVai('SOLE','Il Sole oggi')}</p>
+</div></div>`],
+['fonti','Fonti e crediti','',()=>`
+<div class="galTesto galLargo galFonti">
+<p>I disegni di Galileo hanno più di 400 anni e sono di pubblico dominio. Le immagini vengono da Wikimedia Commons; per ognuna c'è la pagina originale con la licenza.</p>
+<h3>Immagini</h3>
+<ul>
+<li>Figure del <i>Sidereus Nuncius</i> (Venezia, 1610): cannocchiale, Luna, montagne lunari, Orione, Pleiadi, testa di Orione, Presepe e le 65 figure di Giove. Galileo Galilei, pubblico dominio; estratte dall'edizione di Liber Liber. <a href="https://commons.wikimedia.org/wiki/Category:Sidereus_Nuncius" target="_blank" rel="noopener">Wikimedia Commons, categoria Sidereus Nuncius</a> (file «Sidereus nuncius figura01–108»).</li>
+<li>Le cinque incisioni della Luna: Galileo Galilei, 1610, pubblico dominio, da una copia del Museo Galileo di Firenze. <a href="https://commons.wikimedia.org/wiki/File:Galileo%27s_sketches_of_the_moon.png" target="_blank" rel="noopener">Galileo's sketches of the moon.png</a>.</li>
+<li>Pagina con i satelliti di Giove: Galileo Galilei, 1610, pubblico dominio; scansione della History of Science Collections, University of Oklahoma Libraries. <a href="https://commons.wikimedia.org/wiki/File:Medicean_Stars.png" target="_blank" rel="noopener">Medicean Stars.png</a>.</li>
+<li>Saturno nella lettera a Belisario Vinta del 30 luglio 1610: Galileo Galilei, pubblico dominio; Biblioteca Nazionale Centrale di Firenze, Ms. Gal. 86, c. 42r. <a href="https://commons.wikimedia.org/wiki/File:Anillos_de_Satruno_-_Galileo_Galilei.png" target="_blank" rel="noopener">Anillos de Saturno – Galileo Galilei.png</a>.</li>
+<li>Saturno nel 1610 e nel 1616: Galileo Galilei, pubblico dominio; montaggio di Anrie. <a href="https://commons.wikimedia.org/wiki/File:Galileosaturnus.jpg" target="_blank" rel="noopener">Galileosaturnus.jpg</a>.</li>
+<li>Fasi di Venere: Galileo Galilei, <i>Il Saggiatore</i>, Roma 1623, p. 217, pubblico dominio; Biblioteca Nazionale Centrale di Firenze, Magl. 3.2.406. Ritagliata la sola incisione. <a href="https://commons.wikimedia.org/wiki/File:Fases_de_Venus_-_Galileo_Galilei.png" target="_blank" rel="noopener">Fases de Venus – Galileo Galilei.png</a>.</li>
+<li>Il Sole del 23 giugno 1612: disegno di Galileo Galilei; immagine IAU (iau1508a), The Galileo Project / M. Kornmesser, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Sunspots_recorded_by_Galileo_(iau1508a).jpg" target="_blank" rel="noopener">Sunspots recorded by Galileo (iau1508a).jpg</a>.</li>
+<li>Forme delle macchie: Galileo Galilei, <i>Istoria e dimostrazioni intorno alle macchie solari</i>, p. 11, pubblico dominio. <a href="https://commons.wikimedia.org/wiki/File:Diagram_from_Galileo%27s_First_%27Letter_on_Sunspots%27_showing_how_sunspots_change_shape.jpg" target="_blank" rel="noopener">Diagram from Galileo's First Letter on Sunspots</a>.</li>
+</ul>
+<h3>Testi</h3>
+<ul>
+<li>Galileo Galilei, <i>Sidereus Nuncius</i>, Venezia 1610; testo latino dall'Edizione Nazionale curata da A. Favaro (<i>Le opere di Galileo Galilei</i>, vol. III), su <a href="https://it.wikisource.org/wiki/Sidereus_Nuncius" target="_blank" rel="noopener">Wikisource</a>. Date e ore delle osservazioni di Giove sono prese da qui.</li>
+<li>Galileo Galilei, <i>Istoria e dimostrazioni intorno alle macchie solari e loro accidenti</i>, Roma 1613; <i>Il Saggiatore</i>, Roma 1623.</li>
+<li>Jean Meeus, <i>Astronomical Algorithms</i>, cap. 44: posizioni dei satelliti di Giove (teoria di bassa precisione, errore di qualche centesimo di raggio di Giove).</li>
+<li><a href="https://arxiv.org/abs/2503.12543" target="_blank" rel="noopener">A quantitative analysis of Galilei's observations of Jupiter satellites from the Sidereus Nuncius</a>, arXiv:2503.12543: confronto dettagliato tra le figure e un simulatore moderno.</li>
+<li><a href="https://www.museogalileo.it/" target="_blank" rel="noopener">Museo Galileo</a>, Firenze: i cannocchiali di Galileo.</li>
+</ul>
+<p class="galSpiega">Le ore di Galileo sono contate dal tramonto («hora prima noctis», «hora ab occasu»). Qui il tramonto è calcolato per Padova con il Sole a −0,833° (rifrazione e semidiametro); dove il testo non dice l'ora si usa un'ora dopo il tramonto. Le date del 1610 sono già nel calendario gregoriano, in uso a Venezia dal 1582.</p>
+</div>`]];
+
+/* --- Giove interattivo --- */
+function galGiove(i){i=Math.max(0,Math.min(GAL_OSS.length-1,i));GAL.i=i;const o=galOss(i),R=$('galGR');if(!R)return;R.value=i;
+  $('galGImg').src=GAL_IMG+'giove/'+o.f+'.png';
+  const ora=o.h||o.mi?(o.h?o.h+(o.h===1?' ora':' ore'):'')+(o.mi?(o.h?' e ':'')+o.mi+' minuti':'')+' dopo il tramonto':'appena dopo il tramonto';
+  $('galGData').innerHTML=`<b>${o.g} ${GAL_MESI[o.m-1]} 1610</b> · ${o.ok?ora:'ora non scritta (qui: 1 ora dopo il tramonto)'} · a Padova verso le ${galOra(o.t)} (tramonto alle ${galOra(o.tr)}) <span class="galN">figura ${i+1} di ${GAL_OSS.length}</span>`;
+  galGDisegna(o);
+  /* note automatiche: satelliti nascosti, attaccati al disco o troppo vicini tra loro */
+  const N=[],L=o.L.map((p,k)=>({...p,k,ax:p.x*o.rad}));
+  L.forEach(p=>{if(Math.abs(p.x)<1.05&&Math.abs(p.y)<1)N.push(`${GAL_SAT[p.k][1]} (${GAL_SAT[p.k][0]}) è davanti o dietro al disco di Giove: non si può vedere.`);
+    else if(Math.abs(p.ax)-o.rad<.3)N.push(`${GAL_SAT[p.k][1]} è a ${galPrimi(Math.abs(p.ax)-o.rad)} dal bordo di Giove: si perde nel bagliore del pianeta.`)});
+  const V=L.filter(p=>Math.abs(p.x)>=1.05||Math.abs(p.y)>=1).sort((a,b)=>a.ax-b.ax);
+  for(let k=1;k<V.length;k++){const dd=Math.hypot(V[k].ax-V[k-1].ax,(V[k].y-V[k-1].y)*o.rad);if(dd<.35)N.push(`${GAL_SAT[V[k-1].k][1]} e ${GAL_SAT[V[k].k][1]} sono a ${galPrimi(dd)} l'uno dall'altro: in un cannocchiale come quello di Galileo possono sembrare una stella sola.`)}
+  const nota=GAL_NOTE[o.f];
+  $('galGNote').innerHTML=(nota?`<p class="galNota">${nota}</p>`:'')+(N.length?'<ul>'+N.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+
+    `<p class="galLeg">${GAL_SAT.map(([n,nome,col])=>`<span><i style="background:${col}"></i>${n} ${nome}</span>`).join('')}<span>Giove a ${o.De.toFixed(2).replace('.',',')} UA, diametro ${(2*o.rad*60).toFixed(0)}″</span></p>`;
+  $('galGPrima').disabled=i===0;$('galGDopo').disabled=i===GAL_OSS.length-1}
+function galGDisegna(o){const cv=$('galGCv');if(!cv)return;const W=cv.clientWidth||600,H=Math.round(Math.min(130,Math.max(92,W*.16))),dp=devicePixelRatio||1;
+  cv.width=W*dp;cv.height=H*dp;cv.style.height=H+'px';const x=cv.getContext('2d');x.setTransform(dp,0,0,dp,0,0);
+  x.fillStyle='#07090d';x.fillRect(0,0,W,H);
+  const M=11,cx=W/2,cy=H*.46,sc=(W/2-26)/M; /* ±11 primi: Callisto non va oltre ~10′ in quei mesi */
+  x.font='600 11px system-ui,sans-serif';x.fillStyle='#8b8170';x.textBaseline='middle';x.textAlign='left';x.fillText('Ori.',6,cy);x.textAlign='right';x.fillText('Occ.',W-6,cy);
+  /* scala: 1 primo */
+  x.strokeStyle='#5d564b';x.lineWidth=1;x.beginPath();const y0=H-14;x.moveTo(cx-sc/2,y0);x.lineTo(cx+sc/2,y0);x.moveTo(cx-sc/2,y0-3);x.lineTo(cx-sc/2,y0+3);x.moveTo(cx+sc/2,y0-3);x.lineTo(cx+sc/2,y0+3);x.stroke();
+  x.textAlign='center';x.fillStyle='#7d7466';x.font='10px system-ui,sans-serif';x.fillText('1′',cx,y0-8);
+  const rj=Math.max(4,o.rad*sc);
+  const dietro=o.L.map(p=>Math.abs(p.x)<1.05&&Math.abs(p.y)<1);
+  const g=x.createRadialGradient(cx-rj*.3,cy-rj*.3,rj*.2,cx,cy,rj);g.addColorStop(0,'#f6e7c8');g.addColorStop(1,'#c9a874');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,rj,0,7);x.fill();
+  x.strokeStyle='rgba(120,80,40,.55)';x.lineWidth=Math.max(1,rj*.12);[-.3,.25].forEach(f=>{x.beginPath();x.moveTo(cx-rj*Math.sqrt(1-f*f),cy+f*rj);x.lineTo(cx+rj*Math.sqrt(1-f*f),cy+f*rj);x.stroke()});
+  o.L.forEach((p,k)=>{const px=cx+p.x*o.rad*sc,py=cy-p.y*o.rad*sc,[n,,col]=GAL_SAT[k];
+    if(dietro[k]){x.strokeStyle=col;x.globalAlpha=.7;x.setLineDash([2,2]);x.beginPath();x.arc(px,py,3.5,0,7);x.stroke();x.setLineDash([]);x.globalAlpha=1}
+    else{x.fillStyle=col;x.beginPath();x.arc(px,py,3,0,7);x.fill()}
+    x.fillStyle=col;x.font='600 10px system-ui,sans-serif';x.textAlign='center';x.fillText(n,px,py+(k%2?13:-12))})}
+function galGPlay(on){clearInterval(GAL.play);GAL.play=0;const b=$('galGPlay');if(!b)return;b.setAttribute('aria-pressed',!!on);b.textContent=on?'❚❚ Ferma':'▶ Scorri';
+  if(on){if(GAL.i>=GAL_OSS.length-1)galGiove(0);GAL.play=setInterval(()=>{if(GAL.i>=GAL_OSS.length-1)return galGPlay(false);galGiove(GAL.i+1)},2200)}}
+function galGAttiva(){if(!$('galGR'))return;$('galGR').oninput=e=>{galGPlay(false);galGiove(+e.target.value)};
+  $('galGPrima').onclick=()=>{galGPlay(false);galGiove(GAL.i-1)};$('galGDopo').onclick=()=>{galGPlay(false);galGiove(GAL.i+1)};
+  $('galGPlay').onclick=()=>galGPlay(!GAL.play);galGiove(GAL.i)}
+
+/* --- apertura, tappe, indirizzo --- */
+function galMostra(){const k=GAL_TAPPE.findIndex(t=>t[0]===GAL.tappa),T=GAL_TAPPE[k<0?0:k];if(k<0)GAL.tappa=T[0];galGPlay(false);
+  $('galTappe').innerHTML=GAL_TAPPE.map(([id,tit],j)=>`<button class="galB" data-galtappa="${id}" aria-pressed="${id===T[0]}">${j<GAL_TAPPE.length-1?(j+1)+'. ':''}${tit}</button>`).join('');
+  const pr=GAL_TAPPE[k-1],su=GAL_TAPPE[k+1];
+  $('galCorpo').innerHTML=`<h3 class="galTit">${T[1]}${T[2]?` <small>${T[2]}</small>`:''}</h3>${T[3]()}
+   <nav class="galNav">${pr?`<button class="galB" data-galtappa="${pr[0]}">← ${pr[1]}</button>`:'<span></span>'}${su?`<button class="galB galSu" data-galtappa="${su[0]}">${su[1]} →</button>`:''}</nav>`;
+  $('galTappe').querySelector('[aria-pressed="true"]')?.scrollIntoView({block:'nearest',inline:'center'});
+  if(T[0]==='giove')galGAttiva();
+  const h='#galileo'+(T[0]==='cannocchiale'?'':'/'+T[0]);if(location.hash!==h)history.replaceState(null,'',h)}
+function galVaiTappa(id){GAL.tappa=id;galMostra();$('gal').scrollTop=0;conta('galileo/'+id,'Galileo: '+id)}
+function galApri(on){GAL.aperta=on;$('gal').hidden=!on;$('bGal').setAttribute('aria-pressed',on);
+  if(on){if(typeof TL!=='undefined'&&TL.aperta)tlApri(false);if(typeof GLR!=='undefined'&&GLR.aperta)glrApri(false);if(typeof chiudiMenu==='function'&&innerWidth<900)chiudiMenu();
+    galMostra();$('galChiudi').focus();conta('galileo/apre','Apre Galileo')}
+  else{galGPlay(false);if(location.hash.startsWith('#galileo'))history.replaceState(null,'',location.pathname+location.search)}}
+$('bGal').onclick=()=>galApri(!GAL.aperta);
+$('galChiudi').onclick=()=>galApri(false);
+$('gal').addEventListener('click',e=>{const t=e.target.closest('[data-galtappa]');if(t)return galVaiTappa(t.dataset.galtappa);
+  const v=e.target.closest('[data-galvai]');if(v){const o=OGGETTI.find(x=>x.id===v.dataset.galvai);if(o){galApri(false);vaiA(o)}return}
+  const c=e.target.closest('[data-galocu]');if(c){const o=OGGETTI.find(x=>x.id===c.dataset.galocu);if(o){galApri(false);apriOculare(vecOf(o),o.id)}}});
+document.addEventListener('keydown',e=>{if(!GAL.aperta||($('ocu')&&!$('ocu').hidden))return;
+  if(e.key==='Escape'){e.stopPropagation();e.preventDefault();galApri(false)}
+  else if(GAL.tappa==='giove'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){e.stopPropagation();e.preventDefault();galGPlay(false);galGiove(GAL.i+(e.key==='ArrowRight'?1:-1))}
+  else if(/^Arrow|^Page|^Home$|^End$| /.test(e.key))e.stopPropagation()},true);
+addEventListener('resize',()=>{if(GAL.aperta&&GAL.tappa==='giove'&&$('galGCv'))galGDisegna(galOss(GAL.i))});
+{const m=/^#galileo(?:\/([a-z]+))?$/.exec(location.hash);if(m){if(m[1])GAL.tappa=m[1];galApri(true)}}
+
+
 /* ===== CONFRONTA: le foto di un oggetto in grande, due alla volta, senza uscire dalla mappa =====
    Le foto grandi vengono dal sito AAP: su GitHub Pages si vedono, dentro claude.ai no (le immagini esterne sono bloccate)
    e resta la miniatura. */
@@ -3728,6 +4083,7 @@ addEventListener('keydown',e=>{if(e.key!=='Escape')return;const vis=id=>$(id)&&!
   if(vis('cf'))$('cf').hidden=true;
   else if(vis('sct'))$('sct').hidden=true;
   else if(vis('ocu'))$('ocu').hidden=true;
+  else if(typeof GAL!=='undefined'&&GAL.aperta)galApri(false);
   else if(typeof TL!=='undefined'&&TL.aperta)tlApri(false);
   else if(typeof GLR!=='undefined'&&GLR.aperta)glrSu();
   else if(menu)chiudiMenu();
