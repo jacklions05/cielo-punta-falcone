@@ -546,10 +546,11 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
   $('det').querySelectorAll('[data-agg]').forEach(b=>b.onclick=()=>aggiungi(b.dataset.agg,id))}
 /* cielo con il nord in alto e l'est a sinistra, come in un atlante. R: rettangoli {k,w,h,pa,e,n,lab,tratt} (e, n spostamento del centro in primi verso est e nord);
    ell: oggetto {A,B,pa}; mem: galassie di un gruppo di Hickson; span: primi rappresentati in altezza */
-function cieloSVG(R,{ell=null,mem=null,span=60,W=440,H=360}={}){const s=H/span,cx=W/2,cy=H/2,P=(e,n)=>[cx-e*s,cy-n*s],r=x=>x.toFixed(1);
+function cieloSVG(R,{ell=null,mem=null,span=60,W=440,H=360,foto=null}={}){const s=H/span,cx=W/2,cy=H/2,P=(e,n)=>[cx-e*s,cy-n*s],r=x=>x.toFixed(1);
   let g=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#060607;border-radius:10px">`;
+  if(foto)g+=`<image href="${fotoURL(foto.ra,foto.de,span*W/H/60,W*2,H*2)}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;
   if(mem&&mem.length)for(const m of mem){const [x,y]=P(m[4],m[5]);g+=`<ellipse cx="${r(x)}" cy="${r(y)}" rx="${Math.max(1.5,m[2]*s/2)}" ry="${Math.max(1.2,m[3]*s/2)}" fill="rgba(220,220,210,.35)"/><text x="${r(x+6)}" y="${r(y-4)}" fill="#aaa" font-size="10">${m[0]}</text>`}
-  else if(ell&&ell.A){const ang=ell.pa==null?0:90-ell.pa;g+=`<ellipse cx="${cx}" cy="${cy}" rx="${ell.A*s/2}" ry="${(ell.B||ell.A)*s/2}" transform="rotate(${r(ang)} ${cx} ${cy})" fill="rgba(220,220,210,.18)" stroke="#bbb" stroke-dasharray="4 3"/>`}
+  else if(ell&&ell.A){const ang=ell.pa==null?0:90-ell.pa;g+=`<ellipse cx="${cx}" cy="${cy}" rx="${ell.A*s/2}" ry="${(ell.B||ell.A)*s/2}" transform="rotate(${r(ang)} ${cx} ${cy})" fill="${foto?'none':'rgba(220,220,210,.18)'}" stroke="#bbb" stroke-dasharray="4 3"${foto?' opacity=".6"':''}/>`}
   for(const q of R){const t=q.pa*Math.PI/180,u=[Math.sin(t),Math.cos(t)],v=[Math.cos(t),-Math.sin(t)],L=q.w/2,S=q.h/2,c0=[q.e||0,q.n||0];
     const pt=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>P(c0[0]+a*L*u[0]+b*S*v[0],c0[1]+a*L*u[1]+b*S*v[1]));
     const col=COL[q.k];g+=`<polygon points="${pt.map(p=>r(p[0])+','+r(p[1])).join(' ')}" fill="${q.fill?col+'14':'none'}" stroke="${col}" stroke-width="1.5"${q.tratt?' stroke-dasharray="6 4"':''}/>`;
@@ -560,9 +561,17 @@ function cieloSVG(R,{ell=null,mem=null,span=60,W=440,H=360}={}){const s=H/span,c
     <defs><marker id="fr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6z" fill="#9a988f"/></marker></defs>`;
   return g+'</svg>'}
 const rettK=(k,x={})=>({k,w:SNR.CAMPO[k].w,h:SNR.CAMPO[k].h,pa:SNR.CAMPO[k].pa,...x});
+/* foto del cielo sotto l'inquadratura: ritaglio DSS2 o Pan-STARRS da CDS hips2fits (nord in alto, est a sinistra), caricato solo quando si apre la scheda.
+   Dentro claude.ai le immagini esterne sono bloccate e resta il fondo nero. Scelta ricordata in pf-astro-foto: 0 DSS2, 1 Pan-STARRS, 2 nessuna */
+const FOTO_SURVEY=[['DSS2','CDS/P/DSS2/color'],['Pan-STARRS','CDS/P/PanSTARRS/DR1/color-z-zg-g'],['nessuna','']];
+let FOTO=0;try{FOTO=+(localStorage.getItem('pf-astro-foto')||0)%3||0}catch(e){}
+const fotoURL=(ra,de,fovW,w,h)=>'https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips='+encodeURIComponent(FOTO_SURVEY[FOTO][1])+`&width=${Math.round(w)}&height=${Math.round(h)}&fov=${fovW.toFixed(4)}&projection=TAN&coordsys=icrs&rotation_angle=0&ra=${(+ra).toFixed(5)}&dec=${(+de).toFixed(5)}&format=jpg`;
+addEventListener('click',e=>{const b=e.target.closest('[data-foto]');if(!b)return;FOTO=(FOTO+1)%3;try{localStorage.setItem('pf-astro-foto',FOTO)}catch(e){}if(ST.sel&&ST.sel[0]!=='#')dettaglio(ST.sel)});
 /* campo dei due strumenti con l'oggetto (ellisse con il suo angolo) o le galassie del gruppo */
 function inquadra(o){const fg=SNR.CAMPO.GSO,ft=SNR.CAMPO.TDIG,span=Math.max(fg.w*1.15,(o.A||1)*1.3);
-  const g=cieloSVG([rettK('GSO',{lab:`GSO ${Math.round(fg.w)}′×${Math.round(fg.h)}′`}),rettK('TDIG',{lab:`TDIG ${Math.round(ft.w)}′×${Math.round(ft.h)}′`})],{ell:o,mem:o.mem,span});
+  const foto=FOTO_SURVEY[FOTO][1]&&isFinite(o.ra)&&isFinite(o.de)?{ra:o.ra,de:o.de}:null;
+  const g=cieloSVG([rettK('GSO',{lab:`GSO ${Math.round(fg.w)}′×${Math.round(fg.h)}′`}),rettK('TDIG',{lab:`TDIG ${Math.round(ft.w)}′×${Math.round(ft.h)}′`})],{ell:o,mem:o.mem,span,foto})
+    +`<p class="nota" style="margin:4px 0 0">Foto del cielo: <button class="mini" data-foto="1">${FOTO_SURVEY[FOTO][0]} ▸</button>${foto?' (CDS hips2fits)':''}</p>`;
   let n='';if(o.A){const p=pannelli(o,'TDIG');n=!entra(o,'TDIG')?`Più grande del campo del TDIG: servirebbe un mosaico di circa ${p[0]*p[1]} pannelli (${p[1]}×${p[0]}).${!entra(o,'GSO')?' Non entra neanche nel GSO.':' Nel GSO entra.'}`:o.A<ft.h/8?'Piccolo nel campo: conviene il TDIG (scala più fine).':'Entra in tutti e due i campi.'}
   return g+`<p class="nota">${n}${o.mem?' Galassie del gruppo nelle posizioni del catalogo di Hickson.':''} Nord in alto, est a sinistra; campi misurati sulle foto vere (scrivi «campo» nella ricerca per i dettagli).${o.A&&o.pa==null?' Angolo dell\'oggetto non noto: ellisse disegnata orizzontale.':''}</p>`}
 /* scheda «campo dei telescopi»: si apre scrivendo campo nella ricerca o con #campo */
