@@ -170,7 +170,7 @@ function conta(path,title){try{if(!window.PF_NOCONTA&&window.goatcounter&&goatco
       <label>almeno <input type="number" id="fOre" min="0" max="12" step="0.5" value="1" style="width:4.5rem"> h sopra 30°</label>
       <label><input type="checkbox" id="fCampo"> entra nel campo del TDIG</label>
       <h3>Cerca</h3>
-      <input id="fTesto" placeholder="nome, NGC, alias…" style="width:100%">
+      <input id="fTesto" placeholder="nome, NGC, alias… o «campo»" style="width:100%">
       <h3>Ordina per</h3>
       <select id="fOrd"><option value="ore">ore utili stanotte</option><option value="tdig">tempo TDIG</option><option value="gso">tempo GSO</option><option value="mu">luminosità superficiale</option><option value="m">magnitudine</option><option value="cul">ora di culminazione</option><option value="n">nome</option></select>
       <p class="nota">Il tempo è quello per una foto buona con il cielo di quella notte (Luna compresa), quando l'oggetto è più alto. Dettagli nella scheda «Come calcola».</p>
@@ -232,7 +232,7 @@ function conta(path,title){try{if(!window.PF_NOCONTA&&window.goatcounter&&goatco
 <section id="s-come" hidden>
   <div class="card" style="max-width:900px">
     <h2>Come calcola i tempi</h2>
-    <p><b>Strumenti.</b> TDIG: RC 360 mm f/8 (2880 mm) con Zeus 455M, filtri L, R, G, B, Hα, OIII, SII da 7 nm, campo 43′×29′. GSO: RC 8″ f/8 (1624 mm) con ASI2600MC, senza filtro o dual band Hα+OIII, campo 50′×33′. Efficienza quantica, ostruzione, rumore di lettura e corrente di buio sono quelli del vecchio calcolatore «SNR TDIG vs GSO».</p>
+    <p><b>Strumenti.</b> TDIG: RC 360 mm f/8 (2880 mm) con Zeus 455M, filtri L, R, G, B, Hα, OIII, SII da 7 nm, campo misurato 41′×27′ (focale effettiva ~3010 mm). GSO: RC 8″ f/8 (1624 mm) con ASI2600MC, senza filtro o dual band Hα+OIII, campo misurato 50′×33′. In tutti e due il lato lungo va da nord a sud: scrivi «campo» nella ricerca dell'atlante per il disegno e i mosaici. Efficienza quantica, ostruzione, rumore di lettura e corrente di buio sono quelli del vecchio calcolatore «SNR TDIG vs GSO».</p>
     <p><b>Cielo.</b> SQM 20,15 senza Luna (misura di Punta Falcone); la Luna di quella notte si aggiunge con il modello di Krisciunas e Schaefer, secondo la sua fase, la sua altezza e la distanza dall'oggetto. Anche il cielo ha un colore: senza Luna B−V 0,9 (il cielo naturale è circa 1, i lampioni a LED lo spostano verso il blu), la luce della Luna diffusa 0,55. Così nel filtro B la Luna pesa più che nel filtro R, come succede davvero.</p>
     <p><b>Luminosità degli oggetti.</b> Ogni oggetto ha una luminosità superficiale media μ (mag/″² in banda V), calcolata così:</p>
     <ul>
@@ -322,8 +322,13 @@ const SNR=(()=>{const TAU=.85,RAY=1.870e-6,DL=.5,GRID=[];for(let l=395;l<=705;l+
     const S=o.star!=null?A*c.cont(o.bv??.6)*10**(-.4*o.star)*.8:((r?A*RAY*(r.ha*c.line.Ha+r.hb*c.line.Hb+r.o3*c.line.OIII+r.s2*c.line.SII):0)+(o.mu!=null?A*c.cont(o.bv??.7)*10**(-.4*o.mu):0))*om;
     const B=A*c.cont(sk.bv)*10**(-.4*sk.m)*om,npx=om/ps/ps*c.pix;if(!(S>0))return Infinity;
     return Math.max(T*T*(S+B+npx*(dark+s.rn**2/tsub))/S/S*(tsub+oh)/tsub/3600,nmin*(tmin+oh)/3600)/good}
-  const fov=k=>{const s=STR[k];return [s.w/s.f*206265/60,s.h/s.f*206265/60]};
-  return {STR,FIL,ore,cielo,cieloC,righe,fov,filtri:k=>Object.entries(FIL[STR[k].kind]).map(([id,f])=>[id,f[0]])}})();
+  /* campo vero, misurato col plate solving di light non ritagliati (4 dic 2026, stelle Tycho-2): w lato lungo e h lato corto in primi,
+     pa angolo del lato lungo da nord verso est, sc scala in ″/pixel, fe focale effettiva in mm. Le camere sono fisse: se una viene ruotata, va rimisurato.
+     Il cambio di lato della montatura (pier) gira l'immagine di 180° ma non sposta il rettangolo nel cielo. */
+  const CAMPO={TDIG:{w:41.06,h:27.39,pa:0.3,sc:.257,fe:3014,da:'NGC 7331, L, 22 set 2026'},
+               GSO:{w:49.54,h:33.12,pa:2.9,sc:.476,fe:1630,da:'NGC 7318 (17 ott 2026) e M 33 (22 set 2026)'}};
+  const fov=k=>[CAMPO[k].w,CAMPO[k].h];
+  return {STR,FIL,CAMPO,ore,cielo,cieloC,righe,fov,filtri:k=>Object.entries(FIL[STR[k].kind]).map(([id,f])=>[id,f[0]])}})();
 const K=['TDIG','GSO'],COL={TDIG:'#f0a04b',GSO:'#4fc1d6'};
 const FILTRI={TDIG:[['L','L'],['R','R'],['G','G'],['B','B'],['Ha','Hα'],['OIII','OIII'],['SII','SII']],GSO:[['NONE','senza filtro'],['DUAL','dual band Hα+OIII']]};
 const canali=f=>f==='DUAL'?['DHA','DOIII']:[f];
@@ -448,10 +453,16 @@ function disegnaNotte(){const N=ST.notte,mid=N.buio[Math.floor(N.buio.length/2)]
 /* difficoltà: ore per una foto buona (SNR 20) con quello strumento, in una notte senza Luna, con l'oggetto a 60°.
    Facile fino a 2 h (una serata), intermedio fino a 8 h (2–4 serate), difficile fino a 30 h, oltre è fuori portata */
 const DIF_NOME=['','facile','intermedio','difficile','fuori portata','più grande del campo'];
+/* ingombro dell'oggetto lungo i lati del campo dello strumento k: [lungo, corto] in primi (ellisse A×B con angolo pa; senza pa si prende il caso migliore) */
+function ingombro(o,k){const c=SNR.CAMPO[k],a=(o.A||0)/2,b=(o.B||o.A||0)/2;if(o.pa==null)return [2*a,2*b];
+  const d=(o.pa-c.pa)*Math.PI/180;return [2*Math.hypot(a*Math.cos(d),b*Math.sin(d)),2*Math.hypot(a*Math.sin(d),b*Math.cos(d))]}
+function entra(o,k){if(!o.A)return true;const c=SNR.CAMPO[k],g=ingombro(o,k);return g[0]<=c.w*1.05&&g[1]<=c.h*1.05}
+/* pannelli del mosaico per coprire l'oggetto (sovrapposizione 10%) */
+function pannelli(o,k){const c=SNR.CAMPO[k],g=ingombro(o,k),n=(e,l)=>Math.max(1,Math.ceil((e-.1*l)/(.9*l)));return [n(g[0],c.w),n(g[1],c.h)]}
 function difficolta(o,k){const sky=+ST.opz.sqm||20.15,snr=20,f=princ(o,k);let h;
   const one=c=>oreSorgente(o,k,c,sky,{T:snr});
   h=f==='DUAL'?Math.max(one('DHA'),one('DOIII')):one(f);if(!isFinite(h))return {d:0,h};
-  const fov=SNR.fov(k);if(o.A&&o.A>fov[0]*1.05)return {d:5,h,campo:true};
+  if(!entra(o,k))return {d:5,h,campo:true};
   return {d:h<=2?1:h<=8?2:h<=30?3:4,h}}
 const difTag=x=>x&&x.d?`<span class="dif d${Math.min(4,x.d)}" title="${x.campo?'più grande del campo':'circa '+fmtH(x.h)+' con cielo buio'}">${DIF_NOME[x.d]}</span>`:'';
 let CONS_K='TDIG';
@@ -467,8 +478,9 @@ const VIS=new Map();
 function aggiornaVis(){VIS.clear();for(const o of CAT){const v=visibilita(o);const t=v.cul&&v.cul.t;v.tdig=serveP(o,'TDIG',t);v.gso=serveP(o,'GSO',t);v.difTDIG=difficolta(o,'TDIG');v.difGSO=difficolta(o,'GSO');VIS.set(o.id,v)}}
 function filtraTipo(o,t){if(!t)return true;if(t==='NEB')return /^(HII|Neb|SNR|ClN)$/.test(o.t);return o.t===t}
 function disegnaAtlante(){const li=new Set([...document.querySelectorAll('#filtri [data-li]')].filter(x=>x.checked).map(x=>x.dataset.li));
-  const fd=+$('fDif').value||0,fds=$('fDifS').value,tp=$('fTipo').value,oreMin=+$('fOre').value||0,q=$('fTesto').value.trim().toLowerCase(),campo=$('fCampo').checked,fovT=SNR.fov('TDIG');
-  let L=CAT.filter(o=>o.li.some(x=>li.has(x))&&filtraTipo(o,tp)&&(VIS.get(o.id).ore>=oreMin)&&(!q||(o.n+' '+o.al).toLowerCase().includes(q))&&(!campo||!o.A||o.A<=fovT[0])&&(!fd||(VIS.get(o.id)['dif'+fds]||{}).d===fd));
+  const fd=+$('fDif').value||0,fds=$('fDifS').value,tp=$('fTipo').value,oreMin=+$('fOre').value||0,q=$('fTesto').value.trim().toLowerCase(),campo=$('fCampo').checked;
+  if(/^(campo|campi|inquadratura|fov)$/.test(q))mostraCampo();
+  let L=CAT.filter(o=>o.li.some(x=>li.has(x))&&filtraTipo(o,tp)&&(VIS.get(o.id).ore>=oreMin)&&(!q||(o.n+' '+o.al).toLowerCase().includes(q))&&(!campo||entra(o,'TDIG'))&&(!fd||(VIS.get(o.id)['dif'+fds]||{}).d===fd));
   const v=o=>VIS.get(o.id),ord=$('fOrd').value,num=x=>isFinite(x)?x:1e9;
   const F={ore:(a,b)=>v(b).ore-v(a).ore,tdig:(a,b)=>num(v(a).tdig)-num(v(b).tdig),gso:(a,b)=>num(v(a).gso)-num(v(b).gso),mu:(a,b)=>num(muDi(a))-num(muDi(b)),m:(a,b)=>num(a.m)-num(b.m),
     cul:(a,b)=>num(v(a).cul&&v(a).cul.t)-num(v(b).cul&&v(b).cul.t),n:(a,b)=>a.n.localeCompare(b.n,'it',{numeric:true}),tipo:(a,b)=>a.t.localeCompare(b.t)};
@@ -532,14 +544,45 @@ function dettaglio(id){ST.sel=id;const o=oggetto(id);if(!o)return;const V=VIS.ge
   mostraWiki(o);
   $('muU').onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(isFinite(v)&&v>10&&v<30)ST.mu[id]=v;else delete ST.mu[id];salvaPref();catalogo();aggiornaVis();disegnaAtlante();dettaglio(id)};
   $('det').querySelectorAll('[data-agg]').forEach(b=>b.onclick=()=>aggiungi(b.dataset.agg,id))}
-/* campo dei due strumenti con l'oggetto (ellisse) o le galassie del gruppo */
-function inquadra(o){const W=520,H=300,ft=SNR.fov('TDIG'),fg=SNR.fov('GSO'),span=Math.max(fg[0]*1.15,(o.A||1)*1.3),s=W/span,cx=W/2,cy=H/2;
+/* cielo con il nord in alto e l'est a sinistra, come in un atlante. R: rettangoli {k,w,h,pa,e,n,lab,tratt} (e, n spostamento del centro in primi verso est e nord);
+   ell: oggetto {A,B,pa}; mem: galassie di un gruppo di Hickson; span: primi rappresentati in altezza */
+function cieloSVG(R,{ell=null,mem=null,span=60,W=440,H=360}={}){const s=H/span,cx=W/2,cy=H/2,P=(e,n)=>[cx-e*s,cy-n*s],r=x=>x.toFixed(1);
   let g=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#060607;border-radius:10px">`;
-  const rett=(f,c,n)=>`<rect x="${cx-f[0]*s/2}" y="${cy-f[1]*s/2}" width="${f[0]*s}" height="${f[1]*s}" fill="none" stroke="${c}" stroke-width="1.5"/><text x="${cx-f[0]*s/2+4}" y="${cy-f[1]*s/2+14}" fill="${c}" font-size="12">${n} ${Math.round(f[0])}′×${Math.round(f[1])}′</text>`;
-  if(o.mem&&o.mem.length)for(const m of o.mem){g+=`<ellipse cx="${cx+m[4]*s*-1}" cy="${cy-m[5]*s}" rx="${Math.max(1.5,m[2]*s/2)}" ry="${Math.max(1.2,m[3]*s/2)}" fill="rgba(220,220,210,.35)"/><text x="${cx-m[4]*s+6}" y="${cy-m[5]*s-4}" fill="#aaa" font-size="10">${m[0]}</text>`}
-  else if(o.A)g+=`<ellipse cx="${cx}" cy="${cy}" rx="${o.A*s/2}" ry="${(o.B||o.A)*s/2}" fill="rgba(220,220,210,.18)" stroke="#bbb" stroke-dasharray="4 3"/>`;
-  g+=rett(fg,COL.GSO,'GSO')+rett(ft,COL.TDIG,'TDIG');
-  return g+`</svg><p class="nota">${o.A?(o.A>ft[0]?'Più grande del campo del TDIG: con il TDIG servirebbe un mosaico.':o.A>fg[0]?'Più grande anche del campo del GSO.':o.A<ft[0]/8?'Piccolo nel campo: conviene il TDIG (scala più fine).':'Entra in tutti e due i campi.'):''}${o.mem?' Galassie del gruppo nelle posizioni del catalogo di Hickson.':''}</p>`}
+  if(mem&&mem.length)for(const m of mem){const [x,y]=P(m[4],m[5]);g+=`<ellipse cx="${r(x)}" cy="${r(y)}" rx="${Math.max(1.5,m[2]*s/2)}" ry="${Math.max(1.2,m[3]*s/2)}" fill="rgba(220,220,210,.35)"/><text x="${r(x+6)}" y="${r(y-4)}" fill="#aaa" font-size="10">${m[0]}</text>`}
+  else if(ell&&ell.A){const ang=ell.pa==null?0:90-ell.pa;g+=`<ellipse cx="${cx}" cy="${cy}" rx="${ell.A*s/2}" ry="${(ell.B||ell.A)*s/2}" transform="rotate(${r(ang)} ${cx} ${cy})" fill="rgba(220,220,210,.18)" stroke="#bbb" stroke-dasharray="4 3"/>`}
+  for(const q of R){const t=q.pa*Math.PI/180,u=[Math.sin(t),Math.cos(t)],v=[Math.cos(t),-Math.sin(t)],L=q.w/2,S=q.h/2,c0=[q.e||0,q.n||0];
+    const pt=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>P(c0[0]+a*L*u[0]+b*S*v[0],c0[1]+a*L*u[1]+b*S*v[1]));
+    const col=COL[q.k];g+=`<polygon points="${pt.map(p=>r(p[0])+','+r(p[1])).join(' ')}" fill="${q.fill?col+'14':'none'}" stroke="${col}" stroke-width="1.5"${q.tratt?' stroke-dasharray="6 4"':''}/>`;
+    if(q.lab){const top=pt.reduce((a,b)=>b[0]+b[1]<a[0]+a[1]?b:a);g+=`<text x="${r(Math.min(W-150,Math.max(4,top[0]+4)))}" y="${r(Math.max(12,top[1]+14))}" fill="${col}" font-size="12">${q.lab}</text>`}}
+  const bar=10*s;g+=`<g fill="#9a988f" stroke="#9a988f" font-size="11"><line x1="${W-14}" y1="${H-14}" x2="${W-14}" y2="${H-40}" marker-end="url(#fr)"/><text x="${W-18}" y="${H-44}" stroke="none">N</text>
+    <line x1="${W-14}" y1="${H-14}" x2="${W-40}" y2="${H-14}"/><text x="${W-52}" y="${H-10}" stroke="none">E</text>
+    <line x1="10" y1="${H-12}" x2="${r(10+bar)}" y2="${H-12}" stroke-width="2"/><text x="10" y="${H-18}" stroke="none">10′</text></g>
+    <defs><marker id="fr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6z" fill="#9a988f"/></marker></defs>`;
+  return g+'</svg>'}
+const rettK=(k,x={})=>({k,w:SNR.CAMPO[k].w,h:SNR.CAMPO[k].h,pa:SNR.CAMPO[k].pa,...x});
+/* campo dei due strumenti con l'oggetto (ellisse con il suo angolo) o le galassie del gruppo */
+function inquadra(o){const fg=SNR.CAMPO.GSO,ft=SNR.CAMPO.TDIG,span=Math.max(fg.w*1.15,(o.A||1)*1.3);
+  const g=cieloSVG([rettK('GSO',{lab:`GSO ${Math.round(fg.w)}′×${Math.round(fg.h)}′`}),rettK('TDIG',{lab:`TDIG ${Math.round(ft.w)}′×${Math.round(ft.h)}′`})],{ell:o,mem:o.mem,span});
+  let n='';if(o.A){const p=pannelli(o,'TDIG');n=!entra(o,'TDIG')?`Più grande del campo del TDIG: servirebbe un mosaico di circa ${p[0]*p[1]} pannelli (${p[1]}×${p[0]}).${!entra(o,'GSO')?' Non entra neanche nel GSO.':' Nel GSO entra.'}`:o.A<ft.h/8?'Piccolo nel campo: conviene il TDIG (scala più fine).':'Entra in tutti e due i campi.'}
+  return g+`<p class="nota">${n}${o.mem?' Galassie del gruppo nelle posizioni del catalogo di Hickson.':''} Nord in alto, est a sinistra; campi misurati sulle foto vere (scrivi «campo» nella ricerca per i dettagli).${o.A&&o.pa==null?' Angolo dell\'oggetto non noto: ellisse disegnata orizzontale.':''}</p>`}
+/* scheda «campo dei telescopi»: si apre scrivendo campo nella ricerca o con #campo */
+function mostraCampo(){if(ST.sel==='#campo'&&$('det').classList.contains('aperto'))return;ST.sel='#campo';const C=SNR.CAMPO,fg=C.GSO,ft=C.TDIG;
+  const sov=.1,opz=[['2 pannelli affiancati (est–ovest)',[[-1,0],[1,0]]],['2 pannelli uno sopra l\'altro (nord–sud)',[[0,-1],[0,1]]],['mosaico 2×2',[[-1,-1],[1,-1],[-1,1],[1,1]]]];
+  const t=ft.pa*Math.PI/180,u=[Math.sin(t),Math.cos(t)],v=[Math.cos(t),-Math.sin(t)];
+  const mos=opz.map(([nome,pp])=>{const R=[rettK('GSO',{tratt:true})];for(const [a,b] of pp){const dl=b*ft.w*(1-sov)/2,ds=a*ft.h*(1-sov)/2;R.push(rettK('TDIG',{e:dl*u[0]+ds*v[0],n:dl*u[1]+ds*v[1],fill:true}))}
+    const nl=Math.max(...pp.map(x=>x[1]))>0?2:1,ns=Math.max(...pp.map(x=>x[0]))>0?2:1,L=nl*ft.w-(nl-1)*sov*ft.w,S=ns*ft.h-(ns-1)*sov*ft.h,ok=L>=fg.w&&S>=fg.h;
+    return `<div><p style="margin:.4rem 0 .2rem"><b>${nome}</b>: ${Math.round(S)}′ (est–ovest) × ${Math.round(L)}′ (nord–sud) · ${ok?'<span style="color:#7fd17f">copre il GSO</span>':'<span style="color:#e08a7a">non copre tutto il GSO</span>'}</p>${cieloSVG(R,{span:Math.max(fg.w,L)*1.15,W:440,H:300})}</div>`}).join('');
+  const riga=(k,c)=>`<tr><td style="color:${COL[k]}">${k}</td><td>${virg(c.w)}′ × ${virg(c.h)}′</td><td>${String(c.sc).replace('.',',')}″/px</td><td>${c.fe} mm</td><td>${virg(c.pa)}°</td></tr>`;
+  $('det').classList.add('aperto');
+  $('det').innerHTML=`<div class="riga" style="justify-content:space-between"><h2 style="margin:0">Campo dei telescopi</h2><button class="mini" id="detX" aria-label="Chiudi la scheda">✕</button></div>
+    <p>Che pezzo di cielo inquadrano il TDIG e il GSO, misurato con il plate solving su foto vere, non ritagliate. Nord in alto, est a sinistra.</p>
+    ${cieloSVG([rettK('GSO',{lab:`GSO ${virg(fg.w)}′×${virg(fg.h)}′`}),rettK('TDIG',{lab:`TDIG ${virg(ft.w)}′×${virg(ft.h)}′`})],{span:fg.w*1.2})}
+    <table><tr><th></th><th>campo</th><th>scala</th><th>focale vera</th><th>lato lungo da nord</th></tr>${riga('TDIG',ft)}${riga('GSO',fg)}</table>
+    <p class="nota">In tutti e due il lato lungo va da nord a sud (i due campi sono girati di circa 3° fra loro). Il TDIG ha una focale effettiva di circa 3010 mm, non 2880: il campo è un 5% più piccolo di quello calcolato dai dati di targa. Misure: TDIG su ${ft.da}; GSO su ${fg.da}, che danno lo stesso orientamento. Il cambio di lato della montatura gira l'immagine di 180° ma il rettangolo nel cielo resta quello. Se qualcuno ruota una camera, l'orientamento va rimisurato.</p>
+    <h3>Mosaico del TDIG sul campo del GSO</h3>
+    <p class="nota">Pannelli arancioni del TDIG con il 10% di sovrapposizione; tratteggiato il campo del GSO.</p>${mos}
+    <p class="nota">Con le camere girate come adesso due pannelli del TDIG non bastano a coprire il GSO: o manca un pezzo in altezza (nord–sud) o in larghezza (est–ovest). Ne servono quattro, oppure si accetta di perdere i bordi.</p>`;
+  $('detX').onclick=()=>{$('det').classList.remove('aperto');ST.sel=null}}
 
 /* ---------- sequenza (come in NINA: per ogni strumento una fila di oggetti, ognuno con righe filtro · posa · numero) ---------- */
 const PRESET={TDIG:[['L',[['L',180,40]]],['LRGB 3:1:1:1',[['L',180,30],['R',180,10],['G',180,10],['B',180,10]]],['SHO',[['Ha',300,20],['OIII',300,20],['SII',300,20]]],['HOO',[['Ha',300,30],['OIII',300,30]]]],
@@ -754,7 +797,7 @@ async function aggiorna(){ST.notte=notte(ST.data);disegnaNotte();aggiornaVis();d
   try{await meteo();disegnaMeteo();disegnaTempo()}catch(e){$('meteoTab').innerHTML='<p class="nota">Previsioni non raggiungibili in questo momento.</p>'}}
 catalogo();opzUI();const q=new URLSearchParams(location.search);ST.data=/^\d{4}-\d\d-\d\d$/.test(q.get('data')||'')?q.get('data'):stanotte();$('data').value=ST.data;
 $('bGuida').onclick=()=>guida(0);
-aggiorna();const h=location.hash.slice(1);if(['meteo','atlante','seq','prj','miei','come'].includes(h))scheda(h);
+aggiorna();const h=location.hash.slice(1);if(['meteo','atlante','seq','prj','miei','come'].includes(h))scheda(h);if(h==='campo'){scheda('atlante');$('fTesto').value='campo';mostraCampo()}
 let primaVolta=true;try{primaVolta=!localStorage.getItem('pf-astro-guida')}catch(e){}if(primaVolta)setTimeout(()=>guida(0),900);
 </script>
 </body>
