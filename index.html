@@ -1784,6 +1784,7 @@ function draw(){
   ctx.restore();
   // i mirini e le etichette fuori dal ritaglio circolare: col clip attivo il disegno di testo e linee costa 5-6 volte di più
   hits=[]; drawObjects(zf);
+  ctx.save(); ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.clip(); drawAurora(); ctx.restore();
   if(!QUIETE){ctx.save(); ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.clip(); drawFX(zf); ctx.restore();}
   // linea d'orizzonte e paesaggio
   ctx.strokeStyle='rgba(168,172,180,.55)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.stroke();
@@ -2410,8 +2411,10 @@ const FESTIVI=new Set(['slitta','befana','fantasma','pipistrelli','colomba']);
 function attraversa(tipo){if(tipo==='pipistrelli'||tipo==='colomba'){const s=Math.min(state.fov,130)*.55,dir=Math.random()<.5?1:-1,al=Math.max(12,Math.min(60,state.alt0>80?rnd(30,55):state.alt0+rnd(-6,8)));nuovo({tipo,A:hor(state.az0-dir*s,al),B:hor(state.az0+dir*s,al+rnd(-5,5)),dur:tipo==='colomba'?10000:7000});return}
 const s=Math.min(state.fov,130)*.55,dir=Math.random()<.5?1:-1,al=Math.max(12,Math.min(65,state.alt0>80?rnd(30,55):state.alt0+rnd(-8,6)));
   nuovo({tipo,A:hor(state.az0-dir*s,al),B:hor(state.az0+dir*s,al+rnd(-6,6)),dur:11000})}
-/* aurora boreale: attiva nelle settimane intorno alle aurore documentate */
-const auroraAttiva=()=>LAY.sorprese&&AURORE.some(d=>Math.abs(ggTra(d,isoDay()))<=12);
+/* aurora boreale: solo nelle due notti in cui è stata vista da Piombino (dal mezzogiorno del giorno al mezzogiorno dopo).
+   È un evento documentato, non una sorpresa: compare anche con Sorprese spente, in Quiete e con «riduci movimento» (lì resta ferma) */
+const auroraAttiva=()=>AURORE.includes(isoDay());
+const AURORA_FERMA=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // feste patronali con i fuochi all'Elba: data, nome, azimut visto da Punta Falcone
 const FUOCHI=[{md:"01-01",nome:"Capodanno a Portoferraio",az:226},{md:"08-06",nome:"Madonna della Neve a Lacona",az:227},{md:"08-07",nome:"San Gaetano a Marina di Campo",az:225},
   {md:"08-10",nome:"San Lorenzo a Seccheto",az:238},{md:"08-12",nome:"Santa Chiara a Marciana Marina",az:239},{md:"08-15",nome:"Ferragosto a Portoferraio",az:226},
@@ -2541,9 +2544,9 @@ function sorprese(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sorprese()});
 function toast(s){const el=$('toast');el.textContent=s;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2800)}
 const FESTE={hubble:'Il telescopio spaziale Hubble (licenza poetica: da Piombino in realtà non si vede, passa troppo a sud)',lightpaint:'Light painting: un socio AAP disegna con la torcia rossa durante una lunga posa',tiangong:'Tiangong, la stazione spaziale cinese',iridium:'Un flare Iridium: il Sole riflesso dalle antenne di un satellite',sat:'Un satellite artificiale in orbita',lanterne:'Lanterne volanti nelle sere d\'estate',aereo:'Un volo di linea sul Tirreno',slitta:'Buon Natale dagli astrofili di Piombino!',befana:'Buona Befana! Calze piene di stelle.',fantasma:'Buuu! Buon Halloween da Punta Falcone.'};
-function drawFX(zf){
-  const now=performance.now();
-  if(auroraAttiva()){ // tende rosse verso nord, con un filo di verde alla base
+function drawAurora(){
+  if(!auroraAttiva())return;const now=AURORA_FERMA?0:performance.now();
+  { // tende rosse verso nord, con un filo di verde alla base
     ctx.save();ctx.globalCompositeOperation='lighter';
     for(let az=-80;az<80;az+=3){const s=.5+.5*Math.sin(now/900+az*.21)*Math.sin(now/1700+az*.07),h=16+14*s+5*Math.sin(az*.05);
       const a=proj(hor(az,.3)),b=proj(hor(az+3,.3)),c=proj(hor(az+3,h)),d=proj(hor(az,h));if(!a||!b||!c||!d)continue;
@@ -2551,6 +2554,9 @@ function drawFX(zf){
       g.addColorStop(0,`rgba(90,255,160,${.22*w})`);g.addColorStop(.2,`rgba(255,70,110,${.5*w})`);g.addColorStop(.6,`rgba(230,50,120,${.22*w})`);g.addColorStop(1,'rgba(255,40,90,0)');
       ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fill()}
     ctx.restore();const q=proj(hor(0,9));if(q)hits.push([q[0],q[1],90,OGGETTI.find(o=>o.id==='AURORA')])}
+}
+function drawFX(zf){
+  const now=performance.now();
   for(const f of FX){const k=(now-f.t0)/f.dur;if(k<0||k>1)continue;
     if(f.tipo==='fuoco'){const base=proj(hor(f.az,.3)),top=proj(hor(f.az,f.al));if(!base||!top)continue;
       if(k<.25){const kk=k/.25,x=base[0]+(top[0]-base[0])*kk,y=base[1]+(top[1]-base[1])*kk;ctx.fillStyle='rgba(255,230,180,.9)';ctx.fillRect(x-1,y-1,2,2)}
@@ -2796,7 +2802,7 @@ function frame(ts){ // disegna solo quando qualcosa è cambiato; la "Storia" si 
     for(const e of EVENTI)if(e.d>iso&&e.d<=nuovoIso)cartello(e)}if(state.day>=DLAST)toggleStory(false)}
   frame.last=ts; draw();
   const lente=new Set(['nave','mercantile']);
-  if(state.story||auroraAttiva()||FX.some(f=>!lente.has(f.tipo)))redraw();
+  if(state.story||(auroraAttiva()&&!AURORA_FERMA)||FX.some(f=>!lente.has(f.tipo)))redraw();
   else if(FX.length||faroVisibile()||state.cupola){clearTimeout(frame.lento);frame.lento=setTimeout(redraw,state.cupola&&!FX.length?300:100)}
 }
 
@@ -2856,7 +2862,7 @@ function select(id,keep){
 }
 function refreshPanelFacts(){
   const o=OGGETTI.find(x=>x.id===state.sel), el=$('pFacts'); if(!o||!el)return;
-  if(o.kind==='evento'){const h=o.id==='AURORA'?'<dt>Nella mappa</dt><dd>nelle settimane delle aurore il cielo verso nord si tinge di rosso</dd>':o.id==='BOLIDI'?'<dt>Dove</dt><dd>ripresi dalla camera PRISMA dell\'osservatorio</dd>':'<dt>Nella mappa</dt><dd>passaggi simulati, non la traiettoria reale</dd>';if(el.innerHTML!==h)el.innerHTML=h;return}
+  if(o.kind==='evento'){const h=o.id==='AURORA'?'<dt>Nella mappa</dt><dd>nelle notti del 10 maggio e del 10 ottobre 2024 il cielo verso nord si tinge di rosso</dd>':o.id==='BOLIDI'?'<dt>Dove</dt><dd>ripresi dalla camera PRISMA dell\'osservatorio</dd>':'<dt>Nella mappa</dt><dd>passaggi simulati, non la traiettoria reale</dd>';if(el.innerHTML!==h)el.innerHTML=h;return}
   if((o.kind==='cometa'||o.kind==='asteroide')&&!o._rd){el.innerHTML='<dt>Ora</dt><dd>fuori dal periodo di visibilità</dd>';return}
   if(o.kind==='paesaggio'){el.innerHTML=`<dt>Direzione</dt><dd>sud-ovest, verso l'Elba e il Capanne</dd><dt>Contenuto</dt><dd>foto riprese dall'osservatorio con l'orizzonte</dd>`;return}
   const [az,al]=altaz(vecOf(o)); const dh=transitShift(o); const tt=new Date(tNow()+dh*3600000).toLocaleTimeString('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'});
