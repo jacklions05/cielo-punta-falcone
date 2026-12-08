@@ -259,7 +259,7 @@ button.mini{font-size:.72rem;padding:.3rem .6rem}
 #listUl li.stat{font-size:.72rem;color:#ccc;border:1px dashed #555;border-radius:12px;padding:.5rem .6rem;margin-bottom:6px}
 #listUl li.stat b{color:var(--ink);font-weight:600}
 #listUl li.stat .st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 6px;align-items:center;margin:4px 0 6px}
-#listUl li.stat .bar{height:7px;border-radius:4px;background:var(--accent);opacity:.75}
+#listUl li.stat .stBar{height:7px;border-radius:4px;background:var(--accent);opacity:.75}
 #listUl li.stat .tot{height:8px;border-radius:4px;background:#2a2927;overflow:hidden;margin:3px 0 6px}
 #listUl li.stat .tot i{display:block;height:100%;background:var(--accent)}
 
@@ -4099,7 +4099,7 @@ function statSoci(){const P=PAGINE.filter(p=>p[3].some(id=>OGGETTI.some(o=>o.id=
   const MS=new Set();OGGETTI.filter(o=>!o.dafare&&o.foto.length).forEach(o=>(o._sigle||sigleDi(o)).forEach(g=>{if(catDi(g)==='M')MS.add(g.replace(/\D/g,''))}));const mess=MS.size,ngc=OGGETTI.filter(o=>o.kind==='dso').length;
   const S={};P.forEach(p=>(STRUM[p[2]]||[]).forEach(k=>S[k]=(S[k]||0)+1));const nome=Object.fromEntries(STRUMENTI.flatMap(g=>g[1]));
   const top=Object.entries(S).sort((a,b)=>b[1]-a[1]).slice(0,6),ms=top.length?top[0][1]:1;
-  const righe=(R,m)=>R.map(([k,n])=>`<span>${k}</span><span class="bar" style="width:${Math.max(3,n/m*100)}%"></span><span>${n}</span>`).join('');
+  const righe=(R,m)=>R.map(([k,n])=>`<span>${k}</span><span class="stBar" style="width:${Math.max(3,n/m*100)}%"></span><span>${n}</span>`).join('');
   return `<li class="stat"><b>Archivio in numeri</b> · ${P.length} articoli · ${OGGETTI.filter(o=>o.foto.length).length} soggetti · ${ngc} oggetti del profondo cielo
    <div style="margin-top:6px">Messier fotografati: <b>${mess} su 110</b></div><div class="tot"><i style="width:${mess/110*100}%"></i></div>
    <b>Articoli per anno</b><div class="st">${righe(Y.map(y=>[y,anni[y]]),mx)}</div>
