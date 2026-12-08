@@ -255,13 +255,7 @@ button.mini{font-size:.72rem;padding:.3rem .6rem}
 #cf .cfNota{font-size:.7rem;color:#c9a46a;margin-top:3px}
 @media (max-width:760px){#cf .cfCorpo{grid-template-columns:1fr;grid-template-rows:repeat(var(--cf-n,2),minmax(0,1fr))}}
 #panel .pConfronta{width:100%;margin:2px 0 4px}
-/* statistiche nella sezione soci */
-#listUl li.stat{font-size:.72rem;color:#ccc;border:1px dashed #555;border-radius:12px;padding:.5rem .6rem;margin-bottom:6px}
-#listUl li.stat b{color:var(--ink);font-weight:600}
-#listUl li.stat .st{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 6px;align-items:center;margin:4px 0 6px}
-#listUl li.stat .stBar{height:7px;border-radius:4px;background:var(--accent);opacity:.75}
-#listUl li.stat .tot{height:8px;border-radius:4px;background:#2a2927;overflow:hidden;margin:3px 0 6px}
-#listUl li.stat .tot i{display:block;height:100%;background:var(--accent)}
+#listUl li.soci .statLink{text-decoration:none;color:var(--ink);border:1px solid var(--rule);white-space:nowrap}
 
 /* niente selezione accidentale: toccando con dito o penna non si colora di azzurro la pagina.
    Restano selezionabili i campi e i testi informativi (si seleziona tenendo premuto lì sopra) */
@@ -3059,9 +3053,9 @@ function stanotte(){const g=Math.floor(state.day),key=g+'|'+(state.strum||'')+'|
 const oraDi=t=>{const p=romeParts(t);return String(p.hour).padStart(2,'0')+':'+String(p.minute).padStart(2,'0')};
 function fillList(){
   const oggi=isoDay(); const ul=$('listUl'); let q=norma($('cerca').value);
-  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
+  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(q==='statistiche'||q==='stat'){$('cerca').value='';setTimeout(()=>statApri(),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
   $('bNotte').setAttribute('aria-pressed',!!state.notte);
-  const testa=state.dafare?`<li class="soci"><span>Da fotografare · ${DAFARE.filter(d=>d[7]==='messier').length} Messier e ${DAFARE.filter(d=>d[7]==='facile').length} oggetti facili da Punta Falcone e ${DAFARE.filter(d=>d[7]==='rasc').length} della lista RASC Finest NGC</span><button id="bEsciSoci" class="mini">Esci</button></li>`+statSoci():'';
+  const testa=state.dafare?`<li class="soci"><span>Da fotografare · ${DAFARE.filter(d=>d[7]==='messier').length} Messier e ${DAFARE.filter(d=>d[7]==='facile').length} oggetti facili da Punta Falcone e ${DAFARE.filter(d=>d[7]==='rasc').length} della lista RASC Finest NGC</span><button id="bEsciSoci" class="mini">Esci</button></li><li class="soci"><span>Numeri dell'archivio, Messier fotografati, strumenti</span><a class="mini statLink" href="statistiche.html" target="statistiche" rel="noopener" onclick="conta('statistiche/apre','Apre le statistiche')">Statistiche ↗</a></li>`:'';
   if(state.notte||state.dafare){const cat=$('catalogo').value;let rows;
     if(state.notte){const N=stanotte();rows=N.res.filter(([o])=>(!q||o._cerca.includes(q))&&(!cat||o._sigle.some(g=>catDi(g)===cat))).map(([o,t,a])=>[o,oraDi(t)+' · '+a.toFixed(0)+'°',t]);
       rows.unshift(N.ini?['hint',`${Math.abs(tNow()-Date.now())<14*3600e3?'Stanotte':'Quella sera'}: dalle ${oraDi(N.ini)} all'una, alti più di 25°. A destra l'ora in cui stanno più alti.`]:['hint','A quest\'ora del giorno non fa buio prima dell\'una.'])}
@@ -4201,16 +4195,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cf').hidden){e.
 $('panel').addEventListener('click',e=>{if(e.target.closest('#pConfronta'))cfApri(state.sel)});
 
 /* ===== STATISTICHE: nella sezione soci (si apre scrivendo «soci» nella ricerca) ===== */
-function statSoci(){const P=PAGINE.filter(p=>p[3].some(id=>OGGETTI.some(o=>o.id===id))),anni={};P.forEach(p=>{const y=p[0].slice(0,4);anni[y]=(anni[y]||0)+1});
-  const Y=Object.keys(anni).sort(),mx=Math.max(...Object.values(anni));
-  const MS=new Set();OGGETTI.filter(o=>!o.dafare&&o.foto.length).forEach(o=>(o._sigle||sigleDi(o)).forEach(g=>{if(catDi(g)==='M')MS.add(g.replace(/\D/g,''))}));const mess=MS.size,ngc=OGGETTI.filter(o=>o.kind==='dso').length;
-  const S={};P.forEach(p=>(STRUM[p[2]]||[]).forEach(k=>S[k]=(S[k]||0)+1));const nome=Object.fromEntries(STRUMENTI.flatMap(g=>g[1]));
-  const top=Object.entries(S).sort((a,b)=>b[1]-a[1]).slice(0,6),ms=top.length?top[0][1]:1;
-  const righe=(R,m)=>R.map(([k,n])=>`<span>${k}</span><span class="stBar" style="width:${Math.max(3,n/m*100)}%"></span><span>${n}</span>`).join('');
-  return `<li class="stat"><b>Archivio in numeri</b> · ${P.length} articoli · ${OGGETTI.filter(o=>o.foto.length).length} soggetti · ${ngc} oggetti del profondo cielo
-   <div style="margin-top:6px">Messier fotografati: <b>${mess} su 110</b></div><div class="tot"><i style="width:${mess/110*100}%"></i></div>
-   <b>Articoli per anno</b><div class="st">${righe(Y.map(y=>[y,anni[y]]),mx)}</div>
-   <b>Strumenti più usati</b><div class="st">${righe(top.map(([k,n])=>[nome[k]||k,n]),ms)}</div></li>`}
+function statApri(){conta('statistiche/apre','Apre le statistiche');const w=window.open('statistiche.html','statistiche');if(!w)location.href='statistiche.html'} /* le statistiche dell'archivio stanno in statistiche.html */
 
 /* ===== APRI E CHIUDI: regole uniche =====
    - Esc chiude solo ciò che sta sopra: confronto, poi oculare o spiegazione del Meade, poi timeline, poi i menu, poi il pannello dell'oggetto.

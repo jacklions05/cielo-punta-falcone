@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Statistiche · archivio fotografico di Punta Falcone</title>
+<meta name="claude:search" content="Pagina di statistiche sull'archivio delle foto astronomiche dell'osservatorio: numeri principali, griglia dei 110 oggetti di Messier fotografati, articoli per anno e per mese, tipi di soggetto, strumenti più usati, soggetti e costellazioni più fotografati. Tema scuro con barre orizzontali e collegamenti alla mappa del cielo.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%23f0b35e' stroke-width='10' stroke-dasharray='50.33 69.05' stroke-dashoffset='0.00' transform='rotate(-90 32 33)'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%234fc1d6' stroke-width='10' stroke-dasharray='28.84 90.54' stroke-dashoffset='-52.53' transform='rotate(-90 32 33)'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%23e7e6e3' stroke-width='10' stroke-dasharray='19.29 100.09' stroke-dashoffset='-83.57' transform='rotate(-90 32 33)'/%3E%3Ccircle cx='32' cy='33' r='19' fill='none' stroke='%23e46d5d' stroke-width='10' stroke-dasharray='12.13 107.25' stroke-dashoffset='-105.05' transform='rotate(-90 32 33)'/%3E%3Cpath d='M32 26.5l1.7 4.8 4.8 1.7-4.8 1.7L32 39.5l-1.7-4.8-4.8-1.7 4.8-1.7z' fill='%23f0b35e'/%3E%3Ccircle cx='9' cy='9' r='1.3' fill='%23e7e6e3'/%3E%3Ccircle cx='56' cy='8' r='1.1' fill='%23e7e6e3'/%3E%3Ccircle cx='55' cy='57' r='1.2' fill='%23e7e6e3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icona-stat-32.png">
+<link rel="apple-touch-icon" href="img/icona-stat-180.png">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+/* Stesso aspetto della pagina Astro: fondo quasi nero, pannelli grigio scuro, oro per il sito attuale, azzurro per lo storico */
+:root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0b35e;--sto:#4fc1d6;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+a{color:#8fc7ff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.25rem;font-weight:650;flex:1 1 auto}
+header a.torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.45rem .8rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+main{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) 40px}
+.int{color:var(--muted);margin:4px 0 18px;max-width:70ch}
+.cifre{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.cifre div{background:var(--pan);border:1px solid var(--rule);border-radius:16px;padding:12px 14px}
+.cifre b{display:block;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.cifre span{color:var(--muted);font-size:.85rem}
+.griglia{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:14px}
+section{background:var(--pan);border:1px solid var(--rule);border-radius:18px;padding:16px}
+section h2{margin:0 0 4px;font-size:1.05rem;font-weight:650}
+section .nota{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+.largo{grid-column:1/-1}
+/* righe a barre */
+.barre{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:5px 10px;align-items:center;font-size:.88rem}
+.barre .et{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14em}
+.barre .et a{color:var(--ink);text-decoration:none}.barre .et a:hover{text-decoration:underline}
+.barre .tr{height:14px;background:#202024;border-radius:7px;overflow:hidden;display:flex}
+.barre .tr i{display:block;height:100%;background:var(--acc)}
+.barre .tr i.s{background:var(--sto)}
+.barre .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:0 0 10px}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px;background:var(--acc)}
+.leg i.s{background:var(--sto)}.leg i.v{background:#26262b;border:1px solid #3a3a40}
+/* Messier */
+.mes{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;max-width:620px}
+.mes a,.mes span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:clamp(.62rem,1.6vw,.82rem);font-variant-numeric:tabular-nums;text-decoration:none}
+.mes a{background:var(--acc);color:#1d1408;font-weight:650}
+.mes a:hover{outline:2px solid #fff3d6}
+.mes span{background:#1d1d21;color:#6d6b66;border:1px solid #2c2c31}
+.mesBar{max-width:620px;height:10px;background:#202024;border-radius:5px;overflow:hidden;margin:12px 0 4px}.mesBar i{display:block;height:100%;background:var(--acc)}
+/* mesi */
+.mesi{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:170px}
+.mesi div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:.74rem;color:var(--muted)}
+.mesi u{flex:1;width:100%;display:flex;align-items:flex-end}.mesi i{display:block;width:100%;background:var(--acc);border-radius:5px 5px 2px 2px;min-height:2px}
+.mesi b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:.8rem;margin-top:18px}
+@media (max-width:600px){.barre{font-size:.82rem}.barre .et{max-width:9.5em}.mes{gap:3px}.mesi{height:140px;gap:3px}.mesi div{font-size:.66rem}}
+</style>
+<script>
+(function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+</script>
+</head>
+<body>
+<header><h1>Statistiche dell'archivio</h1><a class="torna" href="index.html">← Mappa del cielo</a></header>
+<main>
+<p class="int">I numeri delle foto pubblicate dai soci dell'Associazione Astrofili Piombino, sul sito storico e su quello attuale: gli stessi articoli che si trovano sulla mappa, nella timeline e nella galleria. Toccando un oggetto si apre sulla mappa.</p>
+<div class="cifre" id="cifre"></div>
+<div class="griglia">
+  <section class="largo"><h2>Catalogo di Messier</h2><p class="nota">In oro i 110 oggetti di Messier già fotografati, ognuno porta alla mappa; in grigio quelli che mancano.</p><div class="mes" id="mes"></div><div class="mesBar"><i id="mesBar"></i></div><p class="nota" id="mesNota"></p></section>
+  <section class="largo"><h2>Articoli per anno</h2><div class="leg"><span><i></i>sito attuale</span><span><i class="s"></i>sito storico</span></div><div class="barre" id="anni"></div></section>
+  <section><h2>Articoli per mese</h2><p class="nota">Mese di pubblicazione, tutti gli anni insieme.</p><div class="mesi" id="mesi"></div></section>
+  <section><h2>Tipi di soggetto</h2><p class="nota">Soggetti diversi per tipo, come nella galleria.</p><div class="barre" id="tipi"></div></section>
+  <section><h2>Telescopi e obiettivi</h2><p class="nota" id="strNota"></p><div class="barre" id="tel"></div></section>
+  <section><h2>Camere e accessori</h2><p class="nota">Articoli in cui compare ogni camera.</p><div class="barre" id="cam"></div></section>
+  <section><h2>Soggetti più fotografati</h2><p class="nota">Numero di articoli dedicati.</p><div class="barre" id="top"></div></section>
+  <section><h2>Costellazioni</h2><p class="nota">Soggetti del profondo cielo e stelle per costellazione.</p><div class="barre" id="cost"></div></section>
+  <section class="largo"><h2>Cataloghi</h2><p class="nota">Soggetti che hanno una sigla in ciascun catalogo. Uno stesso soggetto può stare in più cataloghi, e qualcuno ne raccoglie più d'uno: il Tripletto del Leone, per esempio, conta come un soggetto ma contiene M 65 e M 66.</p><div class="barre" id="cat"></div></section>
+</div>
+<footer id="piede"></footer>
+</main>
+<script src="statistiche-dati.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('it-IT');
+if(typeof STAT==='undefined'){$('cifre').textContent='Dati delle statistiche non trovati (statistiche-dati.js).'}else{
+const A=STAT.art,O=STAT.ogg,mappa=id=>'index.html#'+encodeURIComponent(id);
+const conta=(lista,chiave)=>{const m=new Map();for(const x of lista)for(const k of [].concat(chiave(x)))if(k)m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0]))};
+/* righe a barre: [etichetta html, n, n2 facoltativo per la parte storica] */
+const barre=(el,R,max)=>{max=max||Math.max(1,...R.map(r=>r[1]));
+  $(el).innerHTML=R.map(([et,n,s])=>`<span class="et">${et}</span><span class="tr">${s!=null?`<i style="width:${(n-s)/max*100}%"></i><i class="s" style="width:${s/max*100}%"></i>`:`<i style="width:${n/max*100}%"></i>`}</span><span class="n">${fmt(n)}</span>`).join('')};
+
+/* Messier: dalle sigle dei soggetti fotografati */
+const M=new Map();for(const [id,o] of Object.entries(O))for(const g of o[5]){const m=/^M\s?(\d{1,3})$/.exec(g);if(m&&+m[1]<=110&&!M.has(+m[1]))M.set(+m[1],[id,o[1]||o[2]])}
+const manca=new Map(STAT.messierMancanti.map(d=>[+d[1].replace(/\D/g,''),d[2]]));
+let h='';for(let n=1;n<=110;n++){const f=M.get(n);h+=f?`<a href="${mappa(f[0])}" title="M ${n}${f[1]?' · '+esc(f[1]):''}">${n}</a>`:`<span title="M ${n}${manca.get(n)?' · '+esc(manca.get(n)):''} · non ancora fotografato">${n}</span>`}
+$('mes').innerHTML=h;$('mesBar').style.width=M.size/110*100+'%';
+$('mesNota').textContent=`${M.size} su 110 fotografati, ne mancano ${110-M.size}. La lista di quelli da fare si apre scrivendo «soci» nella ricerca della mappa.`;
+
+/* numeri principali */
+const anni=A.map(a=>+a[0].slice(0,4)),dso=Object.values(O).filter(o=>['gal','neb','pn','snr','glob','ap'].includes(o[3])).length;
+$('cifre').innerHTML=[[fmt(A.length),'articoli pubblicati'],[fmt(Object.keys(O).length),'soggetti diversi'],[fmt(dso),'oggetti del profondo cielo'],[`${M.size}/110`,'oggetti di Messier'],[`${Math.min(...anni)}–${Math.max(...anni)}`,'anni di foto']]
+  .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+/* per anno, con la parte del sito storico */
+const Y={};for(const a of A){const y=a[0].slice(0,4);Y[y]=Y[y]||[0,0];Y[y][0]++;if(a[3]===0)Y[y][1]++}
+barre('anni',Object.keys(Y).sort().map(y=>[y,Y[y][0],Y[y][1]]));
+
+/* per mese */
+const MM=Array(12).fill(0);for(const a of A)MM[+a[0].slice(5,7)-1]++;const mx=Math.max(...MM);
+$('mesi').innerHTML=MM.map((n,i)=>`<div><b>${n}</b><u><i style="height:${n/mx*100}%"></i></u>${'GFMAMGLASOND'[i]}</div>`).join('');
+
+/* tipi di soggetto, con link alla galleria */
+const CN=Object.fromEntries(STAT.cat);
+barre('tipi',conta(Object.values(O),o=>o[3]).map(([c,n])=>[`<a href="index.html#galleria/${c}">${esc(CN[c]||c)}</a>`,n]));
+
+/* strumenti: telescopi e camere dai gruppi di STRUMENTI */
+const NOMI=Object.fromEntries(STAT.strumenti.flatMap(g=>g[1])),grp=k=>(STAT.strumenti.find(g=>g[1].some(s=>s[0]===k))||[''])[0];
+const S=conta(A,a=>a[5]),conStr=A.filter(a=>a[5].length).length;
+barre('tel',S.filter(([k])=>grp(k)==='Telescopi').map(([k,n])=>[esc(NOMI[k]||k),n]));
+barre('cam',S.filter(([k])=>grp(k)!=='Telescopi').map(([k,n])=>[esc(NOMI[k]||k),n]));
+$('strNota').textContent=`Lo strumento è indicato in ${conStr} articoli su ${A.length}; negli altri manca.`;
+
+/* soggetti più fotografati */
+barre('top',conta(A,a=>a[4]).slice(0,12).map(([id,n])=>[`<a href="${mappa(id)}">${esc(O[id]?O[id][0]+(O[id][1]&&O[id][1]!==O[id][0]?' · '+O[id][1]:''):id)}</a>`,n]));
+
+/* costellazioni */
+barre('cost',conta(Object.values(O),o=>o[4]).slice(0,12).map(([c,n])=>[esc(c),n]));
+
+/* cataloghi dalle sigle */
+const catDi=g=>{const m=/^(M|NGC|IC|Sh2|SN|Abell|Mel|Cr|Caldwell|C|Stock|Trumpler|Barnard|B|LDN|vdB|HCG|Arp|UGC|PGC|LBN)\b[\s-]?\d/i.exec(g);return m?({c:'Caldwell',b:'Barnard',m:'Messier',cr:'Collinder',mel:'Melotte',sh2:'Sharpless',sn:'Supernove',abell:'Abell',arp:'Arp'}[m[1].toLowerCase()]||m[1].toUpperCase()):null};
+barre('cat',conta(Object.values(O),o=>[...new Set(o[5].map(catDi))]).map(([c,n])=>[esc(c),n]));
+
+const d=STAT.gen.split('-');$('piede').innerHTML=`Dati aggiornati al ${+d[2]}/${+d[1]}/${d[0]}. Foto e articoli: <a href="https://web.astropiombino.org/" rel="noopener">Associazione Astrofili Piombino</a>.`;
+}
+}
+</script>
+</body>
+</html>
