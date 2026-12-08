@@ -118,6 +118,7 @@ Gli script usano Python 3 con numpy, Pillow, reportlab, playwright e healpy (sol
 - **Guida pubblica:** questo file è pubblico; niente nomi di persone né racconti delle richieste.
 - **Commit:** titoli brevi e neutri (es. «Aggiornamento mappa», «Correzioni»), senza descrivere le richieste o le conversazioni e senza nomi. I dettagli di cosa è cambiato stanno in questa guida, non nei commit.
 - I nomi degli oggetti nella lista soci finiscono con `X` (Messier e facili) o `R` (RASC).
+- La console del tempo si trova con `document.querySelector('.bar')`: nessun altro elemento della pagina deve avere la classe `bar`. Le barrette delle statistiche soci la usavano (ora `stBar`) e, aperta la lista soci, la console veniva confusa con una barretta: dopo un ridimensionamento (per esempio la tastiera del tablet che si chiude) la lista si accorciava, il cielo si centrava male e si spostavano i comandi della cupola e «Prenota una visita» (corretto l'8 dic 2026).
 
 
 ## Sicurezza (controllo del 26 nov 2026)
