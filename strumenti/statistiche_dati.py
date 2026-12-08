@@ -16,7 +16,7 @@ LEGGI = r"""() => {
   for (const o of OGGETTI) { if (o.dafare) continue;
     for (const f of o.foto) {
       let a = art.get(f.url);
-      if (!a) { a = {d: f.data, t: f.titolo, u: f.url, s: f.fonte === 'storico' ? 0 : 1, o: [], k: (f.str || []).slice()}; art.set(f.url, a); }
+      if (!a) { a = {d: f.data, t: f.titolo, u: f.url, s: f.fonte || 'nuovo', o: [], k: (f.str || []).slice()}; art.set(f.url, a); }
       if (!a.o.includes(o.id)) a.o.push(o.id);
       for (const k of f.str || []) if (!a.k.includes(k)) a.k.push(k);
     } }
@@ -25,7 +25,7 @@ LEGGI = r"""() => {
     ogg[o.id] = [o.nome, o.alias || '', o.tipo || '', glrCat(o), o.cost || '', o._sigle || sigleDi(o)]; }
   const messierMancanti = DAFARE.filter(d => d[7] === 'messier').map(d => [d[0], d[1] || '', d[2] || '']);
   return {art: [...art.values()].sort((a, b) => a.d.localeCompare(b.d)).map(a => [a.d, a.t, a.u, a.s, a.o, a.k]),
-          ogg, strumenti: STRUMENTI, cat: GLR_CAT.map(c => [c[0], c[1]]), messierMancanti};
+          ogg, siti: Object.entries(NOME_SITO), strumenti: STRUMENTI, cat: GLR_CAT.map(c => [c[0], c[1]]), messierMancanti};
 }"""
 
 

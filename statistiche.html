@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" href="img/icona-stat-180.png">
 <meta name="theme-color" content="#0b0b0c">
 <style>
-/* Stesso aspetto della pagina Astro: fondo quasi nero, pannelli grigio scuro, oro per il sito attuale, azzurro per lo storico */
-:root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0b35e;--sto:#4fc1d6;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+/* Stesso aspetto della pagina Astro: fondo quasi nero, pannelli grigio scuro; i siti hanno i colori della mappa (oro attuale, verde storico, lilla 1999–2008, azzurro UAI) */
+:root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0b35e;--nuovo:#f0b35e;--storico:#6fcf97;--win:#c39bff;--esterno:#8fb6ff;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
 a{color:#8fc7ff}
@@ -36,11 +36,10 @@ section .nota{color:var(--muted);font-size:.82rem;margin:0 0 12px}
 .barre .et a{color:var(--ink);text-decoration:none}.barre .et a:hover{text-decoration:underline}
 .barre .tr{height:14px;background:#202024;border-radius:7px;overflow:hidden;display:flex}
 .barre .tr i{display:block;height:100%;background:var(--acc)}
-.barre .tr i.s{background:var(--sto)}
 .barre .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
 .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:0 0 10px}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px;background:var(--acc)}
-.leg i.s{background:var(--sto)}.leg i.v{background:#26262b;border:1px solid #3a3a40}
+
 /* Messier */
 .mes{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;max-width:620px}
 .mes a,.mes span{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:clamp(.62rem,1.6vw,.82rem);font-variant-numeric:tabular-nums;text-decoration:none}
@@ -64,11 +63,11 @@ window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=do
 <body>
 <header><h1>Statistiche dell'archivio</h1><a class="torna" href="index.html">← Mappa del cielo</a></header>
 <main>
-<p class="int">I numeri delle foto pubblicate dai soci dell'Associazione Astrofili Piombino, sul sito storico e su quello attuale: gli stessi articoli che si trovano sulla mappa, nella timeline e nella galleria. Toccando un oggetto si apre sulla mappa.</p>
+<p class="int">I numeri delle foto pubblicate dai soci dell'Associazione Astrofili Piombino, dal primo sito a quello attuale: gli stessi articoli che si trovano sulla mappa, nella timeline e nella galleria. Toccando un oggetto si apre sulla mappa.</p>
 <div class="cifre" id="cifre"></div>
 <div class="griglia">
   <section class="largo"><h2>Catalogo di Messier</h2><p class="nota">In oro i 110 oggetti di Messier già fotografati, ognuno porta alla mappa; in grigio quelli che mancano.</p><div class="mes" id="mes"></div><div class="mesBar"><i id="mesBar"></i></div><p class="nota" id="mesNota"></p></section>
-  <section class="largo"><h2>Articoli per anno</h2><div class="leg"><span><i></i>sito attuale</span><span><i class="s"></i>sito storico</span></div><div class="barre" id="anni"></div></section>
+  <section class="largo"><h2>Articoli per anno</h2><div class="leg" id="siti"></div><div class="barre" id="anni"></div></section>
   <section><h2>Articoli per mese</h2><p class="nota">Mese di pubblicazione, tutti gli anni insieme.</p><div class="mesi" id="mesi"></div></section>
   <section><h2>Tipi di soggetto</h2><p class="nota">Soggetti diversi per tipo, come nella galleria.</p><div class="barre" id="tipi"></div></section>
   <section><h2>Telescopi e obiettivi</h2><p class="nota" id="strNota"></p><div class="barre" id="tel"></div></section>
@@ -88,9 +87,9 @@ const fmt=n=>n.toLocaleString('it-IT');
 if(typeof STAT==='undefined'){$('cifre').textContent='Dati delle statistiche non trovati (statistiche-dati.js).'}else{
 const A=STAT.art,O=STAT.ogg,mappa=id=>'index.html#'+encodeURIComponent(id);
 const conta=(lista,chiave)=>{const m=new Map();for(const x of lista)for(const k of [].concat(chiave(x)))if(k)m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]||String(a[0]).localeCompare(b[0]))};
-/* righe a barre: [etichetta html, n, n2 facoltativo per la parte storica] */
+/* righe a barre: [etichetta html, n, parti facoltative [[sito, n]...] colorate come i siti della mappa] */
 const barre=(el,R,max)=>{max=max||Math.max(1,...R.map(r=>r[1]));
-  $(el).innerHTML=R.map(([et,n,s])=>`<span class="et">${et}</span><span class="tr">${s!=null?`<i style="width:${(n-s)/max*100}%"></i><i class="s" style="width:${s/max*100}%"></i>`:`<i style="width:${n/max*100}%"></i>`}</span><span class="n">${fmt(n)}</span>`).join('')};
+  $(el).innerHTML=R.map(([et,n,parti])=>`<span class="et">${et}</span><span class="tr">${parti?parti.map(([s,k])=>`<i style="width:${k/max*100}%;background:var(--${s},var(--acc))"></i>`).join(''):`<i style="width:${n/max*100}%"></i>`}</span><span class="n">${fmt(n)}</span>`).join('')};
 
 /* Messier: dalle sigle dei soggetti fotografati */
 const M=new Map();for(const [id,o] of Object.entries(O))for(const g of o[5]){const m=/^M\s?(\d{1,3})$/.exec(g);if(m&&+m[1]<=110&&!M.has(+m[1]))M.set(+m[1],[id,o[1]||o[2]])}
@@ -104,9 +103,11 @@ const anni=A.map(a=>+a[0].slice(0,4)),dso=Object.values(O).filter(o=>['gal','neb
 $('cifre').innerHTML=[[fmt(A.length),'articoli pubblicati'],[fmt(Object.keys(O).length),'soggetti diversi'],[fmt(dso),'oggetti del profondo cielo'],[`${M.size}/110`,'oggetti di Messier'],[`${Math.min(...anni)}–${Math.max(...anni)}`,'anni di foto']]
   .map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 
-/* per anno, con la parte del sito storico */
-const Y={};for(const a of A){const y=a[0].slice(0,4);Y[y]=Y[y]||[0,0];Y[y][0]++;if(a[3]===0)Y[y][1]++}
-barre('anni',Object.keys(Y).sort().map(y=>[y,Y[y][0],Y[y][1]]));
+/* per anno, diviso per sito (stessi colori della mappa) */
+const SITI=STAT.siti||[['nuovo','sito attuale']],Y={};for(const a of A){const y=a[0].slice(0,4);Y[y]=Y[y]||{};Y[y][a[3]]=(Y[y][a[3]]||0)+1}
+const usati=SITI.filter(([k])=>A.some(a=>a[3]===k));
+$('siti').innerHTML=usati.map(([k,n])=>`<span><i style="background:var(--${k},var(--acc))"></i>${esc(n)} · ${fmt(A.filter(a=>a[3]===k).length)}</span>`).join('');
+barre('anni',Object.keys(Y).sort().map(y=>{const p=usati.map(([k])=>[k,Y[y][k]||0]).filter(x=>x[1]);return [y,p.reduce((t,x)=>t+x[1],0),p]}));
 
 /* per mese */
 const MM=Array(12).fill(0);for(const a of A)MM[+a[0].slice(5,7)-1]++;const mx=Math.max(...MM);
