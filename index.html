@@ -3053,9 +3053,9 @@ function stanotte(){const g=Math.floor(state.day),key=g+'|'+(state.strum||'')+'|
 const oraDi=t=>{const p=romeParts(t);return String(p.hour).padStart(2,'0')+':'+String(p.minute).padStart(2,'0')};
 function fillList(){
   const oggi=isoDay(); const ul=$('listUl'); let q=norma($('cerca').value);
-  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(q==='statistiche'||q==='stat'){$('cerca').value='';setTimeout(()=>statApri(),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
+  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(q==='statistiche'||q==='stat'){$('cerca').value='';setTimeout(()=>statApri(),0);q=''}if(/^(serate|seratevisuali|seratavisuale|visuale|cosaguardo)$/.test(q)){$('cerca').value='';setTimeout(()=>serApri(),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
   $('bNotte').setAttribute('aria-pressed',!!state.notte);
-  const testa=state.dafare?`<li class="soci"><span>Da fotografare · ${DAFARE.filter(d=>d[7]==='messier').length} Messier e ${DAFARE.filter(d=>d[7]==='facile').length} oggetti facili da Punta Falcone e ${DAFARE.filter(d=>d[7]==='rasc').length} della lista RASC Finest NGC</span><button id="bEsciSoci" class="mini">Esci</button></li><li class="soci"><span>Numeri dell'archivio, Messier fotografati, strumenti</span><a class="mini statLink" href="statistiche.html" target="statistiche" rel="noopener" onclick="conta('statistiche/apre','Apre le statistiche')">Statistiche ↗</a></li>`:'';
+  const testa=state.dafare?`<li class="soci"><span>Da fotografare · ${DAFARE.filter(d=>d[7]==='messier').length} Messier e ${DAFARE.filter(d=>d[7]==='facile').length} oggetti facili da Punta Falcone e ${DAFARE.filter(d=>d[7]==='rasc').length} della lista RASC Finest NGC</span><button id="bEsciSoci" class="mini">Esci</button></li><li class="soci"><span>Numeri dell'archivio, Messier fotografati, strumenti</span><a class="mini statLink" href="statistiche.html" target="statistiche" rel="noopener" onclick="conta('statistiche/apre','Apre le statistiche')">Statistiche ↗</a></li><li class="soci"><span>Serate visuali: cosa guardare stagione per stagione</span><a class="mini statLink" href="serate.html" target="serate" rel="noopener" onclick="conta('serate/apre','Apre le serate visuali')">Serate ↗</a></li>`:'';
   if(state.notte||state.dafare){const cat=$('catalogo').value;let rows;
     if(state.notte){const N=stanotte();rows=N.res.filter(([o])=>(!q||o._cerca.includes(q))&&(!cat||o._sigle.some(g=>catDi(g)===cat))).map(([o,t,a])=>[o,oraDi(t)+' · '+a.toFixed(0)+'°',t]);
       rows.unshift(N.ini?['hint',`${Math.abs(tNow()-Date.now())<14*3600e3?'Stanotte':'Quella sera'}: dalle ${oraDi(N.ini)} all'una, alti più di 25°. A destra l'ora in cui stanno più alti.`]:['hint','A quest\'ora del giorno non fa buio prima dell\'una.'])}
@@ -4195,6 +4195,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('cf').hidden){e.
 $('panel').addEventListener('click',e=>{if(e.target.closest('#pConfronta'))cfApri(state.sel)});
 
 /* ===== STATISTICHE: nella sezione soci (si apre scrivendo «soci» nella ricerca) ===== */
+function serApri(){conta('serate/apre','Apre le serate visuali');const w=window.open('serate.html','serate');if(!w)location.href='serate.html'} /* le serate visuali per stagione stanno in serate.html */
 function statApri(){conta('statistiche/apre','Apre le statistiche');const w=window.open('statistiche.html','statistiche');if(!w)location.href='statistiche.html'} /* le statistiche dell'archivio stanno in statistiche.html */
 
 /* ===== APRI E CHIUDI: regole uniche =====

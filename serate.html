@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serate visuali · cosa guardare da Punta Falcone</title>
+<meta name="claude:search" content="Guida alle serate di osservazione visuale dall'osservatorio di Punta Falcone: per ogni stagione una mappa del cielo e gli oggetti più belli da puntare a occhio nudo, col binocolo o al telescopio (stelle con colore e distanza, stelle doppie, ammassi, nebulose, galassie), con i link alle foto dei soci.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1426'/%3E%3Ccircle cx='9' cy='10' r='1.3' fill='%23e7e6e3'/%3E%3Ccircle cx='54' cy='9' r='1.6' fill='%23f0b35e'/%3E%3Ccircle cx='32' cy='7' r='1' fill='%23e7e6e3'/%3E%3Cpath d='M44 13l1.4 3.6 3.6 1.4-3.6 1.4L44 23l-1.4-3.6-3.6-1.4 3.6-1.4z' fill='%23f0b35e'/%3E%3Crect x='12' y='27' width='14' height='22' rx='5' fill='%234fc1d6'/%3E%3Crect x='38' y='27' width='14' height='22' rx='5' fill='%234fc1d6'/%3E%3Crect x='24' y='31' width='16' height='9' rx='3' fill='%232a7f93'/%3E%3Ccircle cx='19' cy='49' r='8' fill='%230b1426' stroke='%23e7e6e3' stroke-width='3'/%3E%3Ccircle cx='45' cy='49' r='8' fill='%230b1426' stroke='%23e7e6e3' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icona-serate-32.png">
+<link rel="apple-touch-icon" href="img/icona-serate-180.png">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+/* Stesso aspetto delle pagine Astro e Statistiche: fondo quasi nero, pannelli grigio scuro, oro per l'accento */
+:root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0b35e;
+  --stella:#f0b35e;--doppia:#8fd3ff;--ammasso:#e7e6e3;--nebulosa:#ff8fa3;--galassia:#c39bff;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+a{color:#8fc7ff}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem;font-weight:650;flex:1 1 auto}
+header a.torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.4rem .75rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.stag{display:flex;gap:6px;flex-wrap:wrap}
+.stag button{border:1px solid var(--rule);background:var(--pan);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.stag button[aria-pressed=true]{background:#2a2216;border-color:#7a5422;color:#f3d9a8}
+@media (max-width:600px){header{position:static;padding-top:8px;padding-bottom:8px}header h1{flex-basis:100%}.stag button{padding:.25rem .65rem;font-size:.92rem}}
+main{max-width:1200px;margin:0 auto;padding:14px max(14px,env(safe-area-inset-left,0px)) 40px}
+.int{color:var(--muted);margin:.2rem 0 1rem;max-width:70ch}
+.alto{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.alto{grid-template-columns:1fr}}
+section.carta{background:var(--pan);border:1px solid var(--rule);border-radius:14px;padding:12px}
+#cielo{width:100%;height:auto;display:block;touch-action:manipulation}
+#cielo .m{cursor:pointer}
+#cielo .m:focus{outline:none}
+#cielo .m.sel circle.anello{stroke:#fff;stroke-width:2.2}
+.comandi{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:.6rem 0 0;font-size:.92rem}
+.comandi label{display:flex;gap:6px;align-items:center}
+.comandi input[type=date],.comandi input[type=time]{background:var(--pan2);border:1px solid var(--rule);border-radius:8px;padding:.25rem .4rem;color-scheme:dark}
+.comandi button{border:1px solid var(--rule);background:var(--pan2);border-radius:8px;padding:.3rem .7rem;cursor:pointer}
+.stato{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+.stato b{color:var(--ink);font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.cosa h2{margin:.1rem 0 .4rem;font-size:1.1rem}
+.cosa p{margin:.3rem 0;color:#cfcdc6}
+.filtri{display:flex;flex-wrap:wrap;gap:6px;margin:.6rem 0}
+.filtri button{border:1px solid var(--rule);background:var(--pan2);border-radius:999px;padding:.25rem .7rem;cursor:pointer;font-size:.88rem}
+.filtri button[aria-pressed=true]{border-color:currentColor}
+.filtri label{font-size:.88rem;color:var(--muted);display:flex;gap:6px;align-items:center;margin-left:4px}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin-top:14px}
+@media (max-width:420px){#lista{grid-template-columns:1fr}}
+.og{background:var(--pan);border:1px solid var(--rule);border-left:4px solid var(--c);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;scroll-margin-top:90px}
+.og.sel{box-shadow:0 0 0 2px var(--c)}
+.og.giu{opacity:.55}
+.og .t{display:flex;gap:8px;align-items:flex-start}
+.og .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--c);color:#111;font-weight:700;font-size:.85rem;display:grid;place-items:center;cursor:pointer;border:0;padding:0}
+.og h3{margin:0;font-size:1.02rem;line-height:1.25}
+.og h3 small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.og .bad{display:flex;flex-wrap:wrap;gap:4px}
+.og .bad span{font-size:.75rem;border:1px solid var(--rule);border-radius:999px;padding:.05rem .5rem;color:var(--muted)}
+.og .bad span.str{color:var(--ink);border-color:#555}
+.og dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:0;font-size:.86rem}
+.og dt{color:var(--muted)}
+.og dd{margin:0}
+.og .sw{display:inline-block;width:.85em;height:.85em;border-radius:50%;vertical-align:-1px;margin-right:4px;box-shadow:0 0 6px currentColor}
+.og p{margin:0;font-size:.92rem;color:#d4d2cb}
+.og .ora{font-size:.84rem;color:var(--muted)}
+.og .ora b{color:var(--ink);font-weight:600}
+.og .foto{display:flex;gap:10px;align-items:center;background:var(--pan2);border-radius:10px;padding:6px;font-size:.85rem}
+.og .foto img{width:84px;height:56px;object-fit:cover;border-radius:6px;flex:none;background:#000}
+.og .foto div{display:flex;flex-direction:column;gap:2px}
+.og .link{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.86rem;margin-top:auto}
+.vuoto{color:var(--muted);font-style:italic}
+footer{color:var(--muted);font-size:.85rem;margin-top:24px;border-top:1px solid var(--rule);padding-top:12px}
+footer p{margin:.3rem 0}
+</style>
+<script>
+(function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+</script>
+</head>
+<body>
+<header><h1>Serate visuali</h1>
+  <div class="stag" id="stag" role="group" aria-label="Stagione"></div>
+  <a class="torna" href="index.html">← Mappa del cielo</a></header>
+<main>
+<p class="int">Cosa guardare dall'osservatorio di Punta Falcone a occhio nudo, col binocolo o al telescopio, stagione per stagione: stelle con il loro colore e la loro distanza, stelle doppie, ammassi, nebulose e galassie luminose. La carta mostra il cielo dalla cupola all'ora scelta; dove i soci hanno fotografato l'oggetto c'è il link alle loro foto.</p>
+<div class="alto">
+  <section class="carta">
+    <svg id="cielo" viewBox="-12 -14 624 628" role="img" aria-label="Carta del cielo da Punta Falcone"></svg>
+    <div class="comandi">
+      <label>Data <input type="date" id="data"></label>
+      <label>Ora <input type="time" id="ora" step="900"></label>
+      <button id="adesso" type="button">Adesso</button>
+      <button id="tipica" type="button">Sera tipica della stagione</button>
+    </div>
+    <div class="stato" id="stato"></div>
+    <div class="leg" id="leg"></div>
+  </section>
+  <section class="carta cosa" id="cosa"></section>
+</div>
+<div class="filtri" id="filtri"></div>
+<div id="lista"></div>
+<footer id="piede"></footer>
+</main>
+<script src="serate-dati.js"></script>
+<script>
+{
+/* ── Lista degli oggetti per stagione ──────────────────────────────────────────────────────────────────────────────────
+   o: id dell'oggetto sulla mappa (o del catalogo Astro) — da qui strumenti/serate_dati.py prende coordinate e foto.
+   Per gli oggetti che non sono né sulla mappa né nel catalogo Astro servono ra e de (gradi, J2000).
+   c: stella, doppia, ammasso, nebulosa, galassia.  s: occhio, binocolo, telescopio, grande (serve il Meade o un cielo molto buio).
+   x: righe della scheda [etichetta, valore]; bv: indice di colore per il pallino delle stelle. */
+const SERATE={
+inverno:{nome:'Inverno',mesi:'dicembre – febbraio',tipica:[1,15,22],
+  testo:'Il cielo più brillante dell\'anno. Orione domina a sud con la sua nebulosa; intorno, l\'Esagono d\'inverno unisce sei stelle di prima grandezza: Sirio, Procione, Polluce, Capella, Aldebaran e Rigel. È la stagione degli ammassi aperti: Pleiadi, Iadi e i tre ammassi dell\'Auriga.',
+  L:[
+  {o:'BETELGEUSE',c:'stella',s:'occhio',n:'Betelgeuse',a:'α Orionis',bv:1.85,x:[['Colore','rosso-arancio'],['Tipo','supergigante rossa M1–M2'],['Temperatura','circa 3600 K'],['Distanza','circa 550 anni luce (stima incerta, 500–650)'],['Magnitudine','variabile, da 0,0 a 1,6']],t:'La spalla di Orione. Messa al posto del Sole arriverebbe oltre l\'orbita di Marte. Nel 2019–2020 si è indebolita di più di una magnitudine (il «Grande Oscuramento»), per una nube di polvere espulsa dalla stella.'},
+  {o:'RIGEL',c:'stella',s:'occhio',n:'Rigel',a:'β Orionis',bv:-0.03,x:[['Colore','bianco-azzurro'],['Tipo','supergigante blu B8'],['Temperatura','circa 12 000 K'],['Distanza','circa 860 anni luce'],['Magnitudine','0,1']],t:'Il piede di Orione, opposta per colore a Betelgeuse: messe accanto mostrano bene che il colore di una stella dice la sua temperatura. Al telescopio ha una compagna di magnitudine 6,8 a 9,5″, difficile da staccare dal bagliore.'},
+  {o:'SIRIO',ra:101.287,de:-16.716,c:'stella',s:'occhio',n:'Sirio',a:'α Canis Majoris',bv:0.0,x:[['Colore','bianco'],['Tipo','stella di sequenza principale A1'],['Temperatura','circa 9900 K'],['Distanza','8,6 anni luce'],['Magnitudine','−1,46']],t:'La stella più brillante del cielo notturno, brillante soprattutto perché vicina. Bassa sul mare a sud scintilla di tutti i colori: è la turbolenza dell\'aria che scompone la luce. Ha una nana bianca compagna, Sirio B, che si vede solo al telescopio con seeing ottimo.'},
+  {o:'ALDEBARAN',ra:68.980,de:16.509,c:'stella',s:'occhio',n:'Aldebaran',a:'α Tauri',bv:1.54,x:[['Colore','arancio'],['Tipo','gigante K5'],['Temperatura','circa 3900 K'],['Distanza','65 anni luce'],['Magnitudine','0,85']],t:'L\'occhio del Toro. Sembra far parte delle Iadi, ma è a meno di metà della loro distanza: si trova solo sulla stessa linea di vista.'},
+  {o:'CAPELLA',c:'stella',s:'occhio',n:'Capella',a:'α Aurigae',bv:0.80,x:[['Colore','giallo'],['Tipo','due giganti G accoppiate'],['Temperatura','circa 5000 K'],['Distanza','43 anni luce'],['Magnitudine','0,1']],t:'Quasi allo zenit nelle sere d\'inverno. È una coppia di giganti gialle troppo vicine per essere separate con un telescopio amatoriale: il colore è quello del Sole, ma ognuna è circa 80 volte più luminosa.'},
+  {o:'PROCIONE',ra:114.825,de:5.225,c:'stella',s:'occhio',n:'Procione',a:'α Canis Minoris',bv:0.42,x:[['Colore','bianco-giallo'],['Tipo','sottogigante F5'],['Temperatura','circa 6500 K'],['Distanza','11,5 anni luce'],['Magnitudine','0,34']],t:'Il suo nome greco vuol dire «prima del cane»: sorge poco prima di Sirio. Anche lei, come Sirio, ha una nana bianca compagna, ma troppo debole e vicina per un telescopio amatoriale.'},
+  {o:'CASTORE',c:'doppia',s:'telescopio',n:'Castore',a:'α Geminorum',x:[['Componenti','1,9 e 3,0'],['Separazione','circa 5″'],['Colori','bianche tutte e due'],['Distanza','51 anni luce']],t:'Con 80–100 ingrandimenti si divide in due stelle bianche vicinissime, che girano una intorno all\'altra in circa 450 anni. In tutto il sistema conta sei stelle. Polluce, accanto, è arancio e a 34 anni luce: i «gemelli» non sono parenti.'},
+  {o:'SIGORI',c:'doppia',s:'telescopio',n:'σ Orionis',a:'stella multipla sotto Alnitak',x:[['Componenti','3,8 · 6,6 · 6,3 e altre più deboli'],['Separazioni','13″ e 42″'],['Distanza','circa 1100 anni luce']],t:'Un piccolo sistema solare di stelle: a 60 ingrandimenti si contano almeno quattro stelle in fila, e nello stesso campo c\'è il gruppo di Struve 761. Da guardare dopo la Testa di Cavallo, che sta poco a est e all\'oculare non si vede.'},
+  {o:'BMON',ra:97.204,de:-7.033,c:'doppia',s:'telescopio',n:'β Monocerotis',a:'tripla nell\'Unicorno',x:[['Componenti','4,6 · 5,0 · 5,4'],['Separazioni','7″ e 2,8″'],['Distanza','circa 700 anni luce']],t:'Tre stelle bianco-azzurre quasi uguali, disposte a triangolo: William Herschel la chiamò uno dei più begli spettacoli del cielo. A 150 ingrandimenti si separano tutte e tre.'},
+  {o:'M45',c:'ammasso',s:'occhio',n:'Pleiadi',a:'M 45 · Sette Sorelle',x:[['Magnitudine','1,6'],['Dimensioni','110′ (quasi 4 Lune)'],['Distanza','444 anni luce'],['Età','circa 100 milioni di anni']],t:'A occhio nudo se ne contano 6 o 7, col binocolo decine. Lo strumento migliore è il binocolo o il cercatore: al telescopio non entrano nel campo. La nebulosità azzurra delle foto è polvere che riflette la loro luce, all\'oculare quasi non si vede.'},
+  {o:'IADI',c:'ammasso',s:'occhio',n:'Iadi',a:'la «V» del Toro',x:[['Magnitudine','0,5'],['Dimensioni','5,5°'],['Distanza','153 anni luce']],t:'L\'ammasso più vicino a noi, a forma di V con Aldebaran in un angolo. Col binocolo si vedono coppie di stelle e alcune arancioni, le giganti dell\'ammasso.'},
+  {o:'M37',c:'ammasso',s:'binocolo',n:'M 37',a:'nell\'Auriga',x:[['Magnitudine','5,6'],['Dimensioni','24′'],['Distanza','circa 4500 anni luce']],t:'Il più ricco dei tre ammassi dell\'Auriga (M 36, M 37, M 38), che col binocolo si vedono in fila come tre macchioline. Al telescopio M 37 è una polvere di stelle con una stella arancione al centro.'},
+  {o:'M35',c:'ammasso',s:'binocolo',n:'M 35',a:'ai piedi dei Gemelli',x:[['Magnitudine','5,1'],['Dimensioni','28′'],['Distanza','circa 2800 anni luce']],t:'Grande quanto la Luna piena, ricco di stelle in catene ricurve. Accanto c\'è NGC 2158, un ammasso molto più lontano che al telescopio sembra una nebbiolina.'},
+  {o:'M41',ra:101.504,de:-20.757,c:'ammasso',s:'binocolo',n:'M 41',a:'sotto Sirio',x:[['Magnitudine','4,5'],['Dimensioni','38′'],['Distanza','circa 2300 anni luce']],t:'Basta scendere di 4° da Sirio. Da noi resta basso sul mare (circa 22°), ma col binocolo è facile, con una stella arancione vicino al centro.'},
+  {o:'M42',c:'nebulosa',s:'occhio',n:'Nebulosa di Orione',a:'M 42 · M 43',x:[['Magnitudine','4,0'],['Dimensioni','85′ × 60′'],['Distanza','circa 1350 anni luce']],t:'La stella centrale della spada di Orione, a occhio nudo, è sfocata: è la nebulosa. Al telescopio diventa un\'ala grigio-verde con le quattro stelle del Trapezio, appena nate, che la illuminano. È l\'unica nebulosa in cui l\'occhio coglie un po\' di colore.'},
+  {o:'M1',c:'nebulosa',s:'telescopio',n:'Nebulosa del Granchio',a:'M 1',x:[['Magnitudine','8,4'],['Dimensioni','6′ × 4′'],['Distanza','circa 6500 anni luce']],t:'Quello che resta della supernova vista dagli astronomi cinesi nel 1054. All\'oculare è una macchia ovale grigia, senza i filamenti delle foto: il bello è sapere cos\'è. Al centro c\'è una stella di neutroni che ruota 30 volte al secondo.'},
+  {o:'N2392',ra:112.295,de:20.912,c:'nebulosa',s:'telescopio',n:'Nebulosa Eschimese',a:'NGC 2392',x:[['Magnitudine','9,1'],['Dimensioni','48″'],['Tipo','nebulosa planetaria']],t:'Una piccola planetaria nei Gemelli: a bassi ingrandimenti sembra una stella sfocata, a 200 ingrandimenti mostra la stella centrale e un alone, come un viso con il cappuccio di pelliccia.'},
+  {o:'M81',c:'galassia',s:'binocolo',n:'M 81 e M 82',a:'Galassia di Bode e Galassia Sigaro',x:[['Magnitudine','6,9 e 8,4'],['Dimensioni','27′ e 11′'],['Distanza','circa 12 milioni di anni luce']],t:'Due galassie nello stesso campo del binocolo, sopra l\'Orsa Maggiore: M 81 ovale e luminosa, M 82 sottile come un sigaro. In inverno salgono alte dopo cena; al telescopio M 82 mostra una fascia scura di polvere.'}
+  ]},
+primavera:{nome:'Primavera',mesi:'marzo – maggio',tipica:[4,15,22],
+  testo:'Il Leone e la Vergine guardano fuori dalla nostra galassia, verso il Superammasso della Vergine: è la stagione delle galassie. Dal manico del Gran Carro, seguendo l\'arco, si arriva ad Arturo e poi a Spica. Nell\'Orsa Maggiore si prova la vista con Mizar e Alcor.',
+  L:[
+  {o:'ARTURO',c:'stella',s:'occhio',n:'Arturo',a:'α Boötis',bv:1.23,x:[['Colore','arancio'],['Tipo','gigante K1'],['Temperatura','circa 4300 K'],['Distanza','37 anni luce'],['Magnitudine','−0,05']],t:'La stella più brillante dell\'emisfero nord. Si trova continuando l\'arco del manico del Gran Carro. Si muove in cielo più veloce di quasi tutte le stelle brillanti: in 800 anni si sposta di un diametro di Luna.'},
+  {o:'SPICA',c:'stella',s:'occhio',n:'Spica',a:'α Virginis',bv:-0.23,x:[['Colore','azzurro'],['Tipo','due stelle B così vicine da toccarsi quasi'],['Temperatura','circa 22 000 K'],['Distanza','circa 250 anni luce'],['Magnitudine','1,0']],t:'Proseguendo l\'arco oltre Arturo. È la più calda tra le stelle brillanti di questa stagione: due stelle che si girano intorno in 4 giorni, deformate dalla gravità a forma d\'uovo.'},
+  {o:'REGOLO',c:'stella',s:'occhio',n:'Regolo',a:'α Leonis',bv:-0.11,x:[['Colore','bianco-azzurro'],['Tipo','B8'],['Temperatura','circa 12 000 K'],['Distanza','79 anni luce'],['Magnitudine','1,4']],t:'Il cuore del Leone, in fondo al «punto interrogativo rovesciato» della testa. Ruota in circa 16 ore: all\'equatore è così veloce che la stella è schiacciata, più larga che alta di un terzo.'},
+  {o:'MIZAR',c:'doppia',s:'occhio',n:'Mizar e Alcor',a:'ζ e 80 Ursae Majoris',x:[['Mizar–Alcor','11,8′, a occhio nudo'],['Mizar A–B','2,2 e 3,9 a 14,4″'],['Distanza','83 anni luce']],t:'La stella in mezzo al manico del Gran Carro: a occhio nudo si vede Alcor accanto, una vecchia prova di vista. Al telescopio Mizar stessa si divide in due, una delle prime doppie scoperte al telescopio nel Seicento.'},
+  {o:'ALGIEBA',ra:154.993,de:19.842,c:'doppia',s:'telescopio',n:'Algieba',a:'γ Leonis',x:[['Componenti','2,4 e 3,6'],['Separazione','4,7″'],['Colori','giallo-oro tutte e due'],['Distanza','circa 130 anni luce']],t:'Nella criniera del Leone. A 100 ingrandimenti due stelle dorate quasi a contatto: una delle doppie più belle del cielo di primavera.'},
+  {o:'CORCAROLI',c:'doppia',s:'telescopio',n:'Cor Caroli',a:'α Canum Venaticorum',x:[['Componenti','2,9 e 5,6'],['Separazione','19″'],['Colori','bianca e giallina'],['Distanza','circa 110 anni luce']],t:'Si divide anche a 30 ingrandimenti. La principale è una stella «chimicamente strana», con un campo magnetico fortissimo che concentra metalli in macchie sulla superficie.'},
+  {o:'ICNC',ra:131.674,de:28.760,c:'doppia',s:'telescopio',n:'ι Cancri',a:'nel Cancro',x:[['Componenti','4,0 e 6,6'],['Separazione','30″'],['Colori','oro e azzurro'],['Distanza','circa 300 anni luce']],t:'Una «Albireo di primavera»: facile anche con un piccolo telescopio, con un bel contrasto di colori. Si trova poco a nord del Presepe.'},
+  {o:'M44',c:'ammasso',s:'occhio',n:'Presepe',a:'M 44 · Alveare',x:[['Magnitudine','3,7'],['Dimensioni','95′'],['Distanza','577 anni luce']],t:'Una macchia lattiginosa al centro del Cancro, visibile a occhio nudo lontano dalle luci. Galileo ci contò più di quaranta stelle. Il binocolo è lo strumento giusto: al telescopio è troppo grande.'},
+  {o:'M67',c:'ammasso',s:'binocolo',n:'M 67',a:'nel Cancro',x:[['Magnitudine','6,1'],['Dimensioni','30′'],['Distanza','circa 2700 anni luce'],['Età','circa 4 miliardi di anni']],t:'Uno degli ammassi aperti più vecchi conosciuti, quasi quanto il Sole: ha stelle simili alla nostra, e qualcuno ci cerca i «fratelli» del Sole.'},
+  {o:'M3',c:'ammasso',s:'binocolo',n:'M 3',a:'ammasso globulare nei Cani da Caccia',x:[['Magnitudine','6,2'],['Dimensioni','18′'],['Distanza','circa 34 000 anni luce'],['Stelle','circa mezzo milione']],t:'Col binocolo è una stella sfocata; a 150 ingrandimenti i bordi si sgranano in stelle. Annuncia la stagione dei globulari: a fine primavera arrivano M 5 e M 13.'},
+  {o:'N3242',ra:156.193,de:-18.642,c:'nebulosa',s:'telescopio',n:'Fantasma di Giove',a:'NGC 3242',x:[['Magnitudine','7,7'],['Dimensioni','40″'],['Tipo','nebulosa planetaria']],t:'Una delle planetarie più luminose: un disco azzurro-verde grande quanto Giove all\'oculare, da cui il nome. A 200 ingrandimenti si vede un anello interno. Sta nell\'Idra, basso a sud.'},
+  {o:'M97',ra:168.699,de:55.019,c:'nebulosa',s:'grande',n:'Nebulosa Gufo',a:'M 97',x:[['Magnitudine','9,9'],['Dimensioni','3,4′'],['Distanza','circa 2000 anni luce']],t:'Una planetaria grande e debole sotto il Gran Carro: con il Meade e un filtro OIII si vedono i due «occhi» scuri. Nello stesso campo del cercatore c\'è la galassia M 108.'},
+  {o:'M51',c:'galassia',s:'telescopio',n:'Galassia Vortice',a:'M 51',x:[['Magnitudine','8,4'],['Dimensioni','11′ × 7′'],['Distanza','circa 27 milioni di anni luce']],t:'Sotto l\'ultima stella del manico del Gran Carro. Due nuclei, la galassia e la sua compagna NGC 5195; con il Meade e cielo buio si intuiscono i bracci a spirale, i primi mai visti in una galassia (Lord Rosse, 1845).'},
+  {o:'LEO3',c:'galassia',s:'telescopio',n:'Tripletto del Leone',a:'M 65 · M 66 · NGC 3628',x:[['Magnitudine','9,3 · 8,9 · 9,5'],['Distanza','circa 35 milioni di anni luce']],t:'Tre galassie nello stesso campo a basso ingrandimento, sotto la coda del Leone. NGC 3628, vista di taglio, è la più debole e la più bella con cielo buio.'},
+  {o:'MARK',c:'galassia',s:'telescopio',n:'Catena di Markarian',a:'con M 84, M 86 e M 87',x:[['Magnitudini','8,6–10'],['Distanza','circa 55 milioni di anni luce']],t:'Il cuore dell\'ammasso della Vergine: spostando piano il telescopio si passa da una galassia all\'altra, una decina in pochi gradi. M 87, poco più a est, ha al centro il buco nero fotografato nel 2019.'},
+  {o:'M104',c:'galassia',s:'telescopio',n:'Galassia Sombrero',a:'M 104',x:[['Magnitudine','8,0'],['Dimensioni','9′ × 4′'],['Distanza','circa 31 milioni di anni luce']],t:'Un fuso luminoso con una riga scura di polvere che lo taglia: si vede anche con un telescopio di 15 cm. Al confine tra Vergine e Corvo.'}
+  ]},
+estate:{nome:'Estate',mesi:'giugno – agosto',tipica:[7,15,23],
+  testo:'La Via Lattea attraversa il cielo da sud a nord: dal Sagittario, verso il centro della Galassia, fino al Cigno. Il Triangolo estivo (Vega, Deneb, Altair) è il punto di partenza. Nebulose brillanti, ammassi globulari e le doppie più famose: è la stagione delle serate pubbliche.',
+  L:[
+  {o:'VEGA',c:'stella',s:'occhio',n:'Vega',a:'α Lyrae',bv:0.0,x:[['Colore','bianco-azzurro'],['Tipo','A0'],['Temperatura','circa 9600 K'],['Distanza','25 anni luce'],['Magnitudine','0,03']],t:'Quasi allo zenit nelle notti d\'estate. Per secoli è stata la stella di riferimento della magnitudine zero. Fra circa 12 000 anni, per la precessione, sarà lei la stella polare.'},
+  {o:'ALTAIR',c:'stella',s:'occhio',n:'Altair',a:'α Aquilae',bv:0.22,x:[['Colore','bianco'],['Tipo','A7'],['Temperatura','circa 7700 K'],['Distanza','17 anni luce'],['Magnitudine','0,77']],t:'Ruota su se stessa in meno di 9 ore: è stata una delle prime stelle di cui si è fotografata la superficie, schiacciata ai poli.'},
+  {o:'DENEB',c:'stella',s:'occhio',n:'Deneb',a:'α Cygni',bv:0.09,x:[['Colore','bianco'],['Tipo','supergigante A2'],['Temperatura','circa 8500 K'],['Distanza','incerta, tra 1500 e 2600 anni luce'],['Magnitudine','1,25']],t:'La coda del Cigno. Sembra la più debole del Triangolo estivo, ma è di gran lunga la più lontana: emette decine di migliaia di volte la luce del Sole.'},
+  {o:'ANTARES',c:'stella',s:'occhio',n:'Antares',a:'α Scorpii',bv:1.83,x:[['Colore','rosso'],['Tipo','supergigante rossa M1'],['Temperatura','circa 3500 K'],['Distanza','circa 550 anni luce'],['Magnitudine','circa 1,0']],t:'Il cuore dello Scorpione, basso sul mare a sud. Il nome vuol dire «rivale di Marte» per il colore. Ha una compagna verdastra a 2,7″, molto difficile.'},
+  {o:'ALBIREO',c:'doppia',s:'telescopio',n:'Albireo',a:'β Cygni',x:[['Componenti','3,1 e 5,1'],['Separazione','34″'],['Colori','oro e azzurro'],['Distanza','circa 400 anni luce']],t:'La doppia più amata nelle serate pubbliche: basta un piccolo telescopio a 30 ingrandimenti. Il contrasto oro-azzurro è reale e dice le temperature: circa 4000 K e 13 000 K.'},
+  {o:'EPSLYR',ra:281.084,de:39.670,c:'doppia',s:'binocolo',n:'La Doppia Doppia',a:'ε Lyrae',x:[['Coppia larga','208″, col binocolo'],['Ognuna delle due','2,3″ e 2,4″'],['Magnitudini','tra 4,7 e 6,0'],['Distanza','circa 160 anni luce']],t:'Accanto a Vega. Col binocolo (o con una vista ottima) sono due stelle; al telescopio a 150 ingrandimenti ognuna delle due si divide ancora: quattro stelle in tutto.'},
+  {o:'NUDRA',ra:263.044,de:55.184,c:'doppia',s:'binocolo',n:'ν Draconis',a:'«gli occhi del Drago»',x:[['Componenti','4,9 e 4,9'],['Separazione','62″'],['Distanza','circa 100 anni luce']],t:'Due stelle bianche identiche, separate già col binocolo fermo su un treppiede. Nella testa del Drago, sopra Vega.'},
+  {o:'61CYG',ra:316.725,de:38.749,c:'doppia',s:'binocolo',n:'61 Cygni',a:'la «stella volante» di Piazzi',x:[['Componenti','5,2 e 6,0'],['Separazione','circa 31″'],['Colori','arancio tutte e due'],['Distanza','11,4 anni luce']],t:'Due nane arancioni tra le stelle più vicine a noi. Nel 1838 Bessel misurò la sua parallasse: la prima distanza di una stella mai misurata.'},
+  {o:'M13',c:'ammasso',s:'binocolo',n:'Ammasso di Ercole',a:'M 13',x:[['Magnitudine','5,8'],['Dimensioni','20′'],['Distanza','circa 22 000 anni luce'],['Stelle','diverse centinaia di migliaia']],t:'Sul lato del «trapezio» di Ercole. Col binocolo è una palla di cotone, al Meade riempie il campo di stelle fino al centro. Nel 1974 gli fu spedito il messaggio radio di Arecibo.'},
+  {o:'M22',c:'ammasso',s:'binocolo',n:'M 22',a:'nel Sagittario',x:[['Magnitudine','5,1'],['Dimensioni','32′'],['Distanza','circa 10 000 anni luce']],t:'Più vicino e più grande di M 13, ma da noi resta basso (circa 23°). Si trova sopra il coperchio della «teiera» del Sagittario.'},
+  {o:'M11',c:'ammasso',s:'binocolo',n:'Anatra Selvatica',a:'M 11',x:[['Magnitudine','5,8'],['Dimensioni','14′'],['Distanza','circa 6200 anni luce']],t:'Un ammasso aperto così ricco da sembrare un globulare, a forma di V come uno stormo in volo. Nella nube stellare dello Scudo, una delle zone più luminose della Via Lattea.'},
+  {o:'CR399',ra:291.35,de:20.18,c:'ammasso',s:'binocolo',n:'L\'Attaccapanni',a:'Collinder 399',x:[['Magnitudine','3,6'],['Dimensioni','60′'],['Tipo','asterismo, non un vero ammasso']],t:'Dieci stelle che disegnano un attaccapanni rovesciato, tra Altair e Vega. Solo col binocolo: è un allineamento casuale di stelle a distanze diverse.'},
+  {o:'M57',c:'nebulosa',s:'telescopio',n:'Nebulosa Anello',a:'M 57',x:[['Magnitudine','8,8'],['Dimensioni','1,4′ × 1′'],['Distanza','circa 2300 anni luce']],t:'Tra le due stelle in basso della Lira. A 100 ingrandimenti è un piccolo anello di fumo grigio: il gas espulso da una stella come il Sole alla fine della sua vita.'},
+  {o:'M27',c:'nebulosa',s:'binocolo',n:'Nebulosa Manubrio',a:'M 27',x:[['Magnitudine','7,4'],['Dimensioni','8′ × 6′'],['Distanza','circa 1400 anni luce']],t:'La planetaria più facile: col binocolo è una macchiolina, al telescopio un torsolo di mela. Con il filtro OIII risalta molto.'},
+  {o:'M8',c:'nebulosa',s:'occhio',n:'Nebulosa Laguna',a:'M 8',x:[['Magnitudine','6,0'],['Dimensioni','90′ × 40′'],['Distanza','circa 4100 anni luce']],t:'Una nube luminosa sopra la teiera del Sagittario, visibile a occhio nudo nelle notti limpide. La «laguna» è la fascia scura che la taglia; dentro c\'è un ammasso di stelle giovani.'},
+  {o:'M17',c:'nebulosa',s:'binocolo',n:'Nebulosa Omega',a:'M 17 · Cigno',x:[['Magnitudine','6,0'],['Dimensioni','11′'],['Distanza','circa 5500 anni luce']],t:'Una delle nebulose più luminose: al telescopio è un «2» o un cigno sull\'acqua. Regge anche un po\' di Luna, specie col filtro UHC.'},
+  {o:'M20',c:'nebulosa',s:'telescopio',n:'Nebulosa Trifida',a:'M 20',x:[['Magnitudine','6,3'],['Dimensioni','28′'],['Distanza','circa 5200 anni luce']],t:'Poco sopra la Laguna. Tre bande scure dividono una nebulosa rossa (all\'oculare grigia); la parte azzurra delle foto, a nord, è polvere che riflette la luce.'},
+  {o:'M31',c:'galassia',s:'occhio',n:'Galassia di Andromeda',a:'M 31 (fine estate, dopo mezzanotte)',x:[['Magnitudine','3,4'],['Distanza','2,5 milioni di anni luce']],t:'A fine agosto sorge alta dopo mezzanotte: è l\'anticipo dell\'autunno. Per la scheda completa vedi Autunno.'}
+  ]},
+autunno:{nome:'Autunno',mesi:'settembre – novembre',tipica:[10,15,22],
+  testo:'Il Quadrato di Pegaso e Andromeda: lontano dalla Via Lattea si guarda verso altre galassie, a cominciare da Andromeda, l\'oggetto più lontano visibile a occhio nudo. A nord Cassiopea e Perseo portano il Doppio Ammasso; a sud, sul mare, Fomalhaut e le planetarie dell\'Acquario.',
+  L:[
+  {o:'FOMALHAUT',ra:344.413,de:-29.622,c:'stella',s:'occhio',n:'Fomalhaut',a:'α Piscis Austrini',bv:0.09,x:[['Colore','bianco'],['Tipo','A3'],['Temperatura','circa 8600 K'],['Distanza','25 anni luce'],['Magnitudine','1,16']],t:'La «stella solitaria d\'autunno», unica brillante nel cielo basso a sud. Da noi sale al massimo a 17°, sopra il mare. È circondata da un anello di polveri, simile alla nostra fascia di Kuiper.'},
+  {o:'ALGOL',ra:47.042,de:40.956,c:'stella',s:'occhio',n:'Algol',a:'β Persei · la stella del demone',bv:-0.05,x:[['Tipo','binaria a eclisse'],['Magnitudine','da 2,1 a 3,4'],['Periodo','2 giorni, 20 ore e 49 minuti'],['Distanza','90 anni luce']],t:'Ogni 2,87 giorni, per circa 10 ore, perde più di una magnitudine: la compagna più debole le passa davanti. Si può seguire a occhio nudo confrontandola con le stelle vicine. Gli orari dei minimi si trovano nelle effemeridi.'},
+  {o:'MIRA',ra:34.837,de:-2.977,c:'stella',s:'occhio',n:'Mira',a:'ο Ceti · la Meravigliosa',bv:1.5,x:[['Colore','rosso'],['Tipo','gigante rossa pulsante M7'],['Magnitudine','da circa 2 a 10'],['Periodo','circa 332 giorni'],['Distanza','circa 300 anni luce']],t:'Una stella che appare e scompare: al massimo si vede a occhio nudo, al minimo serve il telescopio. È la variabile che ha dato il nome a tutta la famiglia.'},
+  {o:'POLARE',ra:37.955,de:89.264,c:'stella',s:'occhio',n:'Stella Polare',a:'α Ursae Minoris',bv:0.60,x:[['Colore','giallo-bianco'],['Tipo','supergigante F7, cefeide'],['Distanza','circa 430 anni luce'],['Magnitudine','2,0']],t:'Non è la più brillante del cielo, ma resta ferma: da noi è sempre a 43° sopra il nord, quanto la nostra latitudine. Al telescopio ha una compagna debole a 18″.'},
+  {o:'MUCEP',ra:325.877,de:58.780,c:'stella',s:'binocolo',n:'Stella Granata',a:'μ Cephei',bv:2.35,x:[['Colore','rosso intenso'],['Tipo','supergigante rossa M2'],['Distanza','alcune migliaia di anni luce'],['Magnitudine','da 3,4 a 5,1']],t:'William Herschel la chiamò «stella granata»: col binocolo è una delle stelle più rosse visibili. È anche una delle più grandi conosciute.'},
+  {o:'GAND',ra:30.975,de:42.330,c:'doppia',s:'telescopio',n:'Almach',a:'γ Andromedae',x:[['Componenti','2,3 e 5,0'],['Separazione','9,6″'],['Colori','arancio e blu'],['Distanza','circa 350 anni luce']],t:'Per molti più bella di Albireo, perché le due stelle sono più vicine e il blu è più intenso. Bastano 50–60 ingrandimenti.'},
+  {o:'ETCAS',ra:12.276,de:57.815,c:'doppia',s:'telescopio',n:'η Cassiopeiae',a:'Achird',x:[['Componenti','3,5 e 7,4'],['Separazione','13″'],['Colori','gialla e rossastra'],['Distanza','19 anni luce']],t:'Una stella quasi gemella del Sole con una compagna nana arancione-rossa: a 19 anni luce è una delle doppie più vicine.'},
+  {o:'DCEP',ra:337.293,de:58.415,c:'doppia',s:'binocolo',n:'δ Cephei',a:'la prima cefeide',x:[['Componenti','da 3,5 a 4,4 e 6,3'],['Separazione','41″'],['Periodo','5 giorni e 9 ore'],['Distanza','circa 890 anni luce']],t:'Doppia gialla e azzurra, e insieme la stella che ha dato il nome alle cefeidi: dal loro periodo Henrietta Leavitt ricavò un metro per misurare le distanze delle galassie.'},
+  {o:'N869',c:'ammasso',s:'binocolo',n:'Doppio Ammasso di Perseo',a:'NGC 869 e NGC 884',x:[['Magnitudine','3,7 e 3,8'],['Dimensioni','30′ ciascuno'],['Distanza','circa 7500 anni luce']],t:'Una macchia a occhio nudo tra Perseo e Cassiopea; col binocolo o al telescopio a basso ingrandimento due mucchi di stelle affiancati, con qualche gigante rossa. Uno degli spettacoli migliori nelle serate pubbliche.'},
+  {o:'N457',ra:19.89,de:58.29,c:'ammasso',s:'telescopio',n:'Ammasso ET',a:'NGC 457 · Ammasso Civetta',x:[['Magnitudine','6,4'],['Dimensioni','13′'],['Distanza','circa 8000 anni luce']],t:'In Cassiopea: due stelle brillanti sono gli occhi e le file di stelle le braccia aperte. Piace molto ai bambini.'},
+  {o:'M15',ra:322.493,de:12.167,c:'ammasso',s:'binocolo',n:'M 15',a:'ammasso globulare in Pegaso',x:[['Magnitudine','6,2'],['Dimensioni','18′'],['Distanza','circa 34 000 anni luce']],t:'Dal muso di Pegaso. Ha il nucleo più concentrato tra i globulari brillanti: al telescopio il centro resta una luce compatta. Contiene anche una nebulosa planetaria, Pease 1, molto difficile.'},
+  {o:'M52',c:'ammasso',s:'binocolo',n:'M 52',a:'in Cassiopea',x:[['Magnitudine','7,3'],['Dimensioni','13′'],['Distanza','circa 5000 anni luce']],t:'Ammasso ricco a forma di ventaglio, sul prolungamento della linea tra α e β di Cassiopea. Poco a sud c\'è la Nebulosa Bolla.'},
+  {o:'N7662',ra:351.473,de:42.546,c:'nebulosa',s:'telescopio',n:'Palla di Neve Blu',a:'NGC 7662',x:[['Magnitudine','8,6'],['Dimensioni','30″'],['Tipo','nebulosa planetaria']],t:'Una piccola planetaria in Andromeda che all\'oculare ha un colore azzurro deciso. A 200 ingrandimenti mostra un anello interno più luminoso.'},
+  {o:'N7009',ra:316.045,de:-11.363,c:'nebulosa',s:'telescopio',n:'Nebulosa Saturno',a:'NGC 7009',x:[['Magnitudine','8,0'],['Dimensioni','40″ con le anse'],['Tipo','nebulosa planetaria']],t:'Nell\'Acquario: un ovale verde-azzurro brillante con due sottili prolungamenti ai lati, come Saturno con gli anelli di taglio. Servono 200 ingrandimenti e un seeing discreto.'},
+  {o:'N7293',c:'nebulosa',s:'grande',n:'Nebulosa Elica',a:'NGC 7293 · Occhio di Dio',x:[['Magnitudine','7,6'],['Dimensioni','16′'],['Distanza','circa 650 anni luce']],t:'La planetaria più vicina, grande quasi come mezza Luna ma con luce sparsa: serve un cielo buio e basso ingrandimento, meglio col filtro OIII. Da noi è bassa sul mare.'},
+  {o:'M31',c:'galassia',s:'occhio',n:'Galassia di Andromeda',a:'M 31 con M 32 e M 110',x:[['Magnitudine','3,4'],['Dimensioni','oltre 3° × 1°'],['Distanza','2,5 milioni di anni luce']],t:'La luce che vediamo è partita quando sulla Terra comparivano i primi esseri umani. A occhio nudo è un fuso sfocato; al telescopio il nucleo, le due galassie satelliti e, con cielo buio, una fascia di polvere.'},
+  {o:'M33',c:'galassia',s:'binocolo',n:'Galassia del Triangolo',a:'M 33',x:[['Magnitudine','5,7'],['Dimensioni','70′ × 40′'],['Distanza','circa 2,8 milioni di anni luce']],t:'Grande ma con luce molto diluita: è più facile col binocolo che al telescopio, e scompare con la Luna o le luci. Con cielo buio al Meade si intuiscono i bracci.'},
+  {o:'N253',c:'galassia',s:'telescopio',n:'Galassia dello Scultore',a:'NGC 253',x:[['Magnitudine','7,1'],['Dimensioni','27′ × 7′'],['Distanza','circa 11 milioni di anni luce']],t:'Una galassia lunga e chiazzata, vista quasi di taglio. Da noi sale al massimo a 22° sopra il mare: va presa quando passa a sud, in una notte limpida.'}
+  ]}
+};
+const ORD=['inverno','primavera','estate','autunno'];
+const CAT={stella:['Stelle','var(--stella)'],doppia:['Stelle doppie','var(--doppia)'],ammasso:['Ammassi','var(--ammasso)'],nebulosa:['Nebulose','var(--nebulosa)'],galassia:['Galassie','var(--galassia)']};
+const CATC={stella:'#f0b35e',doppia:'#8fd3ff',ammasso:'#e7e6e3',nebulosa:'#ff8fa3',galassia:'#c39bff'};
+const SING={stella:'Stella',doppia:'Stella doppia',ammasso:'Ammasso',nebulosa:'Nebulosa',galassia:'Galassia'};
+const STR={occhio:'👁 occhio nudo',binocolo:'binocolo',telescopio:'telescopio',grande:'telescopio grande o cielo buio'};
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const conta=(p,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'serate/'+p,title:t||p,event:true})}catch(e){}};
+const D=Math.PI/180,LAT=42.9329,LON=10.4981;
+const OG=(typeof SER!=='undefined'&&SER.ogg)||{};
+
+/* ── Astronomia essenziale: tempo siderale, altezza e azimut, Sole e Luna a bassa precisione (errore ~1°) ── */
+const jd=t=>t/86400000+2440587.5;
+const lst=t=>{const d=jd(t)-2451545;return ((280.46061837+360.98564736629*d+LON)%360+360)%360};
+function altaz(ra,de,t){const H=(lst(t)-ra)*D,d=de*D,f=LAT*D;
+  const sa=Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(H),a=Math.asin(sa);
+  const az=Math.atan2(-Math.cos(d)*Math.sin(H),Math.sin(d)*Math.cos(f)-Math.cos(d)*Math.sin(f)*Math.cos(H));
+  return [a/D,(az/D+360)%360]}
+function eqDaEcl(l,b){const e=23.439*D;l*=D;b*=D;
+  const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l)),de=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
+  return [(ra/D+360)%360,de/D]}
+function sole(t){const d=jd(t)-2451545,g=(357.528+0.9856003*d)*D,l=280.46+0.9856474*d+1.915*Math.sin(g)+0.02*Math.sin(2*g);return {l:(l%360+360)%360,eq:eqDaEcl(l,0)}}
+function luna(t){const d=jd(t)-2451545,L=218.316+13.176396*d,M=(134.963+13.064993*d)*D,F=(93.272+13.22935*d)*D;
+  const l=L+6.289*Math.sin(M),b=5.128*Math.sin(F),s=sole(t),el=((l-s.l)%360+360)%360;
+  return {eq:eqDaEcl(l,b),f:(1-Math.cos(el*D))/2,cresce:el<180}}
+const hm=t=>new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+/* passaggio in meridiano più vicino all'istante t */
+function culmina(ra,t){let dH=((lst(t)-ra)%360+540)%360-180;return t-dH/360.9856*86400000}
+/* primo istante dopo t in cui l'altezza passa la soglia (su o giù), a passi di 10 minuti */
+function attraversa(ra,de,t,soglia,su){let a0=altaz(ra,de,t)[0];for(let k=1;k<=144;k++){const tk=t+k*600000,a=altaz(ra,de,tk)[0];if(su?(a0<soglia&&a>=soglia):(a0>=soglia&&a<soglia))return tk;a0=a}return null}
+
+/* colore di una stella da B−V (stessa tabella della mappa, più sfumata) */
+function bvRGB(bv){const T=[[-0.4,[155,176,255]],[0,[202,216,255]],[0.3,[248,247,255]],[0.6,[255,244,234]],[0.9,[255,225,190]],[1.3,[255,204,150]],[1.7,[255,180,120]],[2.4,[255,150,95]]];
+  if(bv<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(bv<=T[i][0]){const [b0,c0]=T[i-1],[b1,c1]=T[i],k=(bv-b0)/(b1-b0);return c0.map((v,j)=>Math.round(v+(c1[j]-v)*k))}return T[T.length-1][1]}
+
+/* ── Stato ── */
+let ST={stag:null,cat:null,soloSu:false,t:Date.now(),sel:null};
+function stagioneDi(t){const m=new Date(t).getMonth();return m===11||m<2?'inverno':m<5?'primavera':m<8?'estate':'autunno'}
+function voci(){return SERATE[ST.stag].L.map((v,i)=>{const g=OG[v.o]||{};return {...v,i:i+1,ra:v.ra!=null?v.ra:g.ra,de:v.de!=null?v.de:g.de,g}})}
+function impostaT(t){ST.t=t;const d=new Date(t),p=n=>String(n).padStart(2,'0');
+  $('data').value=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;$('ora').value=`${p(d.getHours())}:${p(d.getMinutes())}`}
+function sera(t){const d=new Date(t);if(d.getHours()<6)return t;const s=new Date(d);s.setHours(22,0,0,0);return d.getHours()>=18?t:s.getTime()}
+function tipica(){const [m,g,h]=SERATE[ST.stag].tipica,a=new Date(ST.t).getFullYear();return new Date(a,m-1,g,h,0,0).getTime()}
+
+/* ── Carta del cielo: proiezione stereografica centrata sullo zenit; nord in alto, est a sinistra (come guardando in su verso sud) ── */
+const CX=300,CY=300,R=270;
+function xy(alt,az){const z=(90-alt)*D,r=R*Math.tan(z/2)/Math.tan(Math.PI/4);return [CX-r*Math.sin(az*D),CY-r*Math.cos(az*D)]}
+function carta(){const t=ST.t,V=voci(),S=SER||{};let h='';
+  h+=`<defs><radialGradient id="fondo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0d1730"/><stop offset=".85" stop-color="#0b1426"/><stop offset="1" stop-color="#162238"/></radialGradient><clipPath id="cc"><circle cx="${CX}" cy="${CY}" r="${R}"/></clipPath></defs>`;
+  h+=`<circle cx="${CX}" cy="${CY}" r="${R}" fill="url(#fondo)" stroke="#3a4660" stroke-width="1.5"/>`;
+  /* cerchio dei 30° e dei 60° */
+  for(const a of [30,60]){const r=R*Math.tan((90-a)*D/2)/Math.tan(Math.PI/4);h+=`<circle cx="${CX}" cy="${CY}" r="${r.toFixed(1)}" fill="none" stroke="#24314a" stroke-dasharray="3 5"/>`}
+  h+=`<g clip-path="url(#cc)">`;
+  /* figure delle costellazioni */
+  if(S.linee){let p='';for(const k in S.linee)for(const l of S.linee[k]){let seg='',su=false;for(const [ra,de] of l){const [a,az]=altaz(ra,de,t);const q=xy(Math.max(a,-12),az);seg+=(seg?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1);if(a>-2)su=true}if(su)p+=seg}
+    h+=`<path d="${p}" fill="none" stroke="#3d5377" stroke-width=".8" opacity=".75"/>`}
+  /* nomi delle costellazioni principali */
+  if(S.cost)for(const [n,ra,de,r] of S.cost){if(r>2)continue;const [a,az]=altaz(ra,de,t);if(a<8)continue;const q=xy(a,az);h+=`<text x="${q[0].toFixed(1)}" y="${q[1].toFixed(1)}" fill="#5f7398" font-size="${r===1?11:9.5}" text-anchor="middle" font-style="italic">${esc(n)}</text>`}
+  /* stelle */
+  if(S.stelle)for(const [ra,de,m,bv] of S.stelle){const [a,az]=altaz(ra,de,t);if(a<0)continue;const q=xy(a,az),r=Math.max(.6,(5.2-m)*.85),c=bvRGB(bv);
+    h+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${r.toFixed(2)}" fill="rgb(${c})" opacity="${Math.min(1,.45+(5-m)*.15).toFixed(2)}"/>`}
+  /* Luna */
+  const L=luna(t),[la,lz]=altaz(L.eq[0],L.eq[1],t);
+  if(la>-1){const q=xy(la,lz);h+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="#2a2a2a"/><circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="9" fill="#f4eed8" opacity="${(.25+.75*L.f).toFixed(2)}"/><text x="${(q[0]+12).toFixed(1)}" y="${(q[1]+4).toFixed(1)}" fill="#f4eed8" font-size="11">Luna</text>`}
+  h+=`</g>`;
+  /* oggetti della stagione */
+  /* due oggetti vicini (Vega e la Doppia Doppia, M 81 e M 82…) non devono coprirsi: il numero si sposta e una lineetta lo lega al punto vero */
+  const posti=[];
+  for(const v of V){if(v.ra==null)continue;const [a,az]=altaz(v.ra,v.de,t);if(a<-2)continue;const p0=xy(Math.max(a,0),az),c=CATC[v.c];let q=[...p0];
+    for(let k=0;k<12&&posti.some(o=>Math.hypot(o[0]-q[0],o[1]-q[1])<18);k++){const ang=(k*0.9+0.4)*Math.PI;q=[p0[0]+19*(1+(k>>2))*Math.cos(ang),p0[1]+19*(1+(k>>2))*Math.sin(ang)]}
+    posti.push(q);const sp=q[0]!==p0[0]||q[1]!==p0[1];
+    h+=`<g class="m${ST.sel===v.i?' sel':''}" data-i="${v.i}" tabindex="0" role="button" aria-label="${esc(v.n)}">${sp?`<line x1="${p0[0].toFixed(1)}" y1="${p0[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${c}" stroke-width=".9" opacity=".7"/><circle cx="${p0[0].toFixed(1)}" cy="${p0[1].toFixed(1)}" r="1.6" fill="${c}"/>`:''}<circle class="anello" cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="8.5" fill="rgba(11,20,38,.8)" stroke="${c}" stroke-width="1.6"/><text x="${q[0].toFixed(1)}" y="${(q[1]+3.6).toFixed(1)}" fill="${c}" font-size="10" font-weight="700" text-anchor="middle">${v.i}</text></g>`}
+  /* punti cardinali e l'Elba */
+  for(const [n,az] of [['N',0],['E',90],['S',180],['O',270]]){const q=xy(-5.5,az);h+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+5).toFixed(1)}" fill="#c9c7bf" font-size="15" font-weight="700" text-anchor="middle">${n}</text>`}
+  {const q=xy(-3.5,218);h+=`<text x="${q[0].toFixed(1)}" y="${(q[1]+4).toFixed(1)}" fill="#7d8aa3" font-size="10.5" text-anchor="middle">Elba</text>`}
+  $('cielo').innerHTML=h;
+  $('cielo').querySelectorAll('.m').forEach(g=>{const f=()=>scegli(+g.dataset.i,true);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+}
+function stato(){const t=ST.t,s=sole(t),[sa]=altaz(s.eq[0],s.eq[1],t),L=luna(t),[la]=altaz(L.eq[0],L.eq[1],t);
+  const cielo=sa>-0.8?'è giorno':sa>-6?'crepuscolo civile':sa>-12?'crepuscolo nautico: solo stelle brillanti e pianeti':sa>-18?'crepuscolo astronomico: quasi buio':'buio completo';
+  const fase=L.f<.04?'Luna nuova':L.f>.96?'Luna piena':`Luna ${L.cresce?'crescente':'calante'} al ${Math.round(L.f*100)}%`;
+  const lu=la<0?'sotto l\'orizzonte':L.f>.5?`alta ${Math.round(la)}°: disturba galassie e nebulose deboli, vanno bene stelle, doppie e ammassi`:`a ${Math.round(la)}°`;
+  $('stato').innerHTML=`<b>${new Date(t).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}, ore ${hm(t)}</b> · ${cielo} · ${fase}, ${lu}.`;
+  $('leg').innerHTML=Object.entries(CAT).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')+'<span>cerchi tratteggiati: 30° e 60° di altezza</span>'}
+function cosa(){const s=SERATE[ST.stag];$('cosa').innerHTML=`<h2>${esc(s.nome)} · ${esc(s.mesi)}</h2><p>${esc(s.testo)}</p>
+  <p>Gli strumenti: <b>occhio nudo</b> e <b>binocolo</b> (un 7×50 o un 10×50 su treppiede) per gli oggetti grandi; <b>telescopio</b> anche piccolo, da 8–10 cm, per doppie e oggetti compatti; per quelli segnati «telescopio grande» serve il Meade della cupola o un cielo molto buio.</p>
+  <p>L'occhio si abitua al buio in 20–30 minuti: niente schermi bianchi né torce bianche, solo luce rossa. Per gli oggetti deboli conviene la visione distolta, guardando un po' di lato.</p>
+  <p>Tocca un numero sulla carta per andare alla scheda; nella scheda, «Mostra nella mappa» apre l'oggetto sul cielo dell'osservatorio con la vista all'oculare del Meade.</p>`}
+function filtri(){$('filtri').innerHTML=`<button type="button" data-c="" aria-pressed="${!ST.cat}">Tutti</button>`+Object.entries(CAT).map(([k,[n,c]])=>`<button type="button" data-c="${k}" style="color:${c}" aria-pressed="${ST.cat===k}">${n}</button>`).join('')+`<label><input type="checkbox" id="soloSu" ${ST.soloSu?'checked':''}> solo quelli sopra 20° all'ora scelta</label>`;
+  $('filtri').querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.cat=b.dataset.c||null;filtri();lista()});
+  $('soloSu').onchange=e=>{ST.soloSu=e.target.checked;lista()}}
+function quando(v){if(v.ra==null)return '';const t=ST.t,[a]=altaz(v.ra,v.de,t),tc=culmina(v.ra,t),ac=altaz(v.ra,v.de,tc)[0];
+  if(ac<0)return '<div class="ora">Non sorge mai da Punta Falcone.</div>';
+  let s;if(a>=20){const giu=attraversa(v.ra,v.de,t,20,false);s=`Ora a <b>${Math.round(a)}°</b>${giu?`, sopra 20° fino alle ${hm(giu)}`:', sopra 20° per tutta la notte'}`}
+  else if(a>=0){const su=attraversa(v.ra,v.de,t,20,true);s=`Ora basso, a <b>${Math.round(a)}°</b>${su?`; sopra 20° dalle ${hm(su)}`:''}`}
+  else{const su=attraversa(v.ra,v.de,t,0,true);s=`Ora sotto l'orizzonte${su?`; sorge alle ${hm(su)}`:''}`}
+  return `<div class="ora">${s} · passa a sud alle ${hm(tc)} a ${Math.round(ac)}°.</div>`}
+function scheda(v){const g=v.g||{},c=CAT[v.c][1];
+  const righe=(v.x||[]).map(([k,val])=>`<dt>${esc(k)}</dt><dd>${k==='Colore'&&v.bv!=null?`<span class="sw" style="color:rgb(${bvRGB(v.bv)});background:rgb(${bvRGB(v.bv)})"></span>`:''}${esc(val)}</dd>`).join('');
+  let foto='';if(g.nf){const a=g.art[0];foto=`<div class="foto">${g.img?`<img src="${g.img}" alt="" loading="lazy">`:''}<div><b>Le nostre foto: ${g.nf}</b><a href="${esc(a[2])}" target="_blank" rel="noopener">${esc(a[1])}</a><span style="color:var(--muted)">${esc(new Date(a[0]).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))}</span></div></div>`}
+  const mappa=g.n&&OG[v.o]?`<a href="index.html#${encodeURIComponent(v.o)}">Mostra nella mappa ↗</a>`:'';
+  const wiki=`<a href="https://it.wikipedia.org/w/index.php?search=${encodeURIComponent(v.n)}" target="_blank" rel="noopener">Wikipedia</a>`;
+  const [a]=v.ra!=null?altaz(v.ra,v.de,ST.t):[0];
+  return `<article class="og${ST.sel===v.i?' sel':''}${a<0?' giu':''}" id="og${v.i}" style="--c:${c}">
+    <div class="t"><button class="num" type="button" data-i="${v.i}" aria-label="Mostra sulla carta">${v.i}</button><h3>${esc(v.n)}<small>${esc(v.a||'')}</small></h3></div>
+    <div class="bad"><span>${SING[v.c]}</span><span class="str">${STR[v.s]}</span></div>
+    ${righe?`<dl>${righe}</dl>`:''}<p>${esc(v.t)}</p>${quando(v)}${foto}<div class="link">${mappa}${wiki}</div></article>`}
+function lista(){let V=voci();if(ST.cat)V=V.filter(v=>v.c===ST.cat);
+  if(ST.soloSu)V=V.filter(v=>v.ra!=null&&altaz(v.ra,v.de,ST.t)[0]>=20);
+  $('lista').innerHTML=V.length?V.map(scheda).join(''):'<p class="vuoto">Nessun oggetto di questa stagione sopra 20° all\'ora scelta: prova un\'altra ora o la sera tipica della stagione.</p>';
+  $('lista').querySelectorAll('.num').forEach(b=>b.onclick=()=>{scegli(+b.dataset.i,false);$('cielo').scrollIntoView({behavior:'smooth',block:'center'})});
+  $('lista').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>conta('apre/'+(a.closest('.og')||{}).id,'Link da serate')))}
+function scegli(i,scorri){ST.sel=i;carta();document.querySelectorAll('.og').forEach(e=>e.classList.toggle('sel',e.id==='og'+i));
+  if(scorri){const e=$('og'+i);if(e)e.scrollIntoView({behavior:'smooth',block:'center'});else{ST.cat=null;ST.soloSu=false;filtri();lista();const f=$('og'+i);if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}}}
+function tutto(){$('stag').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===ST.stag));carta();stato();cosa();filtri();lista();
+  const h='#'+ST.stag;if(location.hash!==h&&!/non-contarmi|conta-di-nuovo/.test(location.hash))history.replaceState(null,'',h)}
+
+/* ── Avvio ── */
+$('stag').innerHTML=ORD.map(k=>`<button type="button" data-s="${k}">${SERATE[k].nome}</button>`).join('');
+$('stag').querySelectorAll('button').forEach(b=>b.onclick=()=>{ST.stag=b.dataset.s;ST.sel=null;
+  if(stagioneDi(ST.t)!==ST.stag)impostaT(tipica());conta('stagione/'+ST.stag,'Stagione');tutto()});
+const leggiT=()=>{const [y,m,d]=$('data').value.split('-').map(Number),[H,M]=($('ora').value||'22:00').split(':').map(Number);if(!y)return;ST.t=new Date(y,m-1,d,H,M).getTime();carta();stato();lista()};
+$('data').onchange=leggiT;$('ora').onchange=leggiT;
+$('adesso').onclick=()=>{impostaT(Date.now());ST.stag=stagioneDi(ST.t);tutto()};
+$('tipica').onclick=()=>{impostaT(tipica());tutto()};
+{const m=/^#(inverno|primavera|estate|autunno)$/.exec(location.hash);impostaT(sera(Date.now()));ST.stag=m?m[1]:stagioneDi(ST.t);if(m&&stagioneDi(ST.t)!==ST.stag)impostaT(tipica())}
+if(typeof SER==='undefined')$('lista').insertAdjacentHTML('beforebegin','<p class="vuoto">Dati della carta non trovati (serate-dati.js): la lista funziona, la carta resta senza stelle.</p>');
+tutto();
+$('piede').innerHTML=`<p>Posizioni calcolate nella pagina per Punta Falcone (42,93° N, 10,50° E); Luna e Sole a bassa precisione (circa 1°), sufficiente per sapere se disturbano. Stelle fino alla magnitudine 5 e figure delle costellazioni dalla mappa del cielo (Hipparcos e d3-celestial). Distanze e magnitudini arrotondate, da Hipparcos, Gaia e dai cataloghi usati dalla mappa: per le supergiganti la distanza è incerta.</p><p>Le foto sono quelle pubblicate dai soci dell'Associazione Astrofili Piombino sui siti dell'associazione.${SER&&SER.gen?' Dati aggiornati al '+new Date(SER.gen).toLocaleDateString('it-IT')+'.':''}</p>`;
+conta('apre','Apre le serate visuali');
+}
+</script>
+</body>
+</html>
