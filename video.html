@@ -46,6 +46,7 @@ window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=do
 .cart.vis{opacity:1}
 .cart b{display:block;font-size:clamp(3rem,14vw,9rem);line-height:1;font-weight:700;color:var(--acc);letter-spacing:-.02em}
 .cart span{display:block;margin-top:.6rem;color:#d8d5cc;font-size:clamp(.9rem,2.4vw,1.25rem)}
+.cart small{display:block;margin-top:.5rem;color:var(--muted);font-size:clamp(.75rem,1.8vw,.95rem)}
 .cart.fine{pointer-events:auto}
 .cart.fine button{margin-top:1rem;border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.5rem 1rem;cursor:pointer}
 #didas{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 4% 1rem;background:linear-gradient(transparent,rgba(0,0,0,.82));opacity:0;transition:opacity .8s ease;pointer-events:none}
@@ -80,6 +81,7 @@ window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=do
     <button id="bSucc" aria-label="Foto successiva">▶</button>
     <select id="durata" aria-label="Secondi per foto"><option value="5">5 s a foto</option><option value="7" selected>7 s a foto</option><option value="10">10 s a foto</option></select>
     <button id="bSchermo">Schermo intero</button>
+    <button id="bMusica" aria-pressed="true">Musica sì</button>
     <button id="bScegli" aria-pressed="false">Scegli foto e dettagli</button>
     <span class="pos" id="pos"></span>
   </div>
@@ -122,10 +124,12 @@ footer p{margin:.3rem 0}
   <footer>
     <p>Le foto sono quelle pubblicate sul sito dell'Associazione Astrofili Piombino, in ordine di data di ripresa (non di pubblicazione). Quando la data di ripresa non è scritta da nessuna parte si usa quella di pubblicazione, e la didascalia lo dice.</p>
     <p>Nel video entrano tutte le foto di galassie, nebulose, ammassi, comete e stelle; di Luna, Sole, pianeti, paesaggi ed eventi solo alcune scelte. <span id="gen"></span></p>
+    <p>Musica: per ogni anno un brano per pianoforte di pubblico dominio, suonato dalla pagina con i campioni del Salamander Grand Piano (Alexander Holm, CC BY 3.0) a partire dalle partiture del <a href="https://www.mutopiaproject.org/" target="_blank" rel="noopener">Mutopia Project</a>. Parte al primo tocco sulla pagina, perché i browser non fanno partire l'audio da soli. <span id="brano"></span></p>
   </footer>
 </main>
 
 <script src="video-dati.js"></script>
+<script src="video-musica.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -162,11 +166,11 @@ function apri(anno,daCapo=true){P.anno=anno;anni();const b=$('anni').querySelect
   P.lista=lista();elenco();conta('anno/'+anno,'Video '+anno);if(daCapo)copertina();else mostra(Math.min(P.i,P.lista.length-1))}
 
 function ferma(){clearTimeout(P.timer);if(P.anim){P.anim.cancel();P.anim=null}}
-function copertina(){ferma();P.fase='cart';P.i=-1;nascondiFoto();$('didas').classList.remove('vis');
+function copertina(){ferma();if(AU.c&&AU.on)musicaAvvia(P.anno);branoTesto();P.fase='cart';P.i=-1;nascondiFoto();$('didas').classList.remove('vis');
   const c=$('cart');c.classList.remove('fine');$('cAnno').textContent=P.anno;const n=VIDEO.anni[P.anno].filter(dentro).length;
-  $('cSub').textContent=`${n} ${n===1?'immagine':'immagini'} dall'osservatorio di Punta Falcone`;c.classList.add('vis');P.lista.slice(0,2).forEach(carica);
+  const B=VIDEO_MUSICA[P.anno];$('cSub').innerHTML=`${n} ${n===1?'immagine':'immagini'} dall'osservatorio di Punta Falcone`+(B?`<small>Musica: ${esc(B.t)} · ${esc(B.a)}</small>`:'');c.classList.add('vis');P.lista.slice(0,2).forEach(carica);
   avvia(3200,()=>{c.classList.remove('vis');mostra(0)})}
-function fine(){ferma();P.fase='fine';nascondiFoto();$('didas').classList.remove('vis');const c=$('cart');c.classList.add('vis','fine');
+function fine(){ferma();P.fase='fine';musicaFerma(4);nascondiFoto();$('didas').classList.remove('vis');const c=$('cart');c.classList.add('vis','fine');
   $('cAnno').textContent=P.anno;const k=ANNI.indexOf(P.anno),dopo=ANNI[k+1];
   $('cSub').innerHTML=`Associazione Astrofili Piombino`+(dopo?`<br><button id="bDopo">Guarda il ${dopo} ▶</button>`:'');
   const b=$('bDopo');b&&b.addEventListener('click',()=>{$('cart').classList.remove('vis','fine');apri(dopo)});$('barra').style.width='100%';$('pos').textContent=''}
@@ -177,8 +181,8 @@ function avvia(ms,poi){P.durTot=ms;P.trascorso=0;P.poi=poi;P.t0=performance.now(
 function tic(){const t=P.pausa?P.trascorso:P.trascorso+performance.now()-P.t0;if(P.fase==='foto')$('barra').style.width=(100*Math.min(1,t/P.durTot))+'%';
   if(P.fase!=='fine')requestAnimationFrame(tic)}
 function pausa(si){if(si===P.pausa)return;P.pausa=si;$('bPlay').textContent=si?'▶ Riprendi':'❚❚';$('bPlay').setAttribute('aria-label',si?'Riprendi':'Pausa');
-  if(si){P.trascorso+=performance.now()-P.t0;clearTimeout(P.timer);P.anim&&P.anim.pause()}
-  else{P.t0=performance.now();if(P.fase==='fine'){apri(P.anno);return}P.timer=setTimeout(P.poi,Math.max(0,P.durTot-P.trascorso));P.anim&&P.anim.play()}}
+  if(si){P.trascorso+=performance.now()-P.t0;clearTimeout(P.timer);P.anim&&P.anim.pause();AU.c&&AU.c.suspend()}
+  else{P.t0=performance.now();AU.c&&AU.c.resume();if(P.fase==='fine'){apri(P.anno);return}P.timer=setTimeout(P.poi,Math.max(0,P.durTot-P.trascorso));P.anim&&P.anim.play()}}
 
 function trasf(img,W,H,dw,dh,[cx,cy,z]){const lx=Math.max(0,(z*dw-W)/2),ly=Math.max(0,(z*dh-H)/2);
   const tx=Math.max(-lx,Math.min(lx,-z*(cx-.5)*dw)),ty=Math.max(-ly,Math.min(ly,-z*(cy-.5)*dh));
@@ -249,6 +253,47 @@ addEventListener('keydown',ev=>{if(ev.target.matches('input,select,textarea'))re
   if(ev.key===' '){ev.preventDefault();pausa(!P.pausa)}else if(ev.key==='ArrowRight')$('bSucc').click();else if(ev.key==='ArrowLeft')$('bPrec').click();else if(ev.key==='f')$('bSchermo').click()});
 addEventListener('hashchange',()=>{const a=location.hash.slice(1);if(VIDEO.anni[a]&&a!==P.anno)apri(a)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(P.fase==='foto'&&!document.fullscreenElement)mostra(P.i)},300)});
+
+/* ---- musica: pianoforte a campioni (cartella piano/, come nella mappa) e note già "eseguite" in video-musica.js ---- */
+const AU={c:null,out:null,rev:null,on:true,pronto:null,keys:[],ab:[],bus:null,gen:0,iv:0,anno:null};
+try{AU.on=localStorage.getItem('pf-video-musica')!=='0'}catch(e){}
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function audioApri(){if(AU.c)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+  const c=AU.c=new C(),out=AU.out=c.createGain();out.gain.value=.9;out.connect(c.destination);
+  const L=Math.round(c.sampleRate*2.6),ir=c.createBuffer(2,L,c.sampleRate); /* riverbero: rumore che si spegne, come una sala */
+  for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(let i=0;i<L;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/L,3)}
+  const rv=AU.rev=c.createConvolver();rv.buffer=ir;rv.connect(out);
+  const nomi=['C','Ds','Fs','A'];const fl=[];for(let m=24;m<=99;m+=3){fl.push(nomi[((m-24)/3)%4]+(Math.floor((m-24)/12)+1));AU.keys.push(m)}
+  AU.pronto=Promise.all(fl.map(n=>fetch('piano/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>c.decodeAudioData(a,ok,ko)))))
+    .then(B=>{AU.ab=B;return true}).catch(()=>false);
+  return true}
+function nota(c,dest,m,t,du,v){let k=Math.max(0,Math.min(AU.keys.length-1,Math.round((m-24)/3)));
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),u=v/127;
+  s.buffer=AU.ab[k];s.playbackRate.value=Math.pow(2,(m-AU.keys[k])/12);
+  f.type='lowpass';f.Q.value=.4;f.frequency.value=Math.min(18000,mtof(m)*(3+u*u*14)+1500); /* più forte = più brillante */
+  g.gain.setValueAtTime(.96*Math.pow(u,1.7),t);const fine=t+Math.max(.06,du),sm=m>=89?.35:.07;g.gain.setTargetAtTime(0,fine,sm);
+  let n=g;if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=Math.max(-.5,Math.min(.5,(m-64)/50));g.connect(p);n=p}
+  s.connect(f);f.connect(g);n.connect(dest);s.start(t);s.stop(Math.min(t+s.buffer.duration/s.playbackRate.value,fine+sm*6))}
+function decodBrano(b64){const s=atob(b64),N=[];let i=0,t=0;const vr=()=>{let x=0,k=0,y;do{y=s.charCodeAt(i++);x|=(y&127)<<k;k+=7}while(y&128);return x};
+  while(i<s.length){t+=vr();const du=vr();N.push([t/100,du/100,s.charCodeAt(i++),s.charCodeAt(i++)])}return N}
+function musicaFerma(fade=1.5){clearInterval(AU.iv);AU.iv=0;AU.gen++;AU.anno=null;if(AU.bus&&AU.c){const b=AU.bus;b.gain.setTargetAtTime(0,AU.c.currentTime,fade/3);setTimeout(()=>b.disconnect(),fade*1000+1500)}AU.bus=null}
+function musicaAvvia(anno){musicaFerma();const B=VIDEO_MUSICA[anno];if(!AU.on||!B||!audioApri())return;const gen=AU.gen;AU.anno=anno;
+  if(!P.pausa&&AU.c.state==='suspended')AU.c.resume();
+  AU.pronto.then(ok=>{if(!ok||gen!==AU.gen)return;const c=AU.c,b=c.createGain(),rv=c.createGain();
+    b.gain.setValueAtTime(0,c.currentTime);b.gain.linearRampToValueAtTime(.6,c.currentTime+2);rv.gain.value=.4;b.connect(AU.out);b.connect(rv);rv.connect(AU.rev);AU.bus=b;
+    const N=decodBrano(B.n),fine=Math.max(...N.map(n=>n[0]+n[1]));let i=0,t0=c.currentTime+.4;
+    const passo=()=>{if(gen!==AU.gen)return;const now=c.currentTime-t0;
+      while(i<N.length&&N[i][0]<now+1.2){const [t,du,m,v]=N[i++];if(t0+t>c.currentTime-.05)nota(c,b,m,t0+t,du,v)}
+      if(i>=N.length&&now>fine+3){i=0;t0=c.currentTime+.5}}; /* il video dura più del brano: si ricomincia */
+    AU.iv=setInterval(passo,200);passo()})}
+function musicaTasto(){const b=$('bMusica');b.textContent=AU.on?'Musica sì':'Musica no';b.setAttribute('aria-pressed',AU.on)}
+function branoTesto(){const B=VIDEO_MUSICA[P.anno];$('brano').textContent=B?`Nel video del ${P.anno}: ${B.t} (${B.a}).`:''}
+$('bMusica').addEventListener('click',()=>{AU.on=!AU.on;try{localStorage.setItem('pf-video-musica',AU.on?'1':'0')}catch(e){}musicaTasto();
+  if(AU.on&&P.fase!=='fine')musicaAvvia(P.anno);else musicaFerma()});
+/* i browser fanno partire l'audio solo dopo un gesto: al primo tocco parte il brano dell'anno in corso */
+const primo=()=>{removeEventListener('pointerdown',primo,true);removeEventListener('keydown',primo,true);if(AU.on&&!AU.anno&&P.fase!=='fine')setTimeout(()=>{if(!AU.anno)musicaAvvia(P.anno)},0)};
+addEventListener('pointerdown',primo,true);addEventListener('keydown',primo,true);
+musicaTasto();window.PF_VIDEO={AU,P}; /* per le prove */
 
 $('gen').textContent=`Dati aggiornati al ${new Date(VIDEO.gen+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}.`;
 const h=location.hash.slice(1);apri(VIDEO.anni[h]?h:ANNI[ANNI.length-1]);

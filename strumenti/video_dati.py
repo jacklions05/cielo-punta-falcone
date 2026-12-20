@@ -142,6 +142,18 @@ def main():
              '   c categoria, s strumenti, x dettaglio [x,y,zoom], in = nel video */\n'
              'const VIDEO=' + json.dumps(dati, ensure_ascii=False, separators=(',', ':')) + ';\n')
     open(os.path.join(RADICE, 'video-dati.js'), 'w', encoding='utf-8').write(testo)
+    # musica: un brano per anno; i dati delle note vengono da index.html (BRANI_DATI) o da strumenti/musica/brani_video.json
+    idx = open(os.path.join(RADICE, 'index.html'), encoding='utf-8').read()
+    note = json.loads(re.search(r'const BRANI_DATI=(\{.*?\});', idx).group(1))
+    note.update(json.load(open(os.path.join(RADICE, 'strumenti', 'musica', 'brani_video.json'), encoding='utf-8')))
+    mus = {a: {'k': k, 't': t, 'a': aut, 'n': note[k]} for a, (k, t, aut) in scelte['musica'].items()}
+    mancano = [a for a in dati['anni'] if a not in mus]
+    if mancano:
+        print('ATTENZIONE: anni senza brano in video_scelte.json:', mancano)
+    open(os.path.join(RADICE, 'video-musica.js'), 'w', encoding='utf-8').write(
+        '/* Musica di video.html, generata da strumenti/video_dati.py: per ogni anno un brano di pubblico dominio (partiture del\n'
+        '   Mutopia Project) con la sua esecuzione preparata da strumenti/musica/prepara.py. n = note in base64 (vedi decodBrano) */\n'
+        'const VIDEO_MUSICA=' + json.dumps(mus, ensure_ascii=False, separators=(',', ':')) + ';\n')
     for a, L in dati['anni'].items():
         print(a, sum(e['in'] for e in L), 'nel video su', len(L))
 

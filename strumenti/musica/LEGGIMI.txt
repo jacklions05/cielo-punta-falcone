@@ -3,3 +3,9 @@ Brani classici della mappa.
 2. pip install lilypond mido ; lilypond -dno-print-pages file.ly  -> file.midi (in una cartella ly/)
 3. python prepara.py -> brani.json (esecuzione "umana" e codifica compatta), da incollare in BRANI_DATI.
 piano.js e' il pianoforte sintetizzato, uguale a quello dentro index.html.
+
+Brani dei video annuali (video.html), dal 20 dic 2026.
+1. Partiture Mutopia in ly/video/ (pubblico dominio, CC0, CC BY o CC BY-SA secondo il file: vedi il campo license di ognuna).
+2. Per ognuna: convert-ly -e file.ly ; lilypond -dno-print-pages file.ly  -> file.midi (i .midi non vanno nel repository).
+3. python prepara.py video -> brani_video.json (chiavi in BRANI_VIDEO).
+4. In strumenti/dati/video_scelte.json, "musica": anno -> [chiave, titolo, autore]; poi python strumenti/video_dati.py rigenera video-musica.js.

@@ -1,5 +1,5 @@
 {
- "_nota": "Scelte a mano per i video annuali (video.html). 'secondarie': per ogni anno le foto di Luna, Sole, pianeti, paesaggi ed eventi da mettere nel video (le altre di quelle categorie restano fuori; gli anni non elencati le tengono tutte). 'escludi'/'aggiungi': articoli da togliere o forzare. 'dettagli': per articolo [x, y, zoom] del punto da ingrandire (x e y tra 0 e 1). 'immagini': immagine da usare per articoli che nella mappa non ne hanno una.",
+ "_nota": "Scelte a mano per i video annuali (video.html). 'secondarie': per ogni anno le foto di Luna, Sole, pianeti, paesaggi ed eventi da mettere nel video (le altre di quelle categorie restano fuori; gli anni non elencati le tengono tutte). 'escludi'/'aggiungi': articoli da togliere o forzare. 'dettagli': per articolo [x, y, zoom] del punto da ingrandire (x e y tra 0 e 1). 'immagini': immagine da usare per articoli che nella mappa non ne hanno una. 'musica': per ogni anno il brano (chiave di BRANI_CL in index.html o di BRANI_VIDEO in strumenti/musica/prepara.py), titolo e autore.",
  "secondarie": {
   "2011": [
    "https://www.astropiombino.org/index.php?title=Luna_Rossa_eclisse_15_06_2011",
@@ -91,5 +91,112 @@
  "dettagli": {},
  "immagini": {
   "https://www.astropiombino.org/index.php?title=Abell_1656": "https://www.astropiombino.org/images/9/95/Abell1656somma2x2.jpg"
+ },
+ "musica": {
+  "1998": [
+   "holst",
+   "Giove, dai Pianeti (tema)",
+   "Gustav Holst, 1916"
+  ],
+  "1999": [
+   "gnoss1",
+   "Gnossienne n. 1",
+   "Erik Satie, 1890"
+  ],
+  "2003": [
+   "bach",
+   "Preludio in do maggiore, Clavicembalo ben temperato",
+   "Johann Sebastian Bach, 1722"
+  ],
+  "2004": [
+   "k331",
+   "Sonata K 331, tema con variazioni (tema)",
+   "Wolfgang Amadeus Mozart, 1783"
+  ],
+  "2010": [
+   "gym",
+   "Gymnopédie n. 1",
+   "Erik Satie, 1888"
+  ],
+  "2011": [
+   "chopin28",
+   "Preludio op. 28 n. 4",
+   "Fryderyk Chopin, 1839"
+  ],
+  "2012": [
+   "grieg",
+   "Albumblad, Pezzi lirici op. 12 n. 7",
+   "Edvard Grieg, 1867"
+  ],
+  "2013": [
+   "arab1",
+   "Arabesque n. 1",
+   "Claude Debussy, 1891"
+  ],
+  "2014": [
+   "field",
+   "Notturno n. 5",
+   "John Field, 1817"
+  ],
+  "2015": [
+   "moon",
+   "Sonata «Al chiaro di luna», primo movimento",
+   "Ludwig van Beethoven, 1801"
+  ],
+  "2016": [
+   "k545",
+   "Sonata K 545, Andante",
+   "Wolfgang Amadeus Mozart, 1788"
+  ],
+  "2017": [
+   "liszt",
+   "Consolazione n. 3",
+   "Franz Liszt, 1850"
+  ],
+  "2018": [
+   "clair",
+   "Clair de lune",
+   "Claude Debussy, 1905"
+  ],
+  "2019": [
+   "chopin9",
+   "Notturno op. 9 n. 2",
+   "Fryderyk Chopin, 1832"
+  ],
+  "2020": [
+   "joplin",
+   "The Entertainer",
+   "Scott Joplin, 1902"
+  ],
+  "2021": [
+   "gnoss3",
+   "Gnossienne n. 3",
+   "Erik Satie, 1890"
+  ],
+  "2022": [
+   "arab2",
+   "Arabesque n. 2",
+   "Claude Debussy, 1891"
+  ],
+  "2023": [
+   "patetica",
+   "Sonata «Patetica», Adagio cantabile",
+   "Ludwig van Beethoven, 1798"
+  ],
+  "2024": [
+   "brahms",
+   "Intermezzo op. 118 n. 2",
+   "Johannes Brahms, 1893"
+  ],
+  "2025": [
+   "elise",
+   "Per Elisa",
+   "Ludwig van Beethoven, 1810"
+  ],
+  "2026": [
+   "chopin72",
+   "Notturno in mi minore op. 72 n. 1",
+   "Fryderyk Chopin, 1827"
+  ]
  }
 }

@@ -10,6 +10,28 @@ BRANI = {
   'holst': dict(f='ly/holst.midi',  lento=100/72, ped=1.0, ok={2,3}),
 }
 
+# brani dei video annuali (video.html): partiture Mutopia in ly/video/, MIDI fatti con LilyPond come sopra.
+# Uso: python prepara.py video  -> brani_video.json, che strumenti/video_dati.py mette in video-musica.js
+BRANI_VIDEO = {
+  'bach':      dict(f='ly/video/wtk1-prelude1.midi',          lento=1.15, ped=1.0, ok=None),
+  'chopin9':   dict(f='ly/video/chopin_nocturne_op9_n2.midi', lento=1.0,  ped=1.5, ok=None),
+  'chopin28':  dict(f='ly/video/Chop-28-4.midi',              lento=1.0,  ped=1.0, ok=None),
+  'chopin72':  dict(f='ly/video/nocturne_in_e_minor.midi',    lento=1.0,  ped=1.0, ok=None),
+  'gnoss1':    dict(f='ly/video/no_1.midi',                   lento=1.0,  ped=1.0, ok=None),
+  'gnoss3':    dict(f='ly/video/no_3.midi',                   lento=.7,   ped=1.0, ok=None),
+  'arab1':     dict(f='ly/video/debussy_Arabesque_1.midi',    lento=1.0,  ped=1.0, ok=None),
+  'arab2':     dict(f='ly/video/debussy_Arabesque_2.midi',    lento=1.0,  ped=.5,  ok=None),
+  'liszt':     dict(f='ly/video/liszt-consolation-no3.midi',  lento=1.0,  ped=1.0, ok=None),
+  'grieg':     dict(f='ly/video/No03_Albumblatt.midi',        lento=1.1,  ped=1.0, ok=None),
+  'k545':      dict(f='ly/video/K545-2.midi',                 lento=1.0,  ped=.5,  ok=None),
+  'k331':      dict(f='ly/video/KV331_1_1_tema.midi',         lento=1.0,  ped=.75, ok=None),
+  'joplin':    dict(f='ly/video/entertainer.midi',            lento=1.05, ped=.5,  ok=None),
+  'field':     dict(f='ly/video/Field_Nocturne_5.midi',       lento=1.0,  ped=1.0, ok=None),
+  'patetica':  dict(f='ly/video/pathetique-2.midi',           lento=1.0,  ped=1.0, ok=None),
+  'elise':     dict(f='ly/video/fur_Elise_WoO59.midi',        lento=1.0,  ped=.75, ok=None),
+  'brahms':    dict(f='ly/video/intermezzo.midi',             lento=1.0,  ped=1.0, ok=None),
+}
+
 def note_di(path, ok):
     m = mido.MidiFile(path); tpb = m.ticks_per_beat
     # mappa del tempo (dal primo track, LilyPond mette i set_tempo lì)
@@ -103,9 +125,10 @@ def codifica(note):
         var(round(du * 100)); b.append(p); b.append(v)
     return base64.b64encode(bytes(b)).decode()
 
+VIDEO = len(sys.argv) > 1 and sys.argv[1] == 'video'
 ris = {}
-for k, cfg in BRANI.items():
+for k, cfg in (BRANI_VIDEO if VIDEO else BRANI).items():
     nt = esegui(k, cfg)
     ris[k] = codifica(nt)
     print(k, len(nt), 'note', round(nt[-1][0] + nt[-1][1], 1), 's', len(ris[k]), 'byte', 'pitch', min(x[2] for x in nt), max(x[2] for x in nt))
-json.dump(ris, open('brani.json', 'w'))
+json.dump(ris, open('brani_video.json' if VIDEO else 'brani.json', 'w'))
