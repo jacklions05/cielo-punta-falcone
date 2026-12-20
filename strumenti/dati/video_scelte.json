@@ -1,0 +1,95 @@
+{
+ "_nota": "Scelte a mano per i video annuali (video.html). 'secondarie': per ogni anno le foto di Luna, Sole, pianeti, paesaggi ed eventi da mettere nel video (le altre di quelle categorie restano fuori; gli anni non elencati le tengono tutte). 'escludi'/'aggiungi': articoli da togliere o forzare. 'dettagli': per articolo [x, y, zoom] del punto da ingrandire (x e y tra 0 e 1). 'immagini': immagine da usare per articoli che nella mappa non ne hanno una.",
+ "secondarie": {
+  "2011": [
+   "https://www.astropiombino.org/index.php?title=Luna_Rossa_eclisse_15_06_2011",
+   "https://www.astropiombino.org/index.php?title=Luna_14-02-2011",
+   "https://www.astropiombino.org/index.php?title=GIOVE_25-11-11",
+   "https://www.astropiombino.org/index.php?title=Macchie_solari_6-11-11",
+   "https://www.astropiombino.org/index.php?title=Luna_Venere_27-12-2011"
+  ],
+  "2012": [
+   "https://www.astropiombino.org/index.php?title=Superluna",
+   "https://www.astropiombino.org/index.php?title=Luna_24-02-2012",
+   "https://www.astropiombino.org/index.php?title=Macchie_solari_11-05-12",
+   "https://www.astropiombino.org/index.php?title=Luna_Venere_Giove_23-02-2012",
+   "https://www.astropiombino.org/index.php?title=Mercurio_22-06-2012"
+  ],
+  "2014": [
+   "https://www.astropiombino.org/index.php?title=Luna_Marte_Antares_Saturno_29-09-14",
+   "https://www.astropiombino.org/index.php?title=Saturno_27_07_2014",
+   "https://www.astropiombino.org/index.php?title=Marte_11-04-14",
+   "https://www.astropiombino.org/index.php?title=ISS_9-12-2014",
+   "https://www.astropiombino.org/index.php?title=Venere_Giove_18-08-14"
+  ],
+  "2015": [
+   "https://www.astropiombino.org/index.php?title=Luna_mosaico_23-12-15",
+   "https://www.astropiombino.org/index.php?title=Eclissi_Luna_28-09-15_e_ISS",
+   "https://www.astropiombino.org/index.php?title=Saturno_10-7-2015",
+   "https://www.astropiombino.org/index.php?title=Giove_-_Saturno_08_05_2015",
+   "https://www.astropiombino.org/index.php?title=Eclissi_sole_20-03-15",
+   "https://www.astropiombino.org/index.php?title=Astrosamantha_e_Piombino",
+   "https://www.astropiombino.org/index.php?title=Venere_Mercurio_9-01-15"
+  ],
+  "2016": [
+   "https://web.astropiombino.org/la-luna-al-primo-quarto-in-alta-risoluzione/",
+   "https://www.astropiombino.org/index.php?title=Luna_mosaico_18-03-16",
+   "https://www.astropiombino.org/index.php?title=Transito_Mercurio_09_05_2016",
+   "https://www.astropiombino.org/index.php?title=Mercurio18_04_2016",
+   "https://www.astropiombino.org/index.php?title=Venere_-_Saturno_30-10-2016"
+  ],
+  "2017": [
+   "https://www.astropiombino.org/index.php?title=Luna_05-10-17",
+   "https://www.astropiombino.org/index.php?title=Luna_terminatore_02_06_2017",
+   "https://www.astropiombino.org/index.php?title=Saturno_16-06-2017",
+   "https://www.astropiombino.org/index.php?title=Giove_-_opposizione_07_04_2017",
+   "https://www.astropiombino.org/index.php?title=Macchie_solari_08-07-17",
+   "https://www.astropiombino.org/index.php?title=Via_Lattea_-_estate_2017"
+  ],
+  "2018": [
+   "https://www.astropiombino.org/index.php?title=Eclissi_Luna_27-07-2018",
+   "https://www.astropiombino.org/index.php?title=Luna_23-10-18",
+   "https://www.astropiombino.org/index.php?title=Via_Lattea_12-08-2018"
+  ],
+  "2019": [
+   "https://www.astropiombino.org/index.php?title=Luna_luglio-2019",
+   "https://www.astropiombino.org/index.php?title=Luna_19-04-19",
+   "https://www.astropiombino.org/index.php?title=Tramonto_e_Harvest_Moon_13-09-2019",
+   "https://www.astropiombino.org/index.php?title=Luna_Venere_29-12-19"
+  ],
+  "2020": [
+   "https://web.astropiombino.org/luna-05-11-2020/",
+   "https://web.astropiombino.org/luna-giove-saturno-05-07-2020/",
+   "https://web.astropiombino.org/costellazioni-22-05-2020/",
+   "https://web.astropiombino.org/le-stelle-di-punta-falcone-27-05-2020/",
+   "https://web.astropiombino.org/stazione-spaziale-internazionale-e-cargo-dragon-07-12-2020/",
+   "https://web.astropiombino.org/giove-saturno-13-11-2020/",
+   "https://web.astropiombino.org/macchie-solari-24-11-2020/"
+  ],
+  "2021": [
+   "https://web.astropiombino.org/superluna-del-26-maggio-2021/",
+   "https://web.astropiombino.org/venere-saturno-giove-luna-e-fulmini-2021-12-09/"
+  ],
+  "2022": [
+   "https://web.astropiombino.org/luna-11-02-2022/",
+   "https://web.astropiombino.org/lalba-delleclissi-di-luna-16-05-2022/",
+   "https://web.astropiombino.org/eclissi-parziale-di-sole-25-10-2022/",
+   "https://web.astropiombino.org/via-lattea-09-07-2022/"
+  ],
+  "2023": [
+   "https://web.astropiombino.org/eclissi-parziale-di-luna-del-28-ottobre-2023/",
+   "https://web.astropiombino.org/timelapse-osservatorio-punta-falcone-13-ottobre-2023/"
+  ],
+  "2024": [
+   "https://web.astropiombino.org/aurora-boreale-10-ottobre-2024/",
+   "https://web.astropiombino.org/aurora-boreale-10-maggio-2024/",
+   "https://web.astropiombino.org/occultazione-di-saturno-21-agosto-2024/"
+  ]
+ },
+ "escludi": [],
+ "aggiungi": [],
+ "dettagli": {},
+ "immagini": {
+  "https://www.astropiombino.org/index.php?title=Abell_1656": "https://www.astropiombino.org/images/9/95/Abell1656somma2x2.jpg"
+ }
+}

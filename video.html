@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un anno di cielo · video delle riprese</title>
+<meta name="claude:search" content="Video di presentazione delle foto astronomiche dell'osservatorio di Punta Falcone, uno per ogni anno di riprese: le immagini scorrono a tutto schermo in ordine di data di ripresa, con un lento zoom sui dettagli, il nome dell'oggetto, la data e gli strumenti. Una modalità permette di scegliere quali foto entrano e quale punto ingrandire. Simile a uno slideshow o a un diaporama annuale.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Crect x='10' y='16' width='44' height='32' rx='5' fill='none' stroke='%23f0b35e' stroke-width='4'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23f0b35e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+/* Stesso aspetto delle pagine Astro, Statistiche e Serate: fondo quasi nero, pannelli grigio scuro, oro per l'accento */
+:root{--bg:#0b0b0c;--pan:#141416;--pan2:#1b1b1e;--rule:#2b2b30;--ink:#ecebe7;--muted:#9a9890;--acc:#f0b35e;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+a{color:#8fc7ff}
+button,select,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+header h1{margin:0;font-size:1.2rem;font-weight:650;flex:1 1 auto}
+header a.torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.4rem .75rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:12px max(12px,env(safe-area-inset-left,0px)) 40px}
+</style>
+<script>
+(function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+</script>
+</head>
+<body>
+<header>
+  <h1>Un anno di cielo</h1>
+  <a class="torna" href="index.html">← Mappa del cielo</a>
+</header>
+
+<style>
+.anni{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.anni button{flex:none;border:1px solid var(--rule);background:var(--pan);border-radius:999px;padding:.35rem .8rem;cursor:pointer;min-height:40px}
+.anni button small{color:var(--muted);margin-left:.3em}
+.anni button[aria-pressed=true]{background:#2a2216;border-color:#7a5422;color:#f3d9a8}
+#palco{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+#palco:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+#palco.scegli{cursor:crosshair;outline:2px dashed var(--acc);outline-offset:-2px}
+.strato{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.strato.vis{opacity:1}
+.strato img{position:absolute;left:50%;top:50%;will-change:transform;transform-origin:50% 50%}
+.cart{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#1d1710 0,#000 70%);opacity:0;transition:opacity .9s ease;pointer-events:none}
+.cart.vis{opacity:1}
+.cart b{display:block;font-size:clamp(3rem,14vw,9rem);line-height:1;font-weight:700;color:var(--acc);letter-spacing:-.02em}
+.cart span{display:block;margin-top:.6rem;color:#d8d5cc;font-size:clamp(.9rem,2.4vw,1.25rem)}
+.cart.fine{pointer-events:auto}
+.cart.fine button{margin-top:1rem;border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.5rem 1rem;cursor:pointer}
+#didas{position:absolute;left:0;right:0;bottom:0;padding:2.4rem 4% 1rem;background:linear-gradient(transparent,rgba(0,0,0,.82));opacity:0;transition:opacity .8s ease;pointer-events:none}
+#didas.vis{opacity:1}
+#didas h2{margin:0;font-size:clamp(1rem,2.8vw,1.7rem);line-height:1.15;font-weight:650;text-shadow:0 1px 6px #000}
+#didas p{margin:.2rem 0 0;color:#d4d1c8;font-size:clamp(.78rem,1.8vw,1rem);text-shadow:0 1px 4px #000}
+#didas a{pointer-events:auto}
+#barra{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);width:0}
+#avviso{position:absolute;inset:0;display:none;place-content:center;text-align:center;padding:1rem;color:#d8d5cc}
+#avviso.vis{display:grid}
+#mira{position:absolute;width:0;height:0;pointer-events:none;display:none}
+#mira::before{content:"";position:absolute;left:-22px;top:-22px;width:44px;height:44px;border:2px solid var(--acc);border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+.com{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:10px 0}
+.com button,.com select{border:1px solid var(--rule);background:var(--pan2);border-radius:10px;padding:.4rem .8rem;cursor:pointer;min-height:44px}
+.com button[aria-pressed=true]{background:#2a2216;border-color:#7a5422;color:#f3d9a8}
+.com .pos{color:var(--muted);font-size:.92rem;margin-left:auto}
+#palco:fullscreen ~ *{display:none}
+</style>
+<main>
+  <nav class="anni" id="anni" aria-label="Anno"></nav>
+  <div id="palco" tabindex="0" aria-label="Video dell'anno">
+    <div class="strato" id="s0"></div><div class="strato" id="s1"></div>
+    <div id="didas"><h2 id="dTit"></h2><p id="dRip"></p><p id="dStr"></p></div>
+    <div class="cart" id="cart"><b id="cAnno"></b><span id="cSub"></span></div>
+    <div id="avviso"></div>
+    <div id="mira"></div>
+    <div id="barra"></div>
+  </div>
+  <div class="com">
+    <button id="bPrec" aria-label="Foto precedente">◀</button>
+    <button id="bPlay" aria-label="Pausa">❚❚</button>
+    <button id="bSucc" aria-label="Foto successiva">▶</button>
+    <select id="durata" aria-label="Secondi per foto"><option value="5">5 s a foto</option><option value="7" selected>7 s a foto</option><option value="10">10 s a foto</option></select>
+    <button id="bSchermo">Schermo intero</button>
+    <button id="bScegli" aria-pressed="false">Scegli foto e dettagli</button>
+    <span class="pos" id="pos"></span>
+  </div>
+
+<style>
+#pannello{display:none;background:var(--pan);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-top:6px}
+#pannello.vis{display:block}
+#pannello h3{margin:.1rem 0 .4rem;font-size:1.05rem}
+#pannello .nota{color:var(--muted);font-size:.92rem;margin:.2rem 0 .7rem;max-width:75ch}
+.zoomriga{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:.4rem 0 .8rem}
+.zoomriga input[type=range]{width:min(260px,60vw);accent-color:var(--acc)}
+.zoomriga button,.azioni button{border:1px solid var(--rule);background:var(--pan2);border-radius:10px;padding:.35rem .8rem;cursor:pointer;min-height:44px}
+#elenco{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:4px 14px}
+#elenco li{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;border:1px solid transparent}
+#elenco li.cor{border-color:#7a5422;background:#1d1a14}
+#elenco li.fuori span.t{color:var(--muted);text-decoration:line-through}
+#elenco input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+#elenco span.t{cursor:pointer}
+#elenco small{display:block;color:var(--muted)}
+#elenco em{font-style:normal;color:var(--acc)}
+.azioni{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+#esporta{width:100%;min-height:90px;margin-top:8px;background:var(--pan2);border:1px solid var(--rule);border-radius:8px;color:var(--ink);font:13px/1.4 ui-monospace,monospace;display:none}
+</style>
+  <section id="pannello" aria-label="Scelta delle foto">
+    <h3>Scegli le foto e i dettagli</h3>
+    <p class="nota">Tocca la foto in pausa per scegliere il punto da ingrandire, poi regola lo zoom. Le spunte decidono quali foto entrano nel video. Le scelte restano in questo browser: con «Copia le scelte» le mandi per renderle definitive per tutti.</p>
+    <div class="zoomriga">
+      <label for="zoom">Zoom del dettaglio</label><input type="range" id="zoom" min="1.3" max="4" step="0.1" value="2.2"><span id="zoomv">2,2×</span>
+      <button id="bProva">Rivedi questa foto</button><button id="bTogli">Togli il dettaglio</button>
+    </div>
+    <ul id="elenco"></ul>
+    <div class="azioni"><button id="bCopia">Copia le scelte</button><button id="bAzzera">Torna alla selezione di partenza</button><span id="msg" class="nota" role="status"></span></div>
+    <textarea id="esporta" readonly aria-label="Scelte da copiare"></textarea>
+  </section>
+
+<style>
+footer{color:var(--muted);font-size:.88rem;margin-top:1.2rem;max-width:80ch}
+footer p{margin:.3rem 0}
+</style>
+  <footer>
+    <p>Le foto sono quelle pubblicate sul sito dell'Associazione Astrofili Piombino, in ordine di data di ripresa (non di pubblicazione). Quando la data di ripresa non è scritta da nessuna parte si usa quella di pubblicazione, e la didascalia lo dice.</p>
+    <p>Nel video entrano tutte le foto di galassie, nebulose, ammassi, comete e stelle; di Luna, Sole, pianeti, paesaggi ed eventi solo alcune scelte. <span id="gen"></span></p>
+  </footer>
+</main>
+
+<script src="video-dati.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const ANNI=Object.keys(VIDEO.anni);
+const CHIAVE='pf-video-scelte';
+let sc={in:{},x:{}};try{sc=Object.assign(sc,JSON.parse(localStorage.getItem(CHIAVE)||'{}'))}catch(e){}
+const salva=()=>{try{localStorage.setItem(CHIAVE,JSON.stringify(sc))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dentro=e=>e.a in sc.in?sc.in[e.a]:e.in;
+const dett=e=>e.a in sc.x?sc.x[e.a]:e.x;
+const conta=(p,t)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'video/'+p,title:t||p,event:true})}catch(e){}};
+
+function dataTesto(e){const [a,m,g]=e.d.split('-');
+  if(e.p==='p')return `Pubblicata il ${+g} ${MESI[m-1]} ${a} (data di ripresa non indicata)`;
+  return g?`Ripresa del ${+g} ${MESI[m-1]} ${a}`:`Ripresa: ${MESI[m-1]} ${a}`}
+
+/* movimento della foto: posizione [x,y] del centro della vista (0–1 sulla foto) e zoom */
+function percorso(e){const x=dett(e);
+  if(x)return [[.5,.5,1,0],[.5,.5,1.04,.35],[x[0],x[1],x[2],1]];
+  if(e.c==='cielo')return [[.5,.5,1,0],[.5,.5,1.35,1]];
+  if(e.c==='paesaggio'||e.c==='evento')return [[.44,.5,1.1,0],[.56,.5,1.1,1]];
+  return [[.5,.5,1,0],[.5,.5,1.12,1]]}
+
+const P={anno:null,lista:[],i:0,strato:0,anim:null,t0:0,trascorso:0,pausa:false,fase:'',timer:0,scegli:false,cur:null};
+const durata=()=>+$('durata').value*1000;
+
+function lista(){return VIDEO.anni[P.anno].filter(e=>P.scegli||dentro(e))}
+
+function anni(){$('anni').innerHTML=ANNI.map(a=>`<button data-a="${a}" aria-pressed="${a===P.anno}">${a}<small>${VIDEO.anni[a].filter(dentro).length}</small></button>`).join('')}
+
+function apri(anno,daCapo=true){P.anno=anno;anni();const b=$('anni').querySelector(`[data-a="${anno}"]`);b&&b.scrollIntoView({block:'nearest',inline:'center'});
+  if(location.hash!=='#'+anno)history.replaceState(null,'','#'+anno);
+  P.lista=lista();elenco();conta('anno/'+anno,'Video '+anno);if(daCapo)copertina();else mostra(Math.min(P.i,P.lista.length-1))}
+
+function ferma(){clearTimeout(P.timer);if(P.anim){P.anim.cancel();P.anim=null}}
+function copertina(){ferma();P.fase='cart';P.i=-1;nascondiFoto();$('didas').classList.remove('vis');
+  const c=$('cart');c.classList.remove('fine');$('cAnno').textContent=P.anno;const n=VIDEO.anni[P.anno].filter(dentro).length;
+  $('cSub').textContent=`${n} ${n===1?'immagine':'immagini'} dall'osservatorio di Punta Falcone`;c.classList.add('vis');P.lista.slice(0,2).forEach(carica);
+  avvia(3200,()=>{c.classList.remove('vis');mostra(0)})}
+function fine(){ferma();P.fase='fine';nascondiFoto();$('didas').classList.remove('vis');const c=$('cart');c.classList.add('vis','fine');
+  $('cAnno').textContent=P.anno;const k=ANNI.indexOf(P.anno),dopo=ANNI[k+1];
+  $('cSub').innerHTML=`Associazione Astrofili Piombino`+(dopo?`<br><button id="bDopo">Guarda il ${dopo} ▶</button>`:'');
+  const b=$('bDopo');b&&b.addEventListener('click',()=>{$('cart').classList.remove('vis','fine');apri(dopo)});$('barra').style.width='100%';$('pos').textContent=''}
+function nascondiFoto(){$('s0').classList.remove('vis');$('s1').classList.remove('vis')}
+
+/* il conto del tempo si ferma con la pausa */
+function avvia(ms,poi){P.durTot=ms;P.trascorso=0;P.poi=poi;P.t0=performance.now();if(!P.pausa)P.timer=setTimeout(poi,ms);tic()}
+function tic(){const t=P.pausa?P.trascorso:P.trascorso+performance.now()-P.t0;if(P.fase==='foto')$('barra').style.width=(100*Math.min(1,t/P.durTot))+'%';
+  if(P.fase!=='fine')requestAnimationFrame(tic)}
+function pausa(si){if(si===P.pausa)return;P.pausa=si;$('bPlay').textContent=si?'▶ Riprendi':'❚❚';$('bPlay').setAttribute('aria-label',si?'Riprendi':'Pausa');
+  if(si){P.trascorso+=performance.now()-P.t0;clearTimeout(P.timer);P.anim&&P.anim.pause()}
+  else{P.t0=performance.now();if(P.fase==='fine'){apri(P.anno);return}P.timer=setTimeout(P.poi,Math.max(0,P.durTot-P.trascorso));P.anim&&P.anim.play()}}
+
+function trasf(img,W,H,dw,dh,[cx,cy,z]){const lx=Math.max(0,(z*dw-W)/2),ly=Math.max(0,(z*dh-H)/2);
+  const tx=Math.max(-lx,Math.min(lx,-z*(cx-.5)*dw)),ty=Math.max(-ly,Math.min(ly,-z*(cy-.5)*dh));
+  return `translate(-50%,-50%) translate(${tx.toFixed(1)}px,${ty.toFixed(1)}px) scale(${z})`}
+
+const cache=new Map();
+function carica(e){if(cache.has(e.u))return cache.get(e.u);
+  const pr=new Promise(ok=>{const im=new Image();im.decoding='async';im.onload=()=>ok(im);im.onerror=()=>ok(null);setTimeout(()=>ok(null),15000);im.src=e.u});cache.set(e.u,pr);return pr}
+
+async function mostra(i){ferma();if(i>=P.lista.length){fine();return}if(i<0)i=0;P.i=i;P.fase='foto';const e=P.lista[i];P.cur=e;
+  $('pos').textContent=`${i+1} / ${P.lista.length}`;evidenzia();$('avviso').classList.remove('vis');
+  const im=await carica(e);if(P.cur!==e)return;
+  for(const k of [1,2])P.lista[i+k]&&carica(P.lista[i+k]);
+  const nuovo=$('s'+(1-P.strato)),vecchio=$('s'+P.strato);
+  if(!im){vecchio.classList.remove('vis');$('avviso').innerHTML=`<p>Questa immagine non si carica qui.<br><a href="${esc(e.a)}" target="_blank" rel="noopener">Apri l'articolo ↗</a></p>`;$('avviso').classList.add('vis');didas(e);avvia(2500,()=>mostra(P.i+1));return}
+  const W=$('palco').clientWidth,H=$('palco').clientHeight,f=Math.min(W/im.naturalWidth,H/im.naturalHeight),dw=im.naturalWidth*f,dh=im.naturalHeight*f;
+  const img=im.cloneNode();img.alt=e.t;img.style.width=dw+'px';img.style.height=dh+'px';nuovo.replaceChildren(img);
+  P.geo={W,H,dw,dh};
+  const pe=percorso(e),dur=durata()+(dett(e)?1500:0);
+  img.style.transform=trasf(img,W,H,dw,dh,pe[0]);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)P.anim=img.animate(pe.map(p=>({transform:trasf(img,W,H,dw,dh,p),offset:p[3]})),{duration:dur,easing:'ease-in-out',fill:'forwards'});
+  if(P.pausa&&P.anim)P.anim.pause();
+  nuovo.classList.add('vis');vecchio.classList.remove('vis');P.strato=1-P.strato;didas(e);mira();
+  avvia(dur,()=>mostra(P.i+1))}
+
+function didas(e){$('dTit').textContent=e.t;$('dRip').textContent=dataTesto(e);
+  $('dStr').innerHTML=(e.s.length?esc(e.s.join(' · '))+' · ':'')+`<a href="${esc(e.a)}" target="_blank" rel="noopener">Articolo ↗</a>`;$('didas').classList.add('vis')}
+
+/* ---- scelta delle foto e dei dettagli ---- */
+function elenco(){const L=VIDEO.anni[P.anno];
+  $('elenco').innerHTML=L.map((e,k)=>`<li data-k="${k}" class="${dentro(e)?'':'fuori'}"><input type="checkbox" ${dentro(e)?'checked':''} aria-label="Nel video"><span class="t">${esc(e.t)}<small>${esc(dataTesto(e))}${dett(e)?' · <em>dettaglio scelto</em>':''}</small></span></li>`).join('');
+  evidenzia()}
+function evidenzia(){const L=VIDEO.anni[P.anno];$('elenco').querySelectorAll('li').forEach(li=>li.classList.toggle('cor',L[li.dataset.k]===P.cur))}
+function mira(){const m=$('mira'),e=P.cur,x=e&&dett(e);if(!P.scegli||!x||!P.geo){m.style.display='none';return}
+  const {W,H,dw,dh}=P.geo;m.style.left=(W/2+(x[0]-.5)*dw)+'px';m.style.top=(H/2+(x[1]-.5)*dh)+'px';m.style.display='block'}
+function scegli(si){P.scegli=si;$('bScegli').setAttribute('aria-pressed',si);$('pannello').classList.toggle('vis',si);$('palco').classList.toggle('scegli',si);
+  const e=P.cur;P.lista=lista();if(si)pausa(true);
+  if(P.fase==='foto'&&e){const k=P.lista.indexOf(e);if(k>=0){P.i=k;$('pos').textContent=`${k+1} / ${P.lista.length}`}}
+  if(si&&P.fase==='foto'&&P.cur)vedi(P.cur);mira();anni()}
+/* in modalità scelta la foto si mostra intera, così il punto toccato corrisponde alla foto */
+function vedi(e){const img=$('s'+P.strato).querySelector('img');if(!img||!P.geo)return;ferma();const {W,H,dw,dh}=P.geo;img.style.transform=trasf(img,W,H,dw,dh,[.5,.5,1]);mira()}
+
+$('palco').addEventListener('click',ev=>{if(!P.scegli||P.fase!=='foto'||!P.geo||!P.cur)return;
+  const r=$('palco').getBoundingClientRect(),{W,H,dw,dh}=P.geo;
+  const x=(ev.clientX-r.left-W/2)/dw+.5,y=(ev.clientY-r.top-H/2)/dh+.5;if(x<0||x>1||y<0||y>1)return;
+  sc.x[P.cur.a]=[+x.toFixed(3),+y.toFixed(3),+$('zoom').value];salva();mira();elenco();
+  $('msg').textContent='Punto salvato: tocca «Rivedi questa foto» per vederlo in movimento.'});
+$('zoom').addEventListener('input',()=>{const z=+$('zoom').value;$('zoomv').textContent=String(z).replace('.',',')+'×';
+  const e=P.cur;if(e&&dett(e)){sc.x[e.a]=[dett(e)[0],dett(e)[1],z];salva()}});
+$('bProva').addEventListener('click',()=>{if(P.fase!=='foto')return;pausa(false);mostra(P.i)});
+$('bTogli').addEventListener('click',()=>{const e=P.cur;if(!e)return;if(e.x)sc.x[e.a]=null;else delete sc.x[e.a];salva();mira();elenco()});
+$('elenco').addEventListener('click',ev=>{const li=ev.target.closest('li');if(!li)return;const e=VIDEO.anni[P.anno][li.dataset.k];
+  if(ev.target.matches('input')){sc.in[e.a]=ev.target.checked;if(sc.in[e.a]===e.in)delete sc.in[e.a];salva();li.classList.toggle('fuori',!ev.target.checked);anni();return}
+  P.lista=lista();const k=P.lista.indexOf(e);if(k>=0){$('cart').classList.remove('vis','fine');mostra(k).then(()=>{if(P.scegli){pausa(true);vedi(e)}})}});
+$('bCopia').addEventListener('click',async()=>{const t=JSON.stringify(sc);const ta=$('esporta');ta.value=t;
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='Copiate: incollale in chat.'}catch(e){ta.style.display='block';ta.select();$('msg').textContent='Copia il testo qui sotto.'}});
+$('bAzzera').addEventListener('click',()=>{sc={in:{},x:{}};salva();elenco();anni();$('msg').textContent='Tornato alla selezione di partenza.'});
+
+/* ---- comandi ---- */
+$('anni').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){$('cart').classList.remove('vis','fine');apri(b.dataset.a)}});
+$('bPlay').addEventListener('click',()=>pausa(!P.pausa));
+$('bSucc').addEventListener('click',()=>{$('cart').classList.remove('vis','fine');P.fase==='fine'?0:mostra(P.i+1)});
+$('bPrec').addEventListener('click',()=>{$('cart').classList.remove('vis','fine');mostra(Math.max(0,P.fase==='fine'?P.lista.length-1:P.i-1))});
+$('bSchermo').addEventListener('click',()=>{const p=$('palco');try{document.fullscreenElement?document.exitFullscreen():(p.requestFullscreen||p.webkitRequestFullscreen).call(p)}catch(e){}});
+$('bScegli').addEventListener('click',()=>scegli(!P.scegli));
+document.addEventListener('fullscreenchange',()=>{if(P.fase==='foto')mostra(P.i)});
+addEventListener('keydown',ev=>{if(ev.target.matches('input,select,textarea'))return;
+  if(ev.key===' '){ev.preventDefault();pausa(!P.pausa)}else if(ev.key==='ArrowRight')$('bSucc').click();else if(ev.key==='ArrowLeft')$('bPrec').click();else if(ev.key==='f')$('bSchermo').click()});
+addEventListener('hashchange',()=>{const a=location.hash.slice(1);if(VIDEO.anni[a]&&a!==P.anno)apri(a)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(P.fase==='foto'&&!document.fullscreenElement)mostra(P.i)},300)});
+
+$('gen').textContent=`Dati aggiornati al ${new Date(VIDEO.gen+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}.`;
+const h=location.hash.slice(1);apri(VIDEO.anni[h]?h:ANNI[ANNI.length-1]);
+}
+</script>
+</body>
+</html>
