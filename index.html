@@ -211,6 +211,7 @@ button.mini{font-size:.72rem;padding:.3rem .6rem}
 #tl #tlFiltriB{display:none}
 #tl .tlCorpo{max-width:1100px;margin:0 auto;padding:4px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
 #tl .tlAnno{position:sticky;top:var(--tl-testa,120px);z-index:2;background:linear-gradient(#0a0908 70%,rgba(10,9,8,0));padding:14px 0 6px;font:600 1.05rem var(--f-display);color:var(--accent);display:flex;gap:8px;align-items:baseline}
+#tl .tlAnno .tlVid{margin-left:auto;font:500 .8rem var(--f-ui);border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:999px;padding:.25rem .65rem;cursor:pointer}
 #tl .tlAnno small{color:var(--muted);font:400 .75rem var(--f-ui)}
 #tl .tlVoce,#glr .glrArt .tlVoce{display:grid;grid-template-columns:144px minmax(0,1fr) 196px;gap:14px;padding:12px 0;border-top:1px solid #1c1b19;align-items:start}
 #tl .tlTh,#glr .glrArt .tlTh{width:144px;height:108px;padding:0;border-radius:8px;overflow:hidden;background:#151413;border:1px solid var(--rule);position:relative;display:block}
@@ -517,6 +518,7 @@ table.sesMet td.ok{background:rgba(70,160,90,.28)} table.sesMet td.mah{backgroun
       <button id="bList" aria-pressed="false">Oggetti fotografati</button>
       <button id="bTl" aria-pressed="false" title="L'archivio in ordine di pubblicazione, con i filtri">Timeline</button>
       <button id="bGlr" aria-pressed="false" title="Le foto divise per tipo: galassie, nebulose, ammassi, pianeti…">Galleria</button>
+      <button id="bVideo" title="Un video per ogni anno di riprese, con le foto e la musica"><img src="img/icona-video-32.png" alt="" width="18" height="18" style="vertical-align:-4px;border-radius:4px;margin-right:5px">Video</button>
       <button id="bGal" aria-pressed="false" title="Le osservazioni di Galileo del 1609–1613, con i suoi disegni">Galileo</button>
       <button id="bElba">Verso l'Elba</button>
       <button id="bAll">Tutto il cielo</button>
@@ -3053,7 +3055,7 @@ function stanotte(){const g=Math.floor(state.day),key=g+'|'+(state.strum||'')+'|
 const oraDi=t=>{const p=romeParts(t);return String(p.hour).padStart(2,'0')+':'+String(p.minute).padStart(2,'0')};
 function fillList(){
   const oggi=isoDay(); const ul=$('listUl'); let q=norma($('cerca').value);
-  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(q==='statistiche'||q==='stat'){$('cerca').value='';setTimeout(()=>statApri(),0);q=''}if(/^(serate|seratevisuali|seratavisuale|visuale|cosaguardo)$/.test(q)){$('cerca').value='';setTimeout(()=>serApri(),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
+  if(q==='snr'){$('cerca').value='';setTimeout(()=>snrApri(),0);q=''}if(q==='astro'){$('cerca').value='';setTimeout(()=>sesApri(true),0);q=''}if(q==='statistiche'||q==='stat'){$('cerca').value='';setTimeout(()=>statApri(),0);q=''}if(/^(video|videos|filmato|filmati|videoanno|videoannuali)$/.test(q)){$('cerca').value='';setTimeout(()=>vidApri(),0);q=''}if(/^(serate|seratevisuali|seratavisuale|visuale|cosaguardo)$/.test(q)){$('cerca').value='';setTimeout(()=>serApri(),0);q=''}if(PAROLA_SOCI(q)){if(!state.dafare){state.dafare=true;redraw()}q=''}
   $('bNotte').setAttribute('aria-pressed',!!state.notte);
   const testa=state.dafare?`<li class="soci"><span>Da fotografare · ${DAFARE.filter(d=>d[7]==='messier').length} Messier e ${DAFARE.filter(d=>d[7]==='facile').length} oggetti facili da Punta Falcone e ${DAFARE.filter(d=>d[7]==='rasc').length} della lista RASC Finest NGC</span><button id="bEsciSoci" class="mini">Esci</button></li><li class="soci"><span>Numeri dell'archivio, Messier fotografati, strumenti</span><a class="mini statLink" href="statistiche.html" target="statistiche" rel="noopener" onclick="conta('statistiche/apre','Apre le statistiche')">Statistiche ↗</a></li><li class="soci"><span>Serate visuali: cosa guardare stagione per stagione</span><a class="mini statLink" href="serate.html" target="serate" rel="noopener" onclick="conta('serate/apre','Apre le serate visuali')">Serate ↗</a></li>`:'';
   if(state.notte||state.dafare){const cat=$('catalogo').value;let rows;
@@ -3721,7 +3723,7 @@ function tlMostra(){const V=tlVoci(),q=tlNorm($('tlCerca').value).normalize('NFD
   $('tlConta').textContent=`${R.length} ${R.length===1?'articolo':'articoli'} · ${nog} ${nog===1?'oggetto':'oggetti'}${R.length<V.length?' (filtrati su '+V.length+')':''}`;
   const perAnno={};R.forEach(v=>(perAnno[v.anno]=perAnno[v.anno]||[]).push(v));
   const anni=Object.keys(perAnno).sort();if(!asc)anni.reverse();
-  $('tlCorpo').innerHTML=R.length?anni.map(y=>`<div class="tlAnno">${y}<small>${perAnno[y].length} ${perAnno[y].length===1?'articolo':'articoli'}</small></div>`+perAnno[y].map(tlVoce).join('')).join(''):'<div class="tlVuoto">Nessun articolo con questi filtri.</div>';
+  $('tlCorpo').innerHTML=R.length?anni.map(y=>`<div class="tlAnno">${y}<small>${perAnno[y].length} ${perAnno[y].length===1?'articolo':'articoli'}</small><button class="tlVid" data-video="${y}" title="Il video delle riprese del ${y}">${'<img src="img/icona-video-32.png" alt="" width="16" height="16" style="vertical-align:-4px;border-radius:4px;margin-right:4px">'}Video ${y}</button></div>`+perAnno[y].map(tlVoce).join('')).join(''):'<div class="tlVuoto">Nessun articolo con questi filtri.</div>';
   if(TL.obs)TL.obs.disconnect();
   TL.obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){TL.obs.unobserve(e.target);tlDisegna(e.target)}}),{root:$('tl'),rootMargin:'300px'});
   $('tlCorpo').querySelectorAll('canvas[data-k]').forEach(c=>TL.obs.observe(c));
@@ -3772,6 +3774,7 @@ $('tlChiudi').onclick=()=>tlApri(false);
 $('tlCerca').oninput=()=>{clearTimeout(TL.t);TL.t=setTimeout(()=>{tlMostra();$('tl').scrollTop=0},150)};
 const tlTesta=()=>document.documentElement.style.setProperty('--tl-testa',$('tl').querySelector('.tlTesta').offsetHeight-2+'px');
 $('tlFiltriB').onclick=e=>{const a=$('tl').querySelector('.tlFiltri').classList.toggle('aperti');e.currentTarget.setAttribute('aria-expanded',a);tlTesta()};
+$('tlCorpo').addEventListener('click',e=>{const b=e.target.closest('[data-video]');if(b){e.stopPropagation();vidApri(b.dataset.video)}},true);
 $('tlAzzera').onclick=()=>{['tlAnno','tlTipo','tlCost','tlStr','tlSito'].forEach(id=>$(id).value='');$('tlCerca').value='';$('tlOrd').value='desc';tlMostra();$('tl').scrollTop=0};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&TL.aperta){e.stopPropagation();tlApri(false)}},true);
 addEventListener('resize',()=>{if(TL.aperta)document.documentElement.style.setProperty('--tl-testa',$('tl').querySelector('.tlTesta').offsetHeight-2+'px')});
@@ -3874,6 +3877,7 @@ function glrApri(on){GLR.aperta=on;$('glr').hidden=!on;$('bGlr').setAttribute('a
   else{if(GLR.obs)GLR.obs.disconnect();if(location.hash.startsWith('#galleria'))history.replaceState(null,'',location.pathname+location.search)}}
 function glrSu(){if(GLR.ogg)glrVai(GLR.cat);else if(GLR.cat)glrVai(null);else glrApri(false)}
 $('bGlr').onclick=()=>glrApri(!GLR.aperta);
+$('bVideo').onclick=()=>vidApri();
 $('glrChiudi').onclick=()=>glrApri(false);
 document.addEventListener('keydown',e=>{if(!GLR.aperta||!$('cf').hidden)return;if(e.key==='Escape'){e.stopPropagation();e.preventDefault();glrSu()}else if(/^Arrow|^Page|^Home$|^End$| /.test(e.key))e.stopPropagation()},true);
 {const m=/^#galleria(?:\/([a-z]+))?(?:\/([^\/]+))?$/.exec(location.hash);if(m){GLR.cat=m[1]&&GLR_CAT.some(c=>c[0]===m[1])?m[1]:null;GLR.ogg=GLR.cat&&m[2]?decodeURIComponent(m[2]):null;glrApri(true)}}
@@ -4196,6 +4200,7 @@ $('panel').addEventListener('click',e=>{if(e.target.closest('#pConfronta'))cfApr
 
 /* ===== STATISTICHE: nella sezione soci (si apre scrivendo «soci» nella ricerca) ===== */
 function serApri(){conta('serate/apre','Apre le serate visuali');const w=window.open('serate.html','serate');if(!w)location.href='serate.html'} /* le serate visuali per stagione stanno in serate.html */
+function vidApri(a){conta('video/apre','Apre i video annuali');const u='video.html'+(a?'#'+a:''),w=window.open(u,'video');if(!w)location.href=u} /* i video annuali delle riprese stanno in video.html */
 function statApri(){conta('statistiche/apre','Apre le statistiche');const w=window.open('statistiche.html','statistiche');if(!w)location.href='statistiche.html'} /* le statistiche dell'archivio stanno in statistiche.html */
 
 /* ===== APRI E CHIUDI: regole uniche =====

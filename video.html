@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Un anno di cielo · video delle riprese</title>
 <meta name="claude:search" content="Video di presentazione delle foto astronomiche dell'osservatorio di Punta Falcone, uno per ogni anno di riprese: le immagini scorrono a tutto schermo in ordine di data di ripresa, con un lento zoom sui dettagli, il nome dell'oggetto, la data e gli strumenti. Una modalità permette di scegliere quali foto entrano e quale punto ingrandire. Simile a uno slideshow o a un diaporama annuale.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b0c'/%3E%3Crect x='10' y='16' width='44' height='32' rx='5' fill='none' stroke='%23f0b35e' stroke-width='4'/%3E%3Cpath d='M28 25l11 7-11 7z' fill='%23f0b35e'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icona-video-32.png">
+<link rel="apple-touch-icon" href="img/icona-video-180.png">
 <meta name="theme-color" content="#0b0b0c">
 <style>
 /* Stesso aspetto delle pagine Astro, Statistiche e Serate: fondo quasi nero, pannelli grigio scuro, oro per l'accento */
@@ -27,7 +28,7 @@ window.PF_NOCONTA=no;if(no)return;window.goatcounter={allow_frame:true};var s=do
 </head>
 <body>
 <header>
-  <h1>Un anno di cielo</h1>
+  <h1><img src="img/icona-video-180.png" alt="" width="34" height="34" style="vertical-align:-9px;border-radius:8px;margin-right:8px">Un anno di cielo</h1>
   <a class="torna" href="index.html">← Mappa del cielo</a>
 </header>
 
@@ -166,11 +167,11 @@ function apri(anno,daCapo=true){P.anno=anno;anni();const b=$('anni').querySelect
   P.lista=lista();elenco();conta('anno/'+anno,'Video '+anno);if(daCapo)copertina();else mostra(Math.min(P.i,P.lista.length-1))}
 
 function ferma(){clearTimeout(P.timer);if(P.anim){P.anim.cancel();P.anim=null}}
-function copertina(){ferma();if(AU.c&&AU.on)musicaAvvia(P.anno);branoTesto();P.fase='cart';P.i=-1;nascondiFoto();$('didas').classList.remove('vis');
+function copertina(){ferma();P.cur=null;$('avviso').classList.remove('vis');$('pos').textContent='';$('barra').style.width='0';if(AU.c&&AU.on)musicaAvvia(P.anno);branoTesto();P.fase='cart';P.i=-1;nascondiFoto();$('didas').classList.remove('vis');
   const c=$('cart');c.classList.remove('fine');$('cAnno').textContent=P.anno;const n=VIDEO.anni[P.anno].filter(dentro).length;
   const B=VIDEO_MUSICA[P.anno];$('cSub').innerHTML=`${n} ${n===1?'immagine':'immagini'} dall'osservatorio di Punta Falcone`+(B?`<small>Musica: ${esc(B.t)} · ${esc(B.a)}</small>`:'');c.classList.add('vis');P.lista.slice(0,2).forEach(carica);
   avvia(3200,()=>{c.classList.remove('vis');mostra(0)})}
-function fine(){ferma();P.fase='fine';musicaFerma(4);nascondiFoto();$('didas').classList.remove('vis');const c=$('cart');c.classList.add('vis','fine');
+function fine(){ferma();P.fase='fine';P.cur=null;$('avviso').classList.remove('vis');musicaFerma(4);nascondiFoto();$('didas').classList.remove('vis');const c=$('cart');c.classList.add('vis','fine');
   $('cAnno').textContent=P.anno;const k=ANNI.indexOf(P.anno),dopo=ANNI[k+1];
   $('cSub').innerHTML=`Associazione Astrofili Piombino`+(dopo?`<br><button id="bDopo">Guarda il ${dopo} ▶</button>`:'');
   const b=$('bDopo');b&&b.addEventListener('click',()=>{$('cart').classList.remove('vis','fine');apri(dopo)});$('barra').style.width='100%';$('pos').textContent=''}
@@ -251,7 +252,7 @@ $('bScegli').addEventListener('click',()=>scegli(!P.scegli));
 document.addEventListener('fullscreenchange',()=>{if(P.fase==='foto')mostra(P.i)});
 addEventListener('keydown',ev=>{if(ev.target.matches('input,select,textarea'))return;
   if(ev.key===' '){ev.preventDefault();pausa(!P.pausa)}else if(ev.key==='ArrowRight')$('bSucc').click();else if(ev.key==='ArrowLeft')$('bPrec').click();else if(ev.key==='f')$('bSchermo').click()});
-addEventListener('hashchange',()=>{const a=location.hash.slice(1);if(VIDEO.anni[a]&&a!==P.anno)apri(a)});
+addEventListener('hashchange',()=>{const a=vicino(location.hash.slice(1));if(a!==P.anno)apri(a)});
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(P.fase==='foto'&&!document.fullscreenElement)mostra(P.i)},300)});
 
 /* ---- musica: pianoforte a campioni (cartella piano/, come nella mappa) e note già "eseguite" in video-musica.js ---- */
@@ -296,7 +297,9 @@ addEventListener('pointerdown',primo,true);addEventListener('keydown',primo,true
 musicaTasto();window.PF_VIDEO={AU,P}; /* per le prove */
 
 $('gen').textContent=`Dati aggiornati al ${new Date(VIDEO.gen+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'})}.`;
-const h=location.hash.slice(1);apri(VIDEO.anni[h]?h:ANNI[ANNI.length-1]);
+/* un anno senza video (dalla timeline, che va per data di pubblicazione) apre quello più vicino */
+const vicino=h=>VIDEO.anni[h]?h:/^\d{4}$/.test(h)?ANNI.reduce((b,a)=>Math.abs(a-h)<Math.abs(b-h)?a:b):ANNI[ANNI.length-1];
+const h=location.hash.slice(1);apri(vicino(h));
 }
 </script>
 </body>
