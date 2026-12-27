@@ -13,7 +13,7 @@
 html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:#8fc7ff}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.96);border-bottom:1px solid var(--rule);padding:12px 16px;display:flex;align-items:center;gap:12px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:12px 16px;display:flex;align-items:center;gap:12px}
 h1{margin:0;font-size:1.25rem;font-weight:650;flex:1}
 .torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.45rem .8rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
 main{max-width:1200px;margin:0 auto;padding:16px 16px 48px}
@@ -24,7 +24,7 @@ article{background:var(--pan);border:1px solid var(--rule);border-radius:12px;ov
 article video{display:block;width:100%;background:#000}.gv{margin:0 8px 0 0}
 article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
 .tx{padding:12px 14px 14px}
-h3{margin:0;font-size:1rem;font-weight:600}
+h4{margin:0;font-size:1rem;font-weight:600}
 .dt{color:var(--muted);font-size:.85rem;margin:2px 0 12px;font-variant-numeric:tabular-nums}
 .b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#1b1206;font:600 .95rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
 .b2{background:#2a2216;color:#f3d9a8;border:1px solid #7a5422;margin:2px 0 12px}
@@ -33,6 +33,21 @@ h3{margin:0;font-size:1rem;font-weight:600}
 details{margin-top:12px;border-top:1px solid var(--rule);padding-top:4px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#8fc7ff;font-size:.92rem}
 .sch{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;max-height:60vh;overflow:auto;margin:0;font-family:inherit}
+[hidden]{display:none!important}
+html{scroll-padding-top:130px}
+.barra{position:sticky;top:0;z-index:5}.barra header{position:static}
+.ogg{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.ogg a,.sez button{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);font:500 .92rem system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}
+.ogg a[aria-current]{background:var(--acc);border-color:var(--acc);color:#1b1206}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(calc(50% - 6px),230px),1fr));gap:12px}
+.menu a{display:block;background:var(--pan);border:1px solid var(--rule);border-radius:12px;overflow:hidden;color:var(--ink);text-decoration:none}
+.menu a:hover{border-color:#7a5422}
+.menu img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.menu b{display:block;padding:10px 12px 0;font-size:1.05rem;font-weight:650}
+.menu span{display:block;padding:0 12px 12px;color:var(--muted);font-size:.85rem;line-height:1.4}
+.tit{font-size:1.4rem;margin:10px 0 12px}.tit:focus{outline:0}
+.sez{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#el h3.gt{font-size:1.1rem;font-weight:650;margin:28px 0 12px}
 </style>
 <script>
 (function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
@@ -40,7 +55,7 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 </script>
 </head>
 <body>
-<header><h1>Camera oscura</h1><a class="torna" href="index.html">← Mappa</a></header>
+<div class="barra"><header><h1>Camera oscura</h1><a class="torna" id="menu" href="#" hidden>← Tutti gli oggetti</a><a class="torna" id="mappa" href="index.html">← Mappa</a></header><nav class="ogg" id="ogg" aria-label="Oggetti" hidden></nav></div>
 <main>
 <p class="int" id="int">Carico le foto…</p>
 <p id="tutte" hidden><a class="b" href="https://github.com/jacklions05/cielo-punta-falcone/archive/refs/heads/foto.zip">Scarica tutto in uno zip</a></p>
@@ -66,18 +81,44 @@ function testo(f){
 function carta(f,nome){
   const a=el('article'),l=el('a');l.href=BASE+f.file;l.target='_blank';l.rel='noopener';
   const i=el('img');i.loading='lazy';i.alt=nome+': '+f.titolo;i.src=BASE+f.anteprima;l.append(i);
-  const x=el('div','tx');x.append(el('h3','',f.titolo),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
+  const x=el('div','tx');x.append(el('h4','',f.titolo),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
   if(f.video){const g=el('button','b b2 gv','Guarda il video');g.type='button';b.textContent='Scarica il video';
     g.onclick=async()=>{g.disabled=true;g.textContent='Carico…';try{const r=await fetch(BASE+f.file);if(!r.ok)throw 0;const v=el('video');v.controls=v.playsInline=v.muted=v.loop=v.autoplay=true;
       v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));l.replaceWith(v);g.remove()}catch(e){g.textContent='Non riuscito, riprova';g.disabled=false}};x.insertBefore(g,b)}
   if(f.scheda)x.append(testo({file:f.scheda,titolo:'Scheda per il sito'}));
   a.append(l,x);return a}
+/* Menu per oggetto. Tipo dell'oggetto: campo «tipo» in elenco.json, altrimenti questa tabella, altrimenti «Galassie».
+   Sezione della foto: campo «gruppo», altrimenti si ricava dal nome del file. Indirizzo diretto: oscura.html#GIOVE */
+const TIPI={GIOVE:'Pianeti e Luna',LUNA:'Pianeti e Luna',MARTE:'Pianeti e Luna',SATURNO:'Pianeti e Luna',M1:'Nebulose',M27:'Nebulose',M42:'Nebulose',NGC2359:'Nebulose',NGC6888:'Nebulose',NGC2170:'Nebulose'};
+const ORD=['Pianeti e Luna','Galassie','Nebulose'],SEZ=['Foto','Più o meno stelle','Versioni precedenti','Video','Mappe e mosaici','Dettagli'];
+const tipo=g=>g.tipo||TIPI[g.id]||'Galassie';
+const gruppo=f=>{const n=f.file.split('/').pop();return f.gruppo||(f.video?'Video':/_dettagli|ingrandit/i.test(n)?'Dettagli':/mappa|mosaico|scheda/i.test(n)?'Mappe e mosaici':/_poche_stelle|_stelle_medie|_tante_stelle/i.test(n)?'Più o meno stelle':/_v\d+\.jpg$/i.test(n)?'Versioni precedenti':'Foto')};
+const ordina=(v,o)=>[...new Set(v)].sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99));
+const corto=g=>g.nome.split(/,| e il /)[0],conta=g=>{const v=g.foto.filter(f=>f.video).length,n=g.foto.length-v;return n+(n===1?' immagine':' immagini')+(v?' · '+v+' video':'')};
+function avvia(G){
+  const $=i=>document.getElementById(i),E=$('el'),N=$('ogg'),tipi=ordina(G.map(tipo),ORD);let prima=true;
+  for(const t of tipi)for(const g of G.filter(g=>tipo(g)===t)){const a=el('a','',corto(g));a.href='#'+g.id;a.dataset.id=g.id;N.append(a)}
+  function mostra(){
+    const h=location.hash.slice(1).toUpperCase(),g=G.find(g=>g.id.toUpperCase()===h);E.replaceChildren();
+    N.hidden=$('menu').hidden=!g;$('mappa').hidden=$('int').hidden=$('tutte').hidden=!!g;
+    document.title=(g?corto(g)+' · ':'')+'Camera oscura · foto da scaricare';
+    if(g)oggetto(g);else for(const t of tipi){const m=el('div','menu');E.append(el('h2','',t),m);
+      for(const g of G.filter(g=>tipo(g)===t)){const a=el('a'),i=el('img'),f=g.foto.find(f=>gruppo(f)==='Foto')||g.foto[0];a.href='#'+g.id;i.alt='';i.loading='lazy';if(f)i.src=BASE+f.anteprima;
+        const c=corto(g),x=g.nome.slice(c.length).trim().replace(/^(, |e )/,'');a.append(i,el('b','',c),el('span','',(x?x[0].toUpperCase()+x.slice(1)+' · ':'')+conta(g)));m.append(a)}}
+    scrollTo(0,0);if(g&&!prima)E.querySelector('.tit').focus({preventScroll:true});prima=false}
+  function oggetto(g){
+    for(const a of N.children){if(a.dataset.id===g.id){a.setAttribute('aria-current','page');N.scrollLeft=a.offsetLeft-N.offsetLeft-16}else a.removeAttribute('aria-current')}
+    const T=el('h2','tit',g.nome),S=el('div','sez'),q=ordina(g.foto.map(gruppo),SEZ);T.tabIndex=-1;E.append(T);if(q.length>1)E.append(S);
+    if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}
+    for(const k of q){const v=g.foto.filter(f=>gruppo(f)===k),H=el('h3','gt',k),r=el('div','gr'),b=el('button','',k+' ('+v.length+')');b.type='button';b.onclick=()=>H.scrollIntoView();S.append(b);
+      for(const f of v)r.append(carta(f,g.nome));E.append(H,r)}}
+  addEventListener('hashchange',mostra);mostra()}
 fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);
-  document.getElementById('int').textContent=n+' file alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Tocca una foto per aprirla intera; i testi si leggono qui o si scaricano.';
+  document.getElementById('int').textContent=n+' file alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Scegli un oggetto per vedere e scaricare le sue foto.';
   document.getElementById('tutte').hidden=false;
-  for(const g of G){const r=el('div','gr');for(const f of g.foto)r.append(carta(f,g.nome));const E=document.getElementById('el');E.append(el('h2','',g.nome));if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}E.append(r)}
+  avvia(G);
 }).catch(()=>{const p=document.getElementById('int');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Camera oscura');a.href='https://jacklions05.github.io/cielo-punta-falcone/oscura.html';a.target='_blank';a.rel='noopener';p.append(a)});
 </script>
 </body>
