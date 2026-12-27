@@ -21,6 +21,7 @@ main{max-width:1200px;margin:0 auto;padding:16px 16px 48px}
 h2{font-size:1.15rem;font-weight:650;margin:30px 0 12px}
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px;align-items:start}
 article{background:var(--pan);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+article video{display:block;width:100%;background:#000}.gv{margin:0 8px 0 0}
 article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
 .tx{padding:12px 14px 14px}
 h3{margin:0;font-size:1rem;font-weight:600}
@@ -67,11 +68,14 @@ function carta(f,nome){
   const i=el('img');i.loading='lazy';i.alt=nome+': '+f.titolo;i.src=BASE+f.anteprima;l.append(i);
   const x=el('div','tx');x.append(el('h3','',f.titolo),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
+  if(f.video){const g=el('button','b b2 gv','Guarda il video');g.type='button';b.textContent='Scarica il video';
+    g.onclick=async()=>{g.disabled=true;g.textContent='Carico…';try{const r=await fetch(BASE+f.file);if(!r.ok)throw 0;const v=el('video');v.controls=v.playsInline=v.muted=v.loop=v.autoplay=true;
+      v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));l.replaceWith(v);g.remove()}catch(e){g.textContent='Non riuscito, riprova';g.disabled=false}};x.insertBefore(g,b)}
   if(f.scheda)x.append(testo({file:f.scheda,titolo:'Scheda per il sito'}));
   a.append(l,x);return a}
 fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);
-  document.getElementById('int').textContent=n+' JPEG alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Tocca una foto per aprirla intera; i testi si leggono qui o si scaricano.';
+  document.getElementById('int').textContent=n+' file alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Tocca una foto per aprirla intera; i testi si leggono qui o si scaricano.';
   document.getElementById('tutte').hidden=false;
   for(const g of G){const r=el('div','gr');for(const f of g.foto)r.append(carta(f,g.nome));const E=document.getElementById('el');E.append(el('h2','',g.nome));if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}E.append(r)}
 }).catch(()=>{const p=document.getElementById('int');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Camera oscura');a.href='https://jacklions05.github.io/cielo-punta-falcone/oscura.html';a.target='_blank';a.rel='noopener';p.append(a)});
