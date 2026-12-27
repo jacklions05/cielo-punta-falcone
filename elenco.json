@@ -403,7 +403,8 @@
     "titolo": "Versione 7, colori rifatti · 7 h 15",
     "w": 4440,
     "h": 3710,
-    "byte": 1879720
+    "byte": 1879720,
+    "gruppo": "Foto"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7_delicata.jpg",
@@ -411,7 +412,8 @@
     "titolo": "Versione 7, più delicata · 7 h 15",
     "w": 4440,
     "h": 3710,
-    "byte": 1855936
+    "byte": 1855936,
+    "gruppo": "Foto"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v6.jpg",
@@ -419,7 +421,8 @@
     "titolo": "Versione 6 · 7 h 15",
     "w": 4440,
     "h": 3710,
-    "byte": 1911894
+    "byte": 1911894,
+    "gruppo": "Foto"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
@@ -712,7 +715,7 @@
  },
  {
   "id": "NGC5982",
-  "nome": "Tripletto del Drago (NGC 5981, 5982 e 5985)",
+  "nome": "Tripletto del Drago, NGC 5981, 5982 e 5985",
   "foto": [
    {
     "file": "NGC5982/TriplettoDrago_8h54_GSO_v3a_naturale.jpg",
