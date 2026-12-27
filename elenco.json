@@ -508,6 +508,12 @@
     "byte": 2832050,
     "gruppo": "Versioni J"
    }
+  ],
+  "testi": [
+   {
+    "file": "M101/M101_testo.txt",
+    "titolo": "Testo su M101"
+   }
   ]
  },
  {
@@ -613,6 +619,20 @@
     "h": 3309,
     "byte": 1363482,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "IC342/IC342_dettagli.jpg",
+    "anteprima": "anteprime/IC342_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 906,
+    "byte": 293712
+   }
+  ],
+  "testi": [
+   {
+    "file": "IC342/IC342_testo.txt",
+    "titolo": "Testo su IC 342"
    }
   ]
  },
@@ -681,6 +701,12 @@
     "h": 2070,
     "byte": 1549915,
     "gruppo": "Versioni J"
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC891/NGC891_testo.txt",
+    "titolo": "Testo su NGC 891"
    }
   ]
  },
@@ -793,6 +819,20 @@
     "h": 3230,
     "byte": 954367,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC3718/NGC3718_dettagli.jpg",
+    "anteprima": "anteprime/NGC3718_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 1716,
+    "byte": 149555
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC3718/NGC3718_testo.txt",
+    "titolo": "Testo su NGC 3718"
    }
   ]
  },
@@ -840,6 +880,14 @@
     "h": 2398,
     "byte": 1360049,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M1/M1_dettagli.jpg",
+    "anteprima": "anteprime/M1_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 906,
+    "byte": 132571
    }
   ],
   "tipo": "Nebulose",
@@ -937,6 +985,14 @@
     "h": 3096,
     "byte": 3226082,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M27/M27_dettagli.jpg",
+    "anteprima": "anteprime/M27_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 1716,
+    "byte": 389374
    }
   ],
   "tipo": "Nebulose",
@@ -991,6 +1047,14 @@
     "h": 2584,
     "byte": 788113,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_dettagli.jpg",
+    "anteprima": "anteprime/TriplettoDrago_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 906,
+    "byte": 137364
    }
   ],
   "testi": [
@@ -1061,6 +1125,14 @@
     "h": 3693,
     "byte": 5024034,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "ABELL1656/Abell1656_dettagli.jpg",
+    "anteprima": "anteprime/Abell1656_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 3336,
+    "byte": 742149
    }
   ],
   "tipo": "Galassie",
@@ -1310,6 +1382,12 @@
     "byte": 1905390,
     "gruppo": "Versioni J"
    }
+  ],
+  "testi": [
+   {
+    "file": "M3/M3_testo.txt",
+    "titolo": "Testo su M3"
+   }
   ]
  },
  {
@@ -1334,6 +1412,12 @@
     "h": 3205,
     "byte": 2246818,
     "gruppo": "Versioni J"
+   }
+  ],
+  "testi": [
+   {
+    "file": "M13/M13_testo.txt",
+    "titolo": "Testo su M13"
    }
   ]
  },
@@ -1360,6 +1444,12 @@
     "byte": 1646340,
     "gruppo": "Versioni J"
    }
+  ],
+  "testi": [
+   {
+    "file": "M53/M53_testo.txt",
+    "titolo": "Testo su M53"
+   }
   ]
  },
  {
@@ -1375,6 +1465,12 @@
     "h": 2957,
     "byte": 2389339,
     "gruppo": "Versioni J"
+   }
+  ],
+  "testi": [
+   {
+    "file": "M65/M65_testo.txt",
+    "titolo": "Testo su M65 e M66"
    }
   ]
  },
@@ -1508,6 +1604,20 @@
     "h": 3257,
     "byte": 3631928,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC7331/NGC7331_dettagli.jpg",
+    "anteprima": "anteprime/NGC7331_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 648628
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC7331/NGC7331_testo.txt",
+    "titolo": "Testo su NGC 7331 e il Quintetto"
    }
   ]
  },
@@ -1604,6 +1714,12 @@
     "byte": 3412313,
     "gruppo": "Versioni J"
    }
+  ],
+  "testi": [
+   {
+    "file": "M51/M51_testo.txt",
+    "titolo": "Testo su M51"
+   }
   ]
  },
  {
@@ -1619,6 +1735,20 @@
     "h": 2864,
     "byte": 1475598,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M42/M42_dettagli.jpg",
+    "anteprima": "anteprime/M42_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 469156
+   }
+  ],
+  "testi": [
+   {
+    "file": "M42/M42_testo.txt",
+    "titolo": "Testo su M42"
    }
   ]
  }

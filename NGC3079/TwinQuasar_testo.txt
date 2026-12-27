@@ -1,23 +1,34 @@
 IL TWIN QUASAR (QSO 0957+561)
 
 COS'È
-In basso a destra nella foto di NGC 3079 ci sono due puntini vicinissimi, separati da circa 6 secondi d'arco. Sembrano due stelle, ma sono due immagini dello stesso quasar: il nucleo molto luminoso di una galassia lontana, alimentato da un buco nero gigante.
+In basso a destra nella foto di NGC 3079 ci sono due puntini vicinissimi, separati da circa 6 secondi d'arco. Sembrano due stelle, ma sono due immagini dello stesso quasar: il nucleo molto luminoso di una galassia lontana, alimentato da un buco nero gigante. Si trova nell'Orsa Maggiore.
 
-QUANTO È LONTANO
-La sua luce ha viaggiato per circa 9 miliardi di anni (redshift 1,41): è partita prima che nascessero il Sole e la Terra. NGC 3079, nella stessa foto, è a circa 50 milioni di anni luce. I due oggetti sono vicini solo in prospettiva: nel nostro campo li separano circa 14 primi d'arco.
+QUANTO È LONTANO: PERCHÉ LE FONTI NON SONO D'ACCORDO
+L'ESA e la NASA scrivono "14 miliardi di anni luce", Wikipedia 8,7. Le due distanze rispondono a domande diverse, perché l'Universo si espande mentre la luce viaggia.
+- Il dato misurato è uno solo, il redshift: z = 1,41.
+- La luce ha viaggiato per circa 9 miliardi di anni. È partita prima che nascessero il Sole e la Terra.
+- Nel frattempo lo spazio si è allargato: oggi il quasar si trova a circa 14 miliardi di anni luce.
+Con i parametri cosmologici della missione Planck (2018) il calcolo dà 9,3 miliardi di anni di viaggio e 14,1 miliardi di anni luce di distanza attuale. Il valore di 8,7 viene da parametri un po' diversi.
+Vale anche per la galassia che fa da lente (z = 0,355): 4,0 miliardi di anni di viaggio e 4,7 miliardi di anni luce oggi. Le fonti scrivono 3,7 o 4.
+
+QUANTO DISTA DA NGC 3079 NEL CIELO
+Anche qui si leggono due valori, 10 e 14 primi d'arco. Dalle coordinate dei due oggetti si ottengono 14,1 primi d'arco: quello giusto è 14. I due oggetti sono vicini solo in prospettiva, perché NGC 3079 è a circa 50 milioni di anni luce.
 
 PERCHÉ LO VEDIAMO DOPPIO
-Tra noi e il quasar, a circa 3,7 miliardi di anni luce, c'è una galassia massiccia. La sua gravità piega la luce, che ci arriva lungo due strade diverse: per questo vediamo due immagini. È una lente gravitazionale, un effetto previsto dalla relatività generale.
-Le due strade non sono lunghe uguali. Se il quasar cambia luminosità, una delle due immagini lo mostra circa 14 mesi prima dell'altra (417 giorni).
+Tra noi e il quasar c'è una galassia ellittica gigante, YGKOW G1, dentro un ammasso di galassie. La sua gravità piega la luce, che ci arriva lungo due strade diverse: per questo vediamo due immagini. È una lente gravitazionale, un effetto della relatività generale.
+Le due strade non sono lunghe uguali. Se il quasar cambia luminosità, una delle due immagini lo mostra circa 14 mesi prima dell'altra (417 giorni). Da questo ritardo si può ricavare la velocità con cui l'Universo si espande.
 
 LA SCOPERTA
-Lo trovarono nel 1979 Dennis Walsh, Robert Carswell e Ray Weymann con il telescopio da 2,1 metri di Kitt Peak. Fu la prima lente gravitazionale mai identificata.
+L'idea che una massa potesse fare da lente era già nota nel 1936, ma nessuno ne aveva mai vista una. Nel 1979 Dennis Walsh, Robert Carswell e Ray Weymann, con il telescopio da 2,1 metri di Kitt Peak, trovarono i due quasar gemelli. Fu la prima lente gravitazionale mai identificata.
 
 LE IMMAGINI
 NGC3079_TwinQuasar_scheda_con_zoom.jpg: tutta la foto, con i nomi e il riquadro ingrandito.
 NGC3079_TwinQuasar_ingrandito.jpg: solo il quasar, con la scala in secondi d'arco. L'ingrandimento non aggiunge dettagli.
 
 FONTI
+ESA, con la foto di Hubble: https://www.esa.int/ESA_Multimedia/Images/2014/01/Seeing_double
+ESA/Hubble, scheda dell'immagine: https://esahubble.org/images/potw1403a/
+NASA: https://science.nasa.gov/missions/hubble/hubbles-double-take/
 https://en.wikipedia.org/wiki/Twin_Quasar
 https://it.wikipedia.org/wiki/Doppio_Quasar
 https://www.astronomy.com/science/ngc-3079-and-q0957561/
