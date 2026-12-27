@@ -72,6 +72,80 @@
     "w": 4380,
     "h": 3090,
     "byte": 4655161
+   },
+   {
+    "file": "M33/M33_mosaico_nebulose.jpg",
+    "anteprima": "anteprime/M33_mosaico_nebulose.jpg",
+    "titolo": "Mosaico delle nebulose",
+    "w": 2990,
+    "h": 2812,
+    "byte": 1636568
+   },
+   {
+    "file": "M33/M33_mosaico_stelle.jpg",
+    "anteprima": "anteprime/M33_mosaico_stelle.jpg",
+    "titolo": "Mosaico delle stelle",
+    "w": 2248,
+    "h": 1958,
+    "byte": 607027
+   },
+   {
+    "file": "M33/M33_dettagli_foto0.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto0.jpg",
+    "titolo": "Dettagli: GSO, campo più ampio",
+    "w": 2248,
+    "h": 1958,
+    "byte": 876953
+   },
+   {
+    "file": "M33/M33_dettagli_foto1.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto1.jpg",
+    "titolo": "Dettagli: TDIG in luce visibile",
+    "w": 2248,
+    "h": 1958,
+    "byte": 611422
+   },
+   {
+    "file": "M33/M33_dettagli_foto2.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto2.jpg",
+    "titolo": "Dettagli: TDIG con Hα",
+    "w": 1866,
+    "h": 2318,
+    "byte": 832741
+   },
+   {
+    "file": "M33/M33_dettagli_foto3.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto3.jpg",
+    "titolo": "Dettagli: GSO con Hα del TDIG",
+    "w": 2066,
+    "h": 1384,
+    "byte": 424072
+   },
+   {
+    "file": "M33/M33_dettagli_foto4.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto4.jpg",
+    "titolo": "Dettagli: due telescopi uniti",
+    "w": 2066,
+    "h": 1384,
+    "byte": 475337
+   },
+   {
+    "file": "M33/M33_dettagli_foto5.jpg",
+    "anteprima": "anteprime/M33_dettagli_foto5.jpg",
+    "titolo": "Dettagli: solo Hα",
+    "w": 1866,
+    "h": 2318,
+    "byte": 408094
+   }
+  ],
+  "testi": [
+   {
+    "file": "M33/M33_testo_generale.txt",
+    "titolo": "Testo generale su M33"
+   },
+   {
+    "file": "M33/M33_cosa_contengono_le_immagini.txt",
+    "titolo": "Cosa contengono le mappe e i mosaici"
    }
   ]
  },
@@ -95,6 +169,14 @@
     "w": 3824,
     "h": 3632,
     "byte": 2427633
+   },
+   {
+    "file": "M101/M101_dettagli.jpg",
+    "anteprima": "anteprime/M101_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2016,
+    "h": 1760,
+    "byte": 689180
    }
   ]
  },

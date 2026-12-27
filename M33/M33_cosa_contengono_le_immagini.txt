@@ -1,0 +1,32 @@
+COSA C'È NELLE IMMAGINI DI QUESTA CARTELLA
+
+M33_mappa_con_nomi.jpg
+La galassia con i nomi di nebulose, associazioni e stelle notevoli.
+
+M33_mosaico_stelle.jpg (sei stelle, ognuna al centro del mirino)
+- Stella di Romano: variabile blu luminosa pubblicata nel 1978 dall'italiano Giuliano Romano.
+- Variabile B, Variabile C, Variabile 83: altre tre variabili blu luminose, stelle enormi e instabili.
+- B324: ipergigante che sembra superare il limite di luminosità delle stelle stabili.
+- M33 X-7: stella da circa 70 masse solari in orbita con un buco nero da quasi 16. Il buco nero non si vede.
+
+M33_mosaico_nebulose.jpg (dodici riquadri)
+- NGC 604: la nebulosa più grande, circa 1.300 anni luce.
+- NGC 595: la seconda per luminosità, con un lungo filamento.
+- NGC 592 e NGC 588: scoperte da d'Arrest nella stessa notte del 1861.
+- IC 131: bolle e gusci di idrogeno.
+- IC 142 e IC 135: regioni di idrogeno nei bracci.
+- IC 143, IC 136, IC 137, IC 139 e IC 140: associazioni di stelle giovani.
+- Nucleo: compatto, senza un buco nero gigante.
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+NASA, NGC 604 con Hubble: https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/
+NASA, NGC 604 con Webb: https://science.nasa.gov/missions/webb/peering-into-the-tendrils-of-ngc-604-with-nasas-webb/
+Gebhardt e altri 2001, limite sul buco nero centrale: https://arxiv.org/abs/astro-ph/0107135
+Merritt e altri 2001, limite sul buco nero centrale: https://arxiv.org/abs/astro-ph/0107359
+Orosz e altri 2007, M33 X-7: https://arxiv.org/abs/0710.3165
+Maryeva e altri 2019, Stella di Romano: https://mdpi.com/2075-4434/7/3/79
+Clark e altri 2012, variabili blu luminose e B324: https://arxiv.org/abs/1202.4409
+Hodge e altri 1999, regioni HII di M33: https://iopscience.iop.org/article/10.1086/316374
+Drissen e altri 2008, NGC 595, 592 e 588: https://arxiv.org/abs/0806.2655
+NGC/IC Project, NGC 595: https://ngcicproject.observers.org/NGC/NGC_05xx/NGC_0595.htm

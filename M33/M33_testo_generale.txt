@@ -1,0 +1,45 @@
+M33, LA GALASSIA DEL TRIANGOLO
+Testo generale per la pagina del sito
+
+COS'È
+M33 è una galassia a spirale nella costellazione del Triangolo, a circa 2,7 milioni di anni luce da noi (a seconda del metodo usato le stime vanno da 2,7 a 3). È la terza galassia del Gruppo Locale per dimensioni, dopo Andromeda e la Via Lattea. È larga circa 60.000 anni luce e contiene tra 30 e 40 miliardi di stelle: la Via Lattea, per confronto, ne ha almeno cento miliardi.
+
+In cielo occupa un'area più larga di due Lune piene affiancate. La sua magnitudine è 5,7, sulla carta alla portata dell'occhio nudo, ma la luce è così sparsa che serve un cielo davvero buio. Per chi riesce a vederla è uno degli oggetti più lontani osservabili senza strumenti. Con un binocolo è molto più facile.
+
+LA STORIA
+Il primo a notarla fu probabilmente un italiano: Giovanni Battista Hodierna, sacerdote e astronomo alla corte dei duchi di Palma di Montechiaro, in Sicilia. In un suo libro del 1654 c'è un accenno che sembra riferirsi proprio a M33. Le sue osservazioni restarono quasi sconosciute. Charles Messier la ritrovò da solo nel 1764 e la mise al numero 33 del suo catalogo. Nel 1784 William Herschel la osservò di nuovo e catalogò a parte la sua nebulosa più brillante, oggi NGC 604. Fu quindi una delle prime nebulose mai viste in un'altra galassia, anche se allora nessuno poteva saperlo.
+
+A metà Ottocento Lord Rosse, con il suo grande telescopio in Irlanda, ne distinse la forma a spirale. Nel 1926 Edwin Hubble pubblicò uno studio dedicato a M33: vi trovò stelle variabili Cefeidi, che permettono di misurare le distanze, e mostrò che era un sistema di stelle lontano, fuori dalla Via Lattea.
+
+CURIOSITA'
+- Nel centro non c'è un buco nero gigante. Quasi tutte le grandi galassie ne hanno uno; in M33 le misure del telescopio Hubble, nel 2001, hanno dato un limite massimo di 1.500 - 3.000 masse solari. Quello della Via Lattea ne pesa circa 4 milioni.
+- Hubble l'ha fotografata a pezzi: 54 inquadrature unite in un mosaico che distingue circa 25 milioni di stelle.
+- Ha più di duemila regioni di idrogeno catalogate.
+
+LE NEBULOSE NELLE NOSTRE FOTO
+NGC 604. Circa 1.300 anni luce di diametro, più di 200 stelle calde e massicce, alcune oltre 100 volte il Sole. Ha circa 3 milioni e mezzo di anni: è giovanissima. Tra le galassie vicine, solo la Nebulosa Tarantola nella Grande Nube di Magellano ha più stelle giovani. Le cavità che si vedono sono scavate dai venti stellari.
+NGC 595. La seconda per luminosità, scoperta da Heinrich d'Arrest nel 1864. Nelle nostre immagini si distingue un lungo filamento.
+NGC 592 e NGC 588. Scoperte da d'Arrest nella stessa notte, il 2 ottobre 1861. Sono da 3 a 10 volte meno luminose delle prime due.
+IC 132 e IC 133. Sono nella parte nord della galassia: si vedono solo nella foto del GSO a campo intero (foto 0).
+IC 131. Nelle nostre foto in Ha si presenta come un gruppo di bolle e gusci.
+
+LE STELLE NELLE NOSTRE FOTO
+Stella di Romano (GR 290). Porta il nome di Giuliano Romano, che la studiò dall'osservatorio di Asiago e la pubblicò nel 1978. È una variabile blu luminosa: una stella enorme e instabile, che cambia luminosità e temperatura mentre perde gas. Al massimo brilla come un milione di Soli. Gli studi più recenti la considerano in passaggio verso una fase successiva, vicina alle stelle di Wolf-Rayet, che di solito precede l'esplosione in supernova. È visibile nelle foto 1 e 2.
+Variabile B, Variabile C, Variabile 83. Sono altre tre variabili blu luminose. Stelle così sono rarissime: se ne conoscono poche in ogni galassia.
+B324. Un'ipergigante: sembra superare il limite di luminosità oltre il quale una stella non dovrebbe restare stabile.
+M33 X-7. Nella foto si vede una stella da circa 70 masse solari. Le gira attorno, ogni 3 giorni e mezzo, un buco nero da quasi 16 masse solari, che non si vede ma emette raggi X quando ne risucchia il gas. È stato il primo buco nero scoperto in un sistema a eclisse.
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+NASA, NGC 604 con Hubble: https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/
+NASA, NGC 604 con Webb: https://science.nasa.gov/missions/webb/peering-into-the-tendrils-of-ngc-604-with-nasas-webb/
+Wikipedia, Triangulum Galaxy: https://en.wikipedia.org/wiki/Triangulum_Galaxy
+Linda Hall Library, Hodierna: https://www.lindahall.org/about/news/scientist-of-the-day/giovanni-battista-hodierna/
+Gebhardt e altri 2001, buco nero: https://arxiv.org/abs/astro-ph/0107135
+Merritt e altri 2001, buco nero: https://arxiv.org/abs/astro-ph/0107359
+Orosz e altri 2007, M33 X-7: https://arxiv.org/abs/0710.3165
+Maryeva e altri 2019, Stella di Romano: https://mdpi.com/2075-4434/7/3/79
+Clark e altri 2012, variabili blu e B324: https://arxiv.org/abs/1202.4409
+Hodge e altri 1999, regioni HII: https://iopscience.iop.org/article/10.1086/316374
+Drissen e altri 2008, NGC 595, 592 e 588: https://arxiv.org/abs/0806.2655
+NGC/IC Project, NGC 595: https://ngcicproject.observers.org/NGC/NGC_05xx/NGC_0595.htm
