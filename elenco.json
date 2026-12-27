@@ -846,7 +846,8 @@
     "titolo": "GSO, 22 pose, cielo pulito",
     "w": 2587,
     "h": 2318,
-    "byte": 1936034
+    "byte": 1936034,
+    "chi": "J+C"
    },
    {
     "file": "M1/M1_1h45_GSO_v2a_naturale.jpg",
@@ -1742,7 +1743,8 @@
     "titolo": "Dettagli",
     "w": 2772,
     "h": 1716,
-    "byte": 469156
+    "byte": 469156,
+    "chi": "J+C"
    }
   ],
   "testi": [
