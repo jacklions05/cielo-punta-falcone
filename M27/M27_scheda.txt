@@ -1,0 +1,25 @@
+M27 - Nebulosa Manubrio (NGC 6853)
+Nebulosa planetaria nella costellazione della Volpetta
+
+FILE: M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO.jpg
+
+DATI DI RIPRESA
+Telescopio: GSO 200 mm f/8
+Camera: ZWO ASI2600MC Pro (a colori)
+Pose: 173 x 180 s, totale 8 h 39 min
+Periodo: agosto 2023 e maggio - settembre 2026
+Elaborazione: Siril, SetiAstroSuitePro. Colore calibrato su stelle del catalogo Gaia DR3.
+Orientamento: Nord in alto, Est a sinistra.
+Fondo cielo: gradienti, macchie residue e aloni delle stelle sono stati rimossi e il cielo lontano dalla nebulosa e' stato reso uniforme.
+
+DESCRIZIONE BREVE
+E' la prima nebulosa planetaria mai scoperta: la trovo' Charles Messier nel 1764. Dista circa 1200-1360 anni luce e si vede gia' con un binocolo.
+
+DESCRIZIONE DETTAGLIATA
+Il nome "planetaria" viene dall'aspetto tondeggiante nei piccoli telescopi: con i pianeti non c'entra. E' il gas espulso da una stella simile al Sole arrivata alla fine della sua vita.
+Nella foto l'azzurro viene soprattutto dall'ossigeno ionizzato, il rosso soprattutto dall'idrogeno. Attorno al corpo luminoso si vedono i due lobi piu' deboli e un alone esterno tenue, gas espulso in fasi precedenti.
+
+FONTI
+https://www.nasa.gov/feature/goddard/2017/messier-27-the-dumbbell-nebula
+https://eso.org/public/images/eso9846b/
+https://en.wikipedia.org/wiki/Dumbbell_Nebula

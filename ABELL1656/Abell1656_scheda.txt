@@ -1,0 +1,12 @@
+Abell 1656, ammasso di galassie della Chioma
+
+DATI DI RIPRESA
+Telescopio: GSO 200 mm f/8
+Camera: ZWO ASI2600MC Pro (a colori)
+Pose: 309 x 180 s, totale 15 h 27 min
+Osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+Orientamento: Nord in alto, Est a sinistra. NGC 4889 a sinistra, NGC 4874 a destra.
+
+VERSIONI
+Versione 2: il chiarore tra le due galassie giganti è alzato un poco e smussato. La forma larga è reale, i dettagli fini dentro il velo no.
+Foto annotata: nomi NGC e IC dal catalogo OpenNGC.

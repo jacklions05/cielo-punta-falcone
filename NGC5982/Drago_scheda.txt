@@ -1,0 +1,12 @@
+Tripletto del Drago: NGC 5985 (spirale), NGC 5982 (ellittica), NGC 5981 (vista di taglio)
+
+DATI DI RIPRESA
+Telescopio: GSO 200 mm f/8
+Camera: ZWO ASI2600MC Pro (a colori)
+Pose: 178 x 180 s, totale 8 h 54 min
+Osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+VERSIONI
+Versione 2: Nord in alto, Est a sinistra. Da sinistra NGC 5985, 5982, 5981. Bracci e colore più marcati.
+Versione 1: Est in alto, Nord a destra.
+Colore bilanciato sulla stella media del campo.

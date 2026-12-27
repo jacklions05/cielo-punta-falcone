@@ -1,0 +1,25 @@
+IC 10 - Galassia irregolare con intensa formazione stellare
+Costellazione: Cassiopea
+
+FILE: IC10_2026_LRGBHa_5h28_ZEUS455_TDIG.jpg
+
+DATI DI RIPRESA
+Telescopio: TDIG, Ritchey-Chretien 360 mm f/8
+Camera: Player One Zeus 455M Pro, filtri Antlia
+Luminanza 35 x 180 s; Rosso, Verde, Blu 12 x 180 s ciascuno; H-alfa 23 x 300 s
+Totale: 5 h 28 min
+Data: 26-27 dicembre 2026
+Elaborazione: Siril, SetiAstroSuitePro. Colore calibrato su stelle del catalogo Gaia DR3.
+Orientamento: Nord in alto, Est a sinistra.
+Nota: l'arrossamento dovuto alla polvere della Via Lattea e' stato corretto solo in parte. Il cielo lontano dalla galassia e' stato reso uniforme e le stelle piu' deboli del campo sono state attenuate.
+
+DESCRIZIONE BREVE
+Piccola galassia del Gruppo Locale, a circa 2,3-2,5 milioni di anni luce. E' la galassia "starburst" piu' vicina: per la sua taglia forma stelle a un ritmo molto alto.
+
+DESCRIZIONE DETTAGLIATA
+La scopri' Lewis Swift nel 1887. Si osserva attraverso le polveri della Via Lattea, che ne attenuano la luce e la arrossano. Le macchie rosa sono nubi di idrogeno illuminate da stelle giovani, riprese con il filtro H-alfa. Vicino alla zona piu' brillante si vede una banda scura di polvere.
+
+FONTI
+https://science.nasa.gov/image-article/apod-2009-october-9-starburst-galaxy-ic-10/
+https://en.wikipedia.org/wiki/IC_10
+https://www.scientificamerican.com/article/the-galaxy-collision-next-door/

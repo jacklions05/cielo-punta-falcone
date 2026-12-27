@@ -192,6 +192,114 @@
     "w": 1866,
     "h": 2318,
     "byte": 408094
+   },
+   {
+    "file": "M33/M33_FINALE_1_poche_stelle_con_verde.jpg",
+    "anteprima": "anteprime/M33_FINALE_1_poche_stelle_con_verde.jpg",
+    "titolo": "GSO, poche stelle, verde non tolto",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6697736,
+    "gruppo": "Più o meno stelle"
+   },
+   {
+    "file": "M33/M33_FINALE_2_medie_stelle_con_verde.jpg",
+    "anteprima": "anteprime/M33_FINALE_2_medie_stelle_con_verde.jpg",
+    "titolo": "GSO, stelle medie, verde non tolto",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6923167,
+    "gruppo": "Più o meno stelle"
+   },
+   {
+    "file": "M33/M33_FINALE_3_tante_stelle_con_verde.jpg",
+    "anteprima": "anteprime/M33_FINALE_3_tante_stelle_con_verde.jpg",
+    "titolo": "GSO, tante stelle, verde non tolto",
+    "w": 6049,
+    "h": 3860,
+    "byte": 7430576,
+    "gruppo": "Più o meno stelle"
+   },
+   {
+    "file": "M33/M33_confronto_6_versioni.jpg",
+    "anteprima": "anteprime/M33_confronto_6_versioni.jpg",
+    "titolo": "Confronto: poche, medie e tante stelle, con e senza verde",
+    "w": 3000,
+    "h": 1364,
+    "byte": 1040961,
+    "gruppo": "Più o meno stelle"
+   },
+   {
+    "file": "M33/M33_FINALE_5_bracci_contrasto_forte.jpg",
+    "anteprima": "anteprime/M33_FINALE_5_bracci_contrasto_forte.jpg",
+    "titolo": "GSO, bracci con contrasto forte · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6150073,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_B_TDIG_LRGB_Ha.jpg",
+    "anteprima": "anteprime/M33_prova_B_TDIG_LRGB_Ha.jpg",
+    "titolo": "Prima prova: TDIG con Hα",
+    "w": 4380,
+    "h": 3090,
+    "byte": 5046217,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_B2_TDIG_LRGB_Ha_forte.jpg",
+    "anteprima": "anteprime/M33_prova_B2_TDIG_LRGB_Ha_forte.jpg",
+    "titolo": "Prima prova: TDIG con Hα forte",
+    "w": 4380,
+    "h": 3090,
+    "byte": 4994835,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_C_GSO_con_Ha.jpg",
+    "anteprima": "anteprime/M33_prova_C_GSO_con_Ha.jpg",
+    "titolo": "Prima prova: GSO con Hα",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3641224,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_C2_GSO_con_Ha_forte.jpg",
+    "anteprima": "anteprime/M33_prova_C2_GSO_con_Ha_forte.jpg",
+    "titolo": "Prima prova: GSO con Hα forte",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3575686,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_D0_TDIG_GSO_senza_Ha.jpg",
+    "anteprima": "anteprime/M33_prova_D0_TDIG_GSO_senza_Ha.jpg",
+    "titolo": "Prima prova: due telescopi, senza Hα",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3481050,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_D_TDIG_GSO_LRGB_Ha.jpg",
+    "anteprima": "anteprime/M33_prova_D_TDIG_GSO_LRGB_Ha.jpg",
+    "titolo": "Prima prova: due telescopi con Hα",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3581240,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/M33_prova_D2_TDIG_GSO_LRGB_Ha_forte.jpg",
+    "anteprima": "anteprime/M33_prova_D2_TDIG_GSO_LRGB_Ha_forte.jpg",
+    "titolo": "Prima prova: due telescopi con Hα forte",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3524879,
+    "gruppo": "Versioni precedenti"
    }
   ],
   "testi": [
@@ -273,6 +381,15 @@
     "w": 2016,
     "h": 1760,
     "byte": 689180
+   },
+   {
+    "file": "M101/M101_2023-2026_RGB_16h02_ZWO2600C_GSO_v1.jpg",
+    "anteprima": "anteprime/M101_2023-2026_RGB_16h02_ZWO2600C_GSO_v1.jpg",
+    "titolo": "Versione 1, GSO, cielo nero · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 1854834,
+    "gruppo": "Versioni precedenti"
    }
   ]
  },
@@ -307,43 +424,48 @@
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
-    "titolo": "Versione 5, la più recente · 7 h 15",
+    "titolo": "Versione 5 · 7 h 15 (specchiata)",
     "w": 4440,
     "h": 3710,
     "byte": 2195361,
-    "scheda": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.txt"
+    "scheda": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.txt",
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v4.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v4.jpg",
-    "titolo": "Versione 4, bracci esterni più morbidi",
+    "titolo": "Versione 4, bracci esterni più morbidi (specchiata)",
     "w": 4440,
     "h": 3710,
-    "byte": 2204427
+    "byte": 2204427,
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v3.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v3.jpg",
-    "titolo": "Versione 3, cielo nero e contrasto forte",
+    "titolo": "Versione 3, cielo nero e contrasto forte (specchiata)",
     "w": 4440,
     "h": 3710,
-    "byte": 1785720
+    "byte": 1785720,
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v2.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v2.jpg",
-    "titolo": "Versione 2, colore misurato e cielo corretto",
+    "titolo": "Versione 2, colore misurato e cielo corretto (specchiata)",
     "w": 4440,
     "h": 3710,
-    "byte": 2539688
+    "byte": 2539688,
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v1.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v1.jpg",
-    "titolo": "Versione 1, quella con la nebbia",
+    "titolo": "Versione 1, quella con la nebbia (specchiata)",
     "w": 4440,
     "h": 3710,
-    "byte": 5538227
+    "byte": 5538227,
+    "gruppo": "Versioni precedenti"
    }
   ]
  },
@@ -406,6 +528,24 @@
     "w": 1600,
     "h": 1780,
     "byte": 162661
+   },
+   {
+    "file": "NGC3079/NGC3079_prova_LRGB_2.jpg",
+    "anteprima": "anteprime/NGC3079_prova_LRGB_2.jpg",
+    "titolo": "Prima prova LRGB, seconda versione",
+    "w": 4994,
+    "h": 3590,
+    "byte": 3552654,
+    "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "NGC3079/NGC3079_prova_LRGB_1.jpg",
+    "anteprima": "anteprime/NGC3079_prova_LRGB_1.jpg",
+    "titolo": "Prima prova LRGB",
+    "w": 4994,
+    "h": 3590,
+    "byte": 10809366,
+    "gruppo": "Versioni precedenti"
    }
   ],
   "testi": [
@@ -483,7 +623,13 @@
     "byte": 699210
    }
   ],
-  "tipo": "Nebulose"
+  "tipo": "Nebulose",
+  "testi": [
+   {
+    "file": "M1/M1_scheda.txt",
+    "titolo": "Scheda con i dati di ripresa"
+   }
+  ]
  },
  {
   "id": "M27",
@@ -536,9 +682,33 @@
     "w": 3050,
     "h": 2550,
     "byte": 1254093
+   },
+   {
+    "file": "M27/M27_v4_confronto.jpg",
+    "anteprima": "anteprime/M27_v4_confronto.jpg",
+    "titolo": "Confronto delle quattro versioni 4",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1812539,
+    "gruppo": "Mappe e mosaici"
+   },
+   {
+    "file": "M27/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO_v2_alone_e_strutture.jpg",
+    "anteprima": "anteprime/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO_v2_alone_e_strutture.jpg",
+    "titolo": "Versione 2, alone e strutture, molto satura",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1039392,
+    "gruppo": "Versioni precedenti"
    }
   ],
-  "tipo": "Nebulose"
+  "tipo": "Nebulose",
+  "testi": [
+   {
+    "file": "M27/M27_scheda.txt",
+    "titolo": "Scheda con i dati di ripresa"
+   }
+  ]
  },
  {
   "id": "NGC5982",
@@ -575,6 +745,12 @@
     "w": 3340,
     "h": 2740,
     "byte": 1018938
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC5982/Drago_scheda.txt",
+    "titolo": "Scheda con i dati di ripresa"
    }
   ]
  },
@@ -623,7 +799,13 @@
     "byte": 1848039
    }
   ],
-  "tipo": "Galassie"
+  "tipo": "Galassie",
+  "testi": [
+   {
+    "file": "ABELL1656/Abell1656_scheda.txt",
+    "titolo": "Scheda con i dati di ripresa"
+   }
+  ]
  },
  {
   "id": "IC10",
@@ -644,6 +826,12 @@
     "w": 2580,
     "h": 2060,
     "byte": 330542
+   }
+  ],
+  "testi": [
+   {
+    "file": "IC10/IC10_scheda.txt",
+    "titolo": "Scheda con i dati di ripresa"
    }
   ]
  },
