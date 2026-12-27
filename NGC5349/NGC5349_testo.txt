@@ -1,0 +1,22 @@
+NGC 5349, NGC 5351 E NGC 5341
+
+COS'È
+Un campo di galassie nei Cani da Caccia, ripreso solo in luminanza (bianco e nero) con il TDIG: 37 pose da 120 secondi, 1 ora e 14 minuti.
+
+LE GALASSIE PRINCIPALI
+- NGC 5351: la spirale più grande e luminosa, con i bracci ben visibili. È a circa 170 milioni di anni luce.
+- NGC 5349: accanto alla prima, più piccola e allungata. È in coppia solo per prospettiva: si trova a circa 260 milioni di anni luce.
+- NGC 5341: spirale inclinata, a circa 170 milioni di anni luce, come NGC 5351.
+- Z190-68: vista di taglio nell'angolo, a circa 150 milioni di anni luce.
+Le distanze sono stimate dal redshift.
+
+GLI OGGETTI LONTANISSIMI
+Molti puntini della mappa sono quasar, i nuclei luminosi di galassie molto lontane. Il più distante tra quelli catalogati è il numero 24, con redshift 3,14: la sua luce è partita circa 11 miliardi e mezzo di anni fa. Nella foto non si distingue da una stella debole.
+
+UNA NOTA SUL NOME
+Il campo era stato archiviato come "Hickson 68", ma non è quello. Hickson 68 è un gruppo compatto di cinque galassie (NGC 5350, 5353, 5354, 5355 e 5358) che si trova circa due gradi e mezzo più a nord.
+
+FONTI
+Mappa: riconoscimento automatico del campo dalle stelle
+Hickson 68: https://observing.skyhound.com/archives/may/Hickson_68.html
+https://en.wikipedia.org/wiki/NGC_5353

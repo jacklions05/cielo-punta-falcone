@@ -1806,5 +1806,35 @@
     "titolo": "Testo su M42"
    }
   ]
+ },
+ {
+  "id": "NGC5349",
+  "nome": "NGC 5349, 5351 e 5341",
+  "foto": [
+   {
+    "file": "NGC5349/J_NGC5349_2026-05-17.jpg",
+    "anteprima": "anteprime/J_NGC5349_2026-05-17.jpg",
+    "titolo": "J · Luminanza, bianco e nero · 17 mag 2026 · 1 h 14",
+    "w": 5985,
+    "h": 4779,
+    "byte": 12014387,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC5349/NGC5349_mappa_con_nomi.jpg",
+    "anteprima": "anteprime/NGC5349_mappa_con_nomi.jpg",
+    "titolo": "Mappa con i nomi",
+    "w": 5988,
+    "h": 4776,
+    "byte": 12182046,
+    "gruppo": "Mappa"
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC5349/NGC5349_testo.txt",
+    "titolo": "Testo sul campo di NGC 5349"
+   }
+  ]
  }
 ]
