@@ -1707,6 +1707,42 @@
   "nome": "M51, Galassia Vortice",
   "foto": [
    {
+    "file": "M51/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_1_base.jpg",
+    "titolo": "GSO, base · 3 h 20",
+    "w": 2876,
+    "h": 3276,
+    "byte": 2554303,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M51/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_2_meno_stelle.jpg",
+    "titolo": "GSO, meno stelle · 3 h 20",
+    "w": 2876,
+    "h": 3276,
+    "byte": 2552250,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M51/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "titolo": "GSO, cielo più scuro · 3 h 20",
+    "w": 2876,
+    "h": 3276,
+    "byte": 2256909,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M51/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_4_aloni_deboli.jpg",
+    "anteprima": "anteprime/M51_2026_RGB_3h20_100x120s_ASI2600_GSO_4_aloni_deboli.jpg",
+    "titolo": "GSO, aloni deboli in evidenza · 3 h 20",
+    "w": 2876,
+    "h": 3276,
+    "byte": 3067477,
+    "gruppo": "Foto"
+   },
+   {
     "file": "M51/J_M51_2026-04-05.jpg",
     "anteprima": "anteprime/J_M51_2026-04-05.jpg",
     "titolo": "J · Versione finale · 5 apr 2026 · 3 h 32",
@@ -1714,6 +1750,23 @@
     "h": 3906,
     "byte": 3412313,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M51/M51_dettagli.jpg",
+    "anteprima": "anteprime/M51_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 731023
+   },
+   {
+    "file": "M51/M51_prove_nitidezza.jpg",
+    "anteprima": "anteprime/M51_prove_nitidezza.jpg",
+    "titolo": "Prove di nitidezza a confronto",
+    "w": 2772,
+    "h": 1716,
+    "byte": 1132757,
+    "gruppo": "Prove"
    }
   ],
   "testi": [
