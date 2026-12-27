@@ -4,6 +4,38 @@
   "nome": "M33, Galassia del Triangolo",
   "foto": [
    {
+    "file": "M33/M33_25h39_GSO_versione_8_bracci_e_colore_tante_stelle.jpg",
+    "anteprima": "anteprime/M33_25h39_GSO_versione_8_bracci_e_colore_tante_stelle.jpg",
+    "titolo": "GSO, bracci e colore, tante stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6256383
+   },
+   {
+    "file": "M33/M33_25h39_GSO_versione_9_bracci_e_colore_ancora_piu_stelle.jpg",
+    "anteprima": "anteprime/M33_25h39_GSO_versione_9_bracci_e_colore_ancora_piu_stelle.jpg",
+    "titolo": "GSO, bracci e colore, ancora più stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 7086628
+   },
+   {
+    "file": "M33/M33_25h39_GSO_versione_6_ancora_piu_stelle_senza_verde.jpg",
+    "anteprima": "anteprime/M33_25h39_GSO_versione_6_ancora_piu_stelle_senza_verde.jpg",
+    "titolo": "GSO, ancora più stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 9165472
+   },
+   {
+    "file": "M33/M33_25h39_GSO_versione_7_tantissime_stelle_senza_verde.jpg",
+    "anteprima": "anteprime/M33_25h39_GSO_versione_7_tantissime_stelle_senza_verde.jpg",
+    "titolo": "GSO, tantissime stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 10018657
+   },
+   {
     "file": "M33/M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
     "anteprima": "anteprime/M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
     "titolo": "Due telescopi uniti, con Hα · 30 h 15",
@@ -178,6 +210,46 @@
   "nome": "M101, Galassia Girandola",
   "foto": [
    {
+    "file": "M101/M101_LRGB_17h32_GSO_TDIG_v4a_naturale.jpg",
+    "anteprima": "anteprime/M101_LRGB_17h32_GSO_TDIG_v4a_naturale.jpg",
+    "titolo": "Versione 4, naturale, con luminanza · 17 h 32",
+    "w": 3824,
+    "h": 3632,
+    "byte": 902702
+   },
+   {
+    "file": "M101/M101_LRGB_17h32_GSO_TDIG_v4b_contrastata.jpg",
+    "anteprima": "anteprime/M101_LRGB_17h32_GSO_TDIG_v4b_contrastata.jpg",
+    "titolo": "Versione 4, più contrasto e cielo più scuro · 17 h 32",
+    "w": 3824,
+    "h": 3632,
+    "byte": 875697
+   },
+   {
+    "file": "M101/M101_2023-2026_LRGB_17h32_GSO_TDIG_v3.jpg",
+    "anteprima": "anteprime/M101_2023-2026_LRGB_17h32_GSO_TDIG_v3.jpg",
+    "titolo": "Versione 3, con luminanza · 17 h 32",
+    "w": 3824,
+    "h": 3632,
+    "byte": 1109198
+   },
+   {
+    "file": "M101/M101_2023-2026_RGB_16h02_ASI2600_GSO_v3.jpg",
+    "anteprima": "anteprime/M101_2023-2026_RGB_16h02_ASI2600_GSO_v3.jpg",
+    "titolo": "Versione 3, solo GSO · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 1120883
+   },
+   {
+    "file": "M101/M101_2026_L_1h30_30xL_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/M101_2026_L_1h30_30xL_ZEUS455_TDIG.jpg",
+    "titolo": "Solo luminanza del TDIG, bianco e nero · 1 h 30",
+    "w": 3890,
+    "h": 2700,
+    "byte": 1197800
+   },
+   {
     "file": "M101/M101_2023-2026_RGB_16h02_ZWO2600C_GSO.jpg",
     "anteprima": "anteprime/M101_2023-2026_RGB_16h02_ZWO2600C_GSO.jpg",
     "titolo": "GSO · 16 h 02",
@@ -208,6 +280,30 @@
   "id": "IC342",
   "nome": "IC 342, la galassia nascosta",
   "foto": [
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7.jpg",
+    "titolo": "Versione 7, colori rifatti · 7 h 15",
+    "w": 4440,
+    "h": 3710,
+    "byte": 1879720
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7_delicata.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7_delicata.jpg",
+    "titolo": "Versione 7, più delicata · 7 h 15",
+    "w": 4440,
+    "h": 3710,
+    "byte": 1855936
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v6.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v6.jpg",
+    "titolo": "Versione 6 · 7 h 15",
+    "w": 4440,
+    "h": 3710,
+    "byte": 1911894
+   },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
@@ -256,6 +352,14 @@
   "nome": "NGC 891, la galassia vista di taglio",
   "foto": [
    {
+    "file": "NGC891/NGC891_2025-2026_RGB_4h29_119x60s_50x180s_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/NGC891_2025-2026_RGB_4h29_119x60s_50x180s_ASI2600_GSO.jpg",
+    "titolo": "GSO, altra elaborazione · 4 h 29",
+    "w": 3000,
+    "h": 2100,
+    "byte": 531621
+   },
+   {
     "file": "NGC891/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.jpg",
     "anteprima": "anteprime/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.jpg",
     "titolo": "GSO · 4 h 29",
@@ -270,6 +374,14 @@
   "id": "NGC3079",
   "nome": "NGC 3079 e il quasar doppio",
   "foto": [
+   {
+    "file": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG_v2_fondo_scuro.jpg",
+    "anteprima": "anteprime/NGC3079_2026_RGB_5h07_ZEUS455_TDIG_v2_fondo_scuro.jpg",
+    "titolo": "TDIG, versione 2 con cielo più scuro · 5 h 07",
+    "w": 2476,
+    "h": 1772,
+    "byte": 390196
+   },
    {
     "file": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.jpg",
     "anteprima": "anteprime/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.jpg",
@@ -308,6 +420,22 @@
   "nome": "NGC 3718, la galassia deformata",
   "foto": [
    {
+    "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v3_fondo_scuro.jpg",
+    "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v3_fondo_scuro.jpg",
+    "titolo": "TDIG, versione 3 con cielo più scuro · 4 h 51",
+    "w": 4070,
+    "h": 2840,
+    "byte": 322480
+   },
+   {
+    "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v2.jpg",
+    "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v2.jpg",
+    "titolo": "TDIG, versione 2 con cielo più pulito · 4 h 51",
+    "w": 4070,
+    "h": 2840,
+    "byte": 410998
+   },
+   {
     "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
     "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
     "titolo": "TDIG · 4 h 51",
@@ -315,6 +443,204 @@
     "h": 2840,
     "byte": 3127540,
     "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
+   }
+  ]
+ },
+ {
+  "id": "M1",
+  "nome": "M1, Nebulosa del Granchio",
+  "foto": [
+   {
+    "file": "M1/M1_22pose_GSO_cielo_pulito.jpg",
+    "anteprima": "anteprime/M1_22pose_GSO_cielo_pulito.jpg",
+    "titolo": "GSO, 22 pose, cielo pulito",
+    "w": 2587,
+    "h": 2318,
+    "byte": 1936034
+   },
+   {
+    "file": "M1/M1_1h45_GSO_v2a_naturale.jpg",
+    "anteprima": "anteprime/M1_1h45_GSO_v2a_naturale.jpg",
+    "titolo": "GSO, naturale · 1 h 45",
+    "w": 2800,
+    "h": 2000,
+    "byte": 545703
+   },
+   {
+    "file": "M1/M1_1h45_GSO_v2b_piu_viva.jpg",
+    "anteprima": "anteprime/M1_1h45_GSO_v2b_piu_viva.jpg",
+    "titolo": "GSO, più viva · 1 h 45",
+    "w": 2800,
+    "h": 2000,
+    "byte": 566654
+   },
+   {
+    "file": "M1/M1_2026_RGB_1h45_35x180s_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/M1_2026_RGB_1h45_35x180s_ASI2600_GSO.jpg",
+    "titolo": "GSO, prima versione · 1 h 45",
+    "w": 2800,
+    "h": 2000,
+    "byte": 699210
+   }
+  ]
+ },
+ {
+  "id": "M27",
+  "nome": "M27, Nebulosa Manubrio",
+  "foto": [
+   {
+    "file": "M27/M27_8h39_GSO_v4a_stelle15.jpg",
+    "anteprima": "anteprime/M27_8h39_GSO_v4a_stelle15.jpg",
+    "titolo": "Versione 4, più stelle · 8 h 39",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1473412
+   },
+   {
+    "file": "M27/M27_8h39_GSO_v4b_stelle16.jpg",
+    "anteprima": "anteprime/M27_8h39_GSO_v4b_stelle16.jpg",
+    "titolo": "Versione 4, ancora più stelle · 8 h 39",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1637143
+   },
+   {
+    "file": "M27/M27_8h39_GSO_v4c_alone.jpg",
+    "anteprima": "anteprime/M27_8h39_GSO_v4c_alone.jpg",
+    "titolo": "Versione 4, alone in evidenza · 8 h 39",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1336102
+   },
+   {
+    "file": "M27/M27_8h39_GSO_v4d_viva.jpg",
+    "anteprima": "anteprime/M27_8h39_GSO_v4d_viva.jpg",
+    "titolo": "Versione 4, colori più vivi · 8 h 39",
+    "w": 2800,
+    "h": 2240,
+    "byte": 1475869
+   },
+   {
+    "file": "M27/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO_v3_naturale.jpg",
+    "anteprima": "anteprime/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO_v3_naturale.jpg",
+    "titolo": "Versione 3, naturale · 8 h 39",
+    "w": 2800,
+    "h": 2240,
+    "byte": 847305
+   },
+   {
+    "file": "M27/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/M27_2023-2026_RGB_8h39_173x180s_ASI2600_GSO.jpg",
+    "titolo": "Prima versione · 8 h 39",
+    "w": 3050,
+    "h": 2550,
+    "byte": 1254093
+   }
+  ]
+ },
+ {
+  "id": "NGC5982",
+  "nome": "Tripletto del Drago (NGC 5981, 5982 e 5985)",
+  "foto": [
+   {
+    "file": "NGC5982/TriplettoDrago_8h54_GSO_v3a_naturale.jpg",
+    "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v3a_naturale.jpg",
+    "titolo": "Versione 3, naturale · 8 h 54",
+    "w": 3600,
+    "h": 2400,
+    "byte": 742968
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_8h54_GSO_v3b_cielo_scuro.jpg",
+    "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v3b_cielo_scuro.jpg",
+    "titolo": "Versione 3, cielo più scuro · 8 h 54",
+    "w": 3600,
+    "h": 2400,
+    "byte": 743795
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_NGC5981-5982-5985_RGB_8h54_178x180s_ASI2600_GSO_v2.jpg",
+    "anteprima": "anteprime/TriplettoDrago_NGC5981-5982-5985_RGB_8h54_178x180s_ASI2600_GSO_v2.jpg",
+    "titolo": "Versione 2, più spinta · 8 h 54",
+    "w": 3600,
+    "h": 2400,
+    "byte": 896613
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_NGC5981-5982-5985_RGB_8h54_178x180s_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/TriplettoDrago_NGC5981-5982-5985_RGB_8h54_178x180s_ASI2600_GSO.jpg",
+    "titolo": "Prima versione · 8 h 54",
+    "w": 3340,
+    "h": 2740,
+    "byte": 1018938
+   }
+  ]
+ },
+ {
+  "id": "ABELL1656",
+  "nome": "Abell 1656, ammasso della Chioma",
+  "foto": [
+   {
+    "file": "ABELL1656/Abell1656_15h27_GSO_v3a.jpg",
+    "anteprima": "anteprime/Abell1656_15h27_GSO_v3a.jpg",
+    "titolo": "Versione 3, galassie più luminose · 15 h 27",
+    "w": 3795,
+    "h": 4005,
+    "byte": 1827559
+   },
+   {
+    "file": "ABELL1656/Abell1656_15h27_GSO_v3b_cielo_scuro.jpg",
+    "anteprima": "anteprime/Abell1656_15h27_GSO_v3b_cielo_scuro.jpg",
+    "titolo": "Versione 3, cielo più scuro · 15 h 27",
+    "w": 3795,
+    "h": 4005,
+    "byte": 1885951
+   },
+   {
+    "file": "ABELL1656/Abell1656_Chioma_annotata.jpg",
+    "anteprima": "anteprime/Abell1656_Chioma_annotata.jpg",
+    "titolo": "Mappa con i nomi delle galassie",
+    "w": 3795,
+    "h": 5135,
+    "byte": 2261073
+   },
+   {
+    "file": "ABELL1656/Abell1656_Chioma_RGB_15h27_309x180s_ASI2600_GSO_v2_luce_diffusa.jpg",
+    "anteprima": "anteprime/Abell1656_Chioma_RGB_15h27_309x180s_ASI2600_GSO_v2_luce_diffusa.jpg",
+    "titolo": "Versione 2, luce diffusa · 15 h 27",
+    "w": 3795,
+    "h": 4005,
+    "byte": 1757827
+   },
+   {
+    "file": "ABELL1656/Abell1656_Chioma_RGB_15h27_309x180s_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/Abell1656_Chioma_RGB_15h27_309x180s_ASI2600_GSO.jpg",
+    "titolo": "Prima versione · 15 h 27",
+    "w": 3795,
+    "h": 4005,
+    "byte": 1848039
+   }
+  ]
+ },
+ {
+  "id": "IC10",
+  "nome": "IC 10, galassia nana irregolare",
+  "foto": [
+   {
+    "file": "IC10/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG con Hα · 5 h 28",
+    "w": 2580,
+    "h": 2060,
+    "byte": 311588
+   },
+   {
+    "file": "IC10/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG_v2.jpg",
+    "anteprima": "anteprime/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG_v2.jpg",
+    "titolo": "TDIG con Hα, più struttura · 5 h 28",
+    "w": 2580,
+    "h": 2060,
+    "byte": 330542
    }
   ]
  },
