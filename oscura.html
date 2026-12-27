@@ -33,6 +33,7 @@ h4{margin:0;font-size:1rem;font-weight:600}
 details{margin-top:12px;border-top:1px solid var(--rule);padding-top:4px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#8fc7ff;font-size:.92rem}
 .sch{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem;max-height:60vh;overflow:auto;margin:0;font-family:inherit}
+article{position:relative}.chi{position:absolute;top:10px;left:10px;z-index:1;min-width:34px;height:34px;padding:0 9px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;color:#0b0b0c;background:#8fc7ff;box-shadow:0 0 0 2px #0b0b0c;pointer-events:none}.chi.J{background:var(--acc)}.chi.JC{background:#ecebe7}
 [hidden]{display:none!important}
 html{scroll-padding-top:130px}
 .barra{position:sticky;top:0;z-index:5}.barra header{position:static}
@@ -79,16 +80,18 @@ function testo(f){
   d.addEventListener('toggle',async()=>{if(!d.open||p.dataset.ok)return;p.textContent='Carico…';
     try{const r=await fetch(BASE+f.file);if(!r.ok)throw 0;p.textContent=await r.text();p.dataset.ok=1}catch(e){p.textContent='Testo non raggiungibile. Chiudi e riapri per riprovare.'}});
   return d}
+/* Autore dell'elaborazione: campo «chi» in elenco.json (J, C, J+C), altrimenti dall'inizio del nome del file (J_, JC_), altrimenti C */
+const chi=f=>{const n=f.file.split('/').pop();return f.chi||(/^JC_/.test(n)?'J+C':/^J_/.test(n)?'J':'C')},titolo=f=>f.titolo.replace(/^(J\+C|J|C) · /,'');
 function carta(f,nome){
   const a=el('article'),l=el('a');l.href=BASE+f.file;l.target='_blank';l.rel='noopener';
-  const i=el('img');i.loading='lazy';i.alt=nome+': '+f.titolo;i.src=BASE+f.anteprima;l.append(i);
-  const x=el('div','tx');x.append(el('h4','',f.titolo),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
+  const i=el('img');i.loading='lazy';i.alt=nome+': '+titolo(f)+', versione '+chi(f);i.src=BASE+f.anteprima;l.append(i);
+  const x=el('div','tx');x.append(el('h4','',titolo(f)),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
   if(f.video){const g=el('button','b b2 gv','Guarda il video');g.type='button';b.textContent='Scarica il video';
     g.onclick=async()=>{g.disabled=true;g.textContent='Carico…';try{const r=await fetch(BASE+f.file);if(!r.ok)throw 0;const v=el('video');v.controls=v.playsInline=v.muted=v.loop=v.autoplay=true;
       v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:'video/mp4'}));l.replaceWith(v);g.remove()}catch(e){g.textContent='Non riuscito, riprova';g.disabled=false}};x.insertBefore(g,b)}
   if(f.scheda)x.append(testo({file:f.scheda,titolo:'Scheda per il sito'}));
-  a.append(l,x);return a}
+  const k=el('span','chi '+chi(f).replace('+',''),chi(f));k.setAttribute('aria-hidden','true');a.append(l,k,x);return a}
 /* Menu per oggetto. Tipo dell'oggetto: campo «tipo» in elenco.json, altrimenti questa tabella, altrimenti «Galassie».
    Sezione della foto: campo «gruppo», altrimenti si ricava dal nome del file. Indirizzo diretto: oscura.html#GIOVE */
 const TIPI={GIOVE:'Pianeti e Luna',LUNA:'Pianeti e Luna',MARTE:'Pianeti e Luna',SATURNO:'Pianeti e Luna',M1:'Nebulose',M27:'Nebulose',M42:'Nebulose',NGC2359:'Nebulose',NGC6888:'Nebulose',NGC2170:'Nebulose'};
