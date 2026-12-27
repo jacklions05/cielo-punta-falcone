@@ -1,0 +1,10 @@
+TITOLO
+La rotazione di Giove in 11 riprese
+
+DESCRIZIONE
+Giove fotografato la notte del 15 dicembre 2026 dalla cupola di Punta Falcone. Le 11 riprese coprono 3 ore e 58 minuti: in questo tempo il pianeta, che gira su sé stesso in meno di 10 ore, fa circa il 40% di un giro. Nella prima immagine si vede la Grande Macchia Rossa in basso a destra; 26 minuti dopo è già quasi sul bordo, poi sparisce. Nella fascia chiara all'equatore si notano festoni grigio-azzurri.
+Le bande sono state ruotate in orizzontale, con il nord in alto.
+
+DATI
+Telescopio Meade da 350 mm, camera SVBONY SV305 Pro. Per ogni ripresa è stato sommato il 25% dei fotogrammi migliori, poi nitidezza su più scale, uguale per tutte.
+I tempi sono relativi alla prima ripresa (T0).

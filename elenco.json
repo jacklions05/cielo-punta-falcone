@@ -317,5 +317,184 @@
     "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
    }
   ]
+ },
+ {
+  "id": "GIOVE",
+  "nome": "Giove",
+  "testi": [
+   {
+    "file": "GIOVE/Giove_testo.txt",
+    "titolo": "Testo su Giove"
+   }
+  ],
+  "foto": [
+   {
+    "file": "GIOVE/Giove_2026-12-15_rotazione_T0.mp4",
+    "anteprima": "anteprime/Giove_2026-12-15_rotazione_T0_video.jpg",
+    "titolo": "Video: rotazione in 11 riprese · 15 dicembre 2026",
+    "w": 1080,
+    "h": 1180,
+    "byte": 1076361,
+    "video": true
+   },
+   {
+    "file": "GIOVE/Giove_2026-12-15_rotazione_mosaico_T0.jpg",
+    "anteprima": "anteprime/Giove_2026-12-15_rotazione_mosaico_T0.jpg",
+    "titolo": "Mosaico: rotazione di Giove · 15 dicembre 2026",
+    "w": 2900,
+    "h": 2330,
+    "byte": 963430
+   },
+   {
+    "file": "GIOVE/Giove_2026-12-15_T0_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Giove_2026-12-15_T0_MEADE14_SV305PRO.jpg",
+    "titolo": "Con la Grande Macchia Rossa · T0",
+    "w": 780,
+    "h": 780,
+    "byte": 58715
+   },
+   {
+    "file": "GIOVE/Giove_2026-12-15_T0_piu_53min_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Giove_2026-12-15_T0_piu_53min_MEADE14_SV305PRO.jpg",
+    "titolo": "Festoni all'equatore · T0 + 53 min",
+    "w": 780,
+    "h": 780,
+    "byte": 56821
+   },
+   {
+    "file": "GIOVE/Giove_2026-12-15_T0_piu_98min_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Giove_2026-12-15_T0_piu_98min_MEADE14_SV305PRO.jpg",
+    "titolo": "Dettagli nelle bande · T0 + 1 h 38 min",
+    "w": 780,
+    "h": 780,
+    "byte": 57448
+   }
+  ]
+ },
+ {
+  "id": "LUNA",
+  "nome": "Luna",
+  "testi": [
+   {
+    "file": "LUNA/Luna_testo.txt",
+    "titolo": "Testo su Luna"
+   }
+  ],
+  "foto": [
+   {
+    "file": "LUNA/Luna_2026-12-14_MareNectaris_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Luna_2026-12-14_MareNectaris_MEADE14_SV305PRO.jpg",
+    "titolo": "Mare Nectaris e Theophilus · 14 dicembre 2026",
+    "w": 1796,
+    "h": 1032,
+    "byte": 236432
+   },
+   {
+    "file": "LUNA/Luna_2026-12-14_MareNectaris_mappa_con_nomi.jpg",
+    "anteprima": "anteprime/Luna_2026-12-14_MareNectaris_mappa_con_nomi.jpg",
+    "titolo": "Mappa con i nomi e la posizione sulla Luna",
+    "w": 2786,
+    "h": 1222,
+    "byte": 587892
+   },
+   {
+    "file": "LUNA/Luna_2026-12-14_MareNectaris_confronto_mappa_NASA.jpg",
+    "anteprima": "anteprime/Luna_2026-12-14_MareNectaris_confronto_mappa_NASA.jpg",
+    "titolo": "Confronto con la mappa NASA",
+    "w": 3682,
+    "h": 1202,
+    "byte": 561871
+   }
+  ]
+ },
+ {
+  "id": "MARTE",
+  "nome": "Marte",
+  "testi": [
+   {
+    "file": "MARTE/Marte_testo.txt",
+    "titolo": "Testo su Marte"
+   }
+  ],
+  "foto": [
+   {
+    "file": "MARTE/Marte_2026-12-27_rotazione_T0.mp4",
+    "anteprima": "anteprime/Marte_2026-12-27_rotazione_T0_video.jpg",
+    "titolo": "Video: rotazione in 13 riprese · 27 dicembre 2026",
+    "w": 2160,
+    "h": 2160,
+    "byte": 15536687,
+    "video": true
+   },
+   {
+    "file": "MARTE/Marte_2026-12-27_mosaico_T0.jpg",
+    "anteprima": "anteprime/Marte_2026-12-27_mosaico_T0.jpg",
+    "titolo": "Mosaico delle 13 riprese · 27 dicembre 2026",
+    "w": 3800,
+    "h": 2550,
+    "byte": 743445
+   },
+   {
+    "file": "MARTE/Marte_2026-12-27_T0_piu_85min_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Marte_2026-12-27_T0_piu_85min_MEADE14_SV305PRO.jpg",
+    "titolo": "Marte · T0 + 1 h 25 min",
+    "w": 760,
+    "h": 760,
+    "byte": 56429
+   },
+   {
+    "file": "MARTE/Marte_2026-12-27_T0_piu_157min_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Marte_2026-12-27_T0_piu_157min_MEADE14_SV305PRO.jpg",
+    "titolo": "Marte · T0 + 2 h 37 min",
+    "w": 760,
+    "h": 760,
+    "byte": 53463
+   }
+  ]
+ },
+ {
+  "id": "SATURNO",
+  "nome": "Saturno",
+  "testi": [
+   {
+    "file": "SATURNO/Saturno_testo.txt",
+    "titolo": "Testo su Saturno"
+   }
+  ],
+  "foto": [
+   {
+    "file": "SATURNO/Saturno_2026-12-26_rotazione_T0.mp4",
+    "anteprima": "anteprime/Saturno_2026-12-26_rotazione_T0_video.jpg",
+    "titolo": "Video: 5 riprese · 26 dicembre 2026",
+    "w": 2160,
+    "h": 2160,
+    "byte": 9846842,
+    "video": true
+   },
+   {
+    "file": "SATURNO/Saturno_2026-12-26_mosaico_T0.jpg",
+    "anteprima": "anteprime/Saturno_2026-12-26_mosaico_T0.jpg",
+    "titolo": "Mosaico delle 5 riprese · 26 dicembre 2026",
+    "w": 2280,
+    "h": 1700,
+    "byte": 317657
+   },
+   {
+    "file": "SATURNO/Saturno_2026-12-26_T0_piu_130min_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Saturno_2026-12-26_T0_piu_130min_MEADE14_SV305PRO.jpg",
+    "titolo": "Saturno · 26 dicembre 2026 · T0 + 2 h 10 min",
+    "w": 760,
+    "h": 760,
+    "byte": 59977
+   },
+   {
+    "file": "SATURNO/Saturno_2026-12-14_MEADE14_SV305PRO.jpg",
+    "anteprima": "anteprime/Saturno_2026-12-14_MEADE14_SV305PRO.jpg",
+    "titolo": "Saturno · 14 dicembre 2026",
+    "w": 900,
+    "h": 900,
+    "byte": 44475
+   }
+  ]
  }
 ]

@@ -1,0 +1,9 @@
+TITOLO
+Marte: tre ore di rotazione
+
+DESCRIZIONE
+Marte il 27 dicembre 2026, in 13 riprese lungo 3 ore e 14 minuti. In alto a destra si vede la calotta polare chiara; le macchie scure si spostano per la rotazione del pianeta, che dura circa 24 ore e 37 minuti. Le ultime riprese sono più morbide perché Marte era ormai basso.
+
+DATI
+Telescopio Meade da 350 mm, camera SVBONY SV305 Pro, somma dei fotogrammi migliori di ogni ripresa.
+I tempi sono relativi alla prima ripresa (T0).

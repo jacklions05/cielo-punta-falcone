@@ -1,0 +1,17 @@
+TITOLO
+Mare Nectaris e i crateri sul terminatore
+
+DESCRIZIONE
+Una zona a sud-est del disco lunare, ripresa il 14 dicembre 2026 con la Luna crescente. A sinistra c'è la notte lunare: il Sole sta sorgendo sui crateri e le ombre lunghe ne mostrano il rilievo.
+- Theophilus: largo circa 100 km, con il picco centrale illuminato.
+- Cyrillus e Catharina: più antichi e consumati, ancora in gran parte in ombra. Theophilus si è formato sopra il bordo di Cyrillus.
+- Mare Nectaris: la pianura scura di lava al centro.
+- Fracastorius: cratere allagato dalla lava, aperto verso il mare.
+- Beaumont, Mädler, Rosse, Polybius e Santbech: indicati nella mappa con i nomi.
+
+COME SONO STATI TROVATI I NOMI
+La foto è stata sovrapposta alla mappa della sonda LRO della NASA, calcolando la proiezione su otto crateri. Il confronto è in Luna_2026-12-14_MareNectaris_confronto_mappa_NASA.jpg.
+
+DATI
+Telescopio Meade da 350 mm, camera SVBONY SV305 Pro, 25% migliore di 1931 fotogrammi. Immagine in bianco e nero. Attenuate tre righe verticali dovute alla ripresa.
+Mappa: NASA, Lunar Reconnaissance Orbiter.
