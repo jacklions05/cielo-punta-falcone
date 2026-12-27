@@ -58,6 +58,7 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <div class="barra"><header><h1>Camera oscura</h1><a class="torna" id="menu" href="#" hidden>← Tutti gli oggetti</a><a class="torna" id="mappa" href="index.html">← Mappa</a></header><nav class="ogg" id="ogg" aria-label="Oggetti" hidden></nav></div>
 <main>
 <p class="int" id="int">Carico le foto…</p>
+<p><a class="b b2" href="confronto.html">Confronta le versioni</a></p>
 <p id="tutte" hidden><a class="b" href="https://github.com/jacklions05/cielo-punta-falcone/archive/refs/heads/foto.zip">Scarica tutto in uno zip</a></p>
 <div id="el"></div>
 </main>
@@ -91,7 +92,7 @@ function carta(f,nome){
 /* Menu per oggetto. Tipo dell'oggetto: campo «tipo» in elenco.json, altrimenti questa tabella, altrimenti «Galassie».
    Sezione della foto: campo «gruppo», altrimenti si ricava dal nome del file. Indirizzo diretto: oscura.html#GIOVE */
 const TIPI={GIOVE:'Pianeti e Luna',LUNA:'Pianeti e Luna',MARTE:'Pianeti e Luna',SATURNO:'Pianeti e Luna',M1:'Nebulose',M27:'Nebulose',M42:'Nebulose',NGC2359:'Nebulose',NGC6888:'Nebulose',NGC2170:'Nebulose'};
-const ORD=['Pianeti e Luna','Galassie','Nebulose'],SEZ=['Foto','Più o meno stelle','Versioni precedenti','Video','Mappe e mosaici','Dettagli'];
+const ORD=['Pianeti e Luna','Galassie','Nebulose','Ammassi globulari'],SEZ=['Foto','Video','Versioni J','Più o meno stelle','Versioni precedenti','Mappe e mosaici','Dettagli'];
 const tipo=g=>g.tipo||TIPI[g.id]||'Galassie';
 const gruppo=f=>{const n=f.file.split('/').pop();return f.gruppo||(f.video?'Video':/_dettagli|ingrandit/i.test(n)?'Dettagli':/mappa|mosaico|scheda/i.test(n)?'Mappe e mosaici':/_poche_stelle|_stelle_medie|_tante_stelle/i.test(n)?'Più o meno stelle':/_v\d+\.jpg$/i.test(n)?'Versioni precedenti':'Foto')};
 const ordina=(v,o)=>[...new Set(v)].sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99));
@@ -116,7 +117,7 @@ function avvia(G){
   addEventListener('hashchange',mostra);mostra()}
 fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);
-  document.getElementById('int').textContent=n+' file alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Scegli un oggetto per vedere e scaricare le sue foto.';
+  document.getElementById('int').textContent=n+' file, '+Math.round(b/1e6)+' MB in tutto. Scegli un oggetto per vedere e scaricare le sue foto.';
   document.getElementById('tutte').hidden=false;
   avvia(G);
 }).catch(()=>{const p=document.getElementById('int');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Camera oscura');a.href='https://jacklions05.github.io/cielo-punta-falcone/oscura.html';a.target='_blank';a.rel='noopener';p.append(a)});

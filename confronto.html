@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Confronto tra le versioni</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a0708'/%3E%3Crect x='11' y='16' width='42' height='32' rx='3' fill='none' stroke='%23f0b35e' stroke-width='4'/%3E%3Cpath d='M32 10v44' stroke='%23ecebe7' stroke-width='4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{--bg:#0b0b0c;--pan:#141416;--rule:#2b2b30;--ink:#ecebe7;--muted:#a3a199;--acc:#f0b35e;--ci:#8fc7ff;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+a{color:var(--ci)}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{border-bottom:1px solid var(--rule);padding:12px 16px;display:flex;align-items:center;gap:12px}
+h1{margin:0;font-size:1.25rem;font-weight:650;flex:1}
+.torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.45rem .8rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+.ogg{position:sticky;top:0;z-index:6;display:flex;gap:8px;overflow-x:auto;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--rule);scrollbar-width:thin}
+.ogg a,.cmd button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);font:500 .92rem var(--f);text-decoration:none;white-space:nowrap;cursor:pointer}
+.ogg a[aria-current],.cmd button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1206}
+main{max-width:1280px;margin:0 auto;padding:12px 16px 48px}
+h2{font-size:1.4rem;font-weight:650;margin:8px 0 12px}h3{font-size:1.1rem;font-weight:650;margin:28px 0 12px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px}
+.sel label{display:block;color:var(--muted);font-size:.85rem}
+.sel select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);font:500 16px var(--f)}
+.box{position:relative;overflow:hidden;background:#000;border:1px solid var(--rule);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;max-height:82vh;margin:0 auto}
+.box.z{touch-action:none;cursor:grab}
+.box img{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none}
+#sx{clip-path:inset(0 50% 0 0)}
+.lin{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;left:50%;border:0;padding:0;background:linear-gradient(var(--acc),var(--acc)) center/2px 100% no-repeat;cursor:ew-resize;touch-action:none}
+.lin::after{content:"‹ ›";position:absolute;left:3px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--acc);color:#1b1206;font:700 17px/36px var(--f);text-align:center}
+.tag{position:absolute;top:10px;max-width:46%;padding:3px 10px;border-radius:8px;background:rgba(8,8,10,.78);font-size:.85rem;font-weight:600;pointer-events:none}
+#tsx{left:10px}#tdx{right:10px;text-align:right}
+.cmd{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.nota{color:var(--muted);font-size:.9rem;margin:10px 0 0;max-width:70ch}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+article{background:var(--pan);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}
+.tx{padding:10px 12px 12px}.tx b{font-weight:600}.tx p{margin:2px 0 10px;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+.chi{display:inline-block;margin-right:8px;padding:0 9px;border-radius:7px;font-weight:700;background:var(--acc);color:#1b1206}.chi.C{background:var(--ci)}
+.tx .cmd{margin:0}
+</style>
+<script>
+(function(){var no=false;try{no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+</script>
+</head>
+<body>
+<header><h1>Confronto tra le versioni</h1><a class="torna" href="oscura.html">← Tutte le foto</a></header>
+<nav class="ogg" id="ogg" aria-label="Oggetti"></nav>
+<main><p id="st" class="nota">Carico le foto…</p>
+<div id="co" hidden>
+<h2 id="tit" tabindex="-1"></h2>
+<div id="cf">
+<div class="sel"><label>A sinistra<select id="a"></select></label><label>A destra<select id="b"></select></label></div>
+<div class="box" id="box"><img id="dx" alt=""><img id="sx" alt=""><span class="tag" id="tsx"></span><span class="tag" id="tdx"></span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button></div>
+<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="sc">Scambia</button></div>
+<p class="nota">Le foto sono allineate sulle stelle: lo stesso punto dello schermo è lo stesso punto di cielo. Il nero ai bordi è fuori dal campo di quella ripresa.</p>
+</div>
+<h3>In ordine di data</h3><div class="gr" id="gr"></div>
+</div></main>
+<script>
+/* Dati e immagini nel ramo «foto»: confronti.json, CONFRONTI/<oggetto>/ (versioni allineate) e le foto intere di ogni oggetto */
+const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/';
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],data=d=>{const p=d.split('-');return +p[2]+' '+MESI[p[1]-1]+' '+p[0]};
+let G=[],g=null,A=0,B=0,pos=50,z=1,px=0,py=0,timer=0;
+const lim=()=>{const r=$('box').getBoundingClientRect();px=Math.min(0,Math.max(px,r.width*(1-z)));py=Math.min(0,Math.max(py,r.height*(1-z)))};
+function disegna(){lim();const r=$('box').getBoundingClientRect(),t='translate('+px+'px,'+py+'px) scale('+z+')';
+  $('sx').style.transform=$('dx').style.transform=t;
+  /* il ritaglio segue lo schermo, non l'immagine ingrandita */
+  const x=(r.width*pos/100-px)/z;$('sx').style.clipPath='inset(0 '+Math.max(0,r.width-x)+'px 0 0)';
+  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=6}
+const nome=v=>v.chi+' · '+data(v.data)+' · '+v.titolo;
+function scegli(){const a=g.voci[A],b=g.voci[B];$('a').value=A;$('b').value=B;
+  $('sx').src=BASE+a.al;$('dx').src=BASE+b.al;$('sx').alt=nome(a);$('dx').alt=nome(b);$('tsx').textContent=a.chi+(a.ore?' · '+a.ore:'');$('tdx').textContent=b.chi+(b.ore?' · '+b.ore:'')}
+function zoom(k,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(6,Math.max(1,z*k));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
+function ferma(){clearInterval(timer);timer=0;$('al').setAttribute('aria-pressed','false')}
+const P=new Map();let trasc=null,dist=0;
+$('box').addEventListener('pointerdown',e=>{P.set(e.pointerId,e);ferma();const l=e.target===$('lin');if(P.size===1){trasc=l||z===1?'lin':'pan';if(l||e.pointerType==='mouse'||z>1)$('box').setPointerCapture(e.pointerId);if(trasc==='lin'&&!l&&e.pointerType==='mouse')muovi(e)}
+  if(P.size===2){const[p,q]=[...P.values()];dist=Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY);trasc='due'}});
+function muovi(e){const r=$('box').getBoundingClientRect();pos=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));disegna()}
+$('box').addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;
+  if(trasc==='pan'){px+=e.clientX-p.clientX;py+=e.clientY-p.clientY;disegna()}else if(trasc==='lin')muovi(e);
+  P.set(e.pointerId,e);
+  if(trasc==='due'&&P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=$('box').getBoundingClientRect();if(dist)zoom(d/dist,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);dist=d}});
+for(const t of['pointerup','pointercancel'])$('box').addEventListener(t,e=>{P.delete(e.pointerId);if(!P.size)trasc=null});
+$('box').addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+$('box').addEventListener('wheel',e=>{if(!e.ctrlKey&&z===1&&!e.altKey)return;e.preventDefault();const r=$('box').getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('lin').addEventListener('keydown',e=>{const k={ArrowLeft:-2,ArrowRight:2,Home:-100,End:100}[e.key];if(!k)return;e.preventDefault();ferma();pos=Math.min(100,Math.max(0,pos+k));disegna()});
+$('pi').onclick=()=>zoom(1.6);$('me').onclick=()=>zoom(1/1.6);
+$('sc').onclick=()=>{[A,B]=[B,A];scegli()};
+$('al').onclick=()=>{if(timer){ferma();pos=50;disegna();return}$('al').setAttribute('aria-pressed','true');pos=100;disegna();timer=setInterval(()=>{pos=pos>50?0:100;disegna()},1300)};
+$('a').onchange=e=>{A=+e.target.value;scegli()};$('b').onchange=e=>{B=+e.target.value;scegli()};
+addEventListener('resize',()=>g&&disegna());
+function mostra(){const h=location.hash.slice(1).toUpperCase();g=G.find(o=>o.id===h)||G[0];ferma();z=1;px=py=0;pos=50;
+  for(const a of $('ogg').children){if(a.dataset.id===g.id){a.setAttribute('aria-current','page');$('ogg').scrollLeft=a.offsetLeft-16}else a.removeAttribute('aria-current')}
+  $('tit').textContent=g.nome;document.title=g.id+' · Confronto tra le versioni';
+  const v=g.voci;$('cf').hidden=v.length<2;
+  if(v.length>1){for(const s of[$('a'),$('b')]){s.replaceChildren();v.forEach((o,i)=>{const p=el('option','',nome(o));p.value=i;s.append(p)})}
+    A=Math.max(0,v.findIndex(o=>o.pref));B=v.length-1-[...v].reverse().findIndex(o=>o.pref);if(A===B){A=0;B=v.length-1}
+    $('box').style.aspectRatio=g.w+' / '+g.h;$('box').style.maxWidth='calc(82vh * '+(g.w/g.h)+')';scegli();disegna()}
+  const R=$('gr');R.replaceChildren();v.forEach((o,i)=>{const c=el('article'),l=el('a'),m=el('img'),x=el('div','tx'),t=el('div'),q=el('div','cmd');l.href=BASE+o.file;l.target='_blank';l.rel='noopener';m.loading='lazy';m.src=BASE+o.ant;m.alt=nome(o)+', apri la foto intera';l.append(m);
+    t.append(el('span','chi '+o.chi[0],o.chi),el('b','',o.titolo));x.append(t,el('p','',[data(o.data),o.ore,o.w+' × '+o.h,o.spec?'specchiata rispetto alle altre':''].filter(Boolean).join(' · ')));
+    if(v.length>1)for(const[k,f]of[['A sinistra',()=>A=i],['A destra',()=>B=i]]){const b=el('button','',k);b.type='button';b.setAttribute('aria-label',k+': '+nome(o));b.onclick=()=>{f();scegli();$('tit').scrollIntoView({block:'start'})};q.append(b)}
+    x.append(q);c.append(l,x);R.append(c)})}
+fetch(BASE+'confronti.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{G=d;for(const o of G){const a=el('a','',o.nome.split(',')[0]+(o.breve?' '+o.breve:''));a.href='#'+o.id;a.dataset.id=o.id;$('ogg').append(a)}
+  $('st').hidden=true;$('co').hidden=false;mostra();addEventListener('hashchange',()=>{mostra();scrollTo(0,0)})}).catch(()=>{const p=$('st');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Confronto tra le versioni');a.href='https://jacklions05.github.io/cielo-punta-falcone/confronto.html';a.target='_blank';a.rel='noopener';p.append(a)});
+</script>
+</body>
+</html>
