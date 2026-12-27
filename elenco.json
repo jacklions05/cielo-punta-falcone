@@ -1459,6 +1459,42 @@
   "tipo": "Galassie",
   "foto": [
    {
+    "file": "M65/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_1_base.jpg",
+    "titolo": "GSO, base · 1 h 31",
+    "w": 3876,
+    "h": 2626,
+    "byte": 2392216,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M65/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_2_meno_stelle.jpg",
+    "titolo": "GSO, meno stelle · 1 h 31",
+    "w": 3876,
+    "h": 2626,
+    "byte": 2389905,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M65/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "titolo": "GSO, cielo più scuro · 1 h 31",
+    "w": 3876,
+    "h": 2626,
+    "byte": 2095069,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M65/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_4_luminosa.jpg",
+    "anteprima": "anteprime/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_4_luminosa.jpg",
+    "titolo": "GSO, più luminosa · 1 h 31",
+    "w": 3876,
+    "h": 2626,
+    "byte": 2746642,
+    "gruppo": "Foto"
+   },
+   {
     "file": "M65/J_M65_2026-04-26.jpg",
     "anteprima": "anteprime/J_M65_2026-04-26.jpg",
     "titolo": "J · Versione finale · 26 apr 2026 · 1 h 31",
@@ -1466,6 +1502,14 @@
     "h": 2957,
     "byte": 2389339,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M65/M65_M66_dettagli.jpg",
+    "anteprima": "anteprime/M65_M66_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 1716,
+    "byte": 463091
    }
   ],
   "testi": [
@@ -1712,7 +1756,7 @@
     "titolo": "GSO, base · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2554303,
+    "byte": 2444243,
     "gruppo": "Foto"
    },
    {
@@ -1721,7 +1765,7 @@
     "titolo": "GSO, meno stelle · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2552250,
+    "byte": 2441275,
     "gruppo": "Foto"
    },
    {
@@ -1730,7 +1774,7 @@
     "titolo": "GSO, cielo più scuro · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2256909,
+    "byte": 2160853,
     "gruppo": "Foto"
    },
    {
@@ -1739,7 +1783,7 @@
     "titolo": "GSO, aloni deboli in evidenza · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 3067477,
+    "byte": 2931542,
     "gruppo": "Foto"
    },
    {
@@ -1757,7 +1801,7 @@
     "titolo": "Dettagli",
     "w": 2772,
     "h": 1716,
-    "byte": 731023
+    "byte": 711938
    },
    {
     "file": "M51/M51_prove_nitidezza.jpg",
