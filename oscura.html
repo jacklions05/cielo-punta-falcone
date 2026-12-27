@@ -26,6 +26,8 @@ article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;backgroun
 h3{margin:0;font-size:1rem;font-weight:600}
 .dt{color:var(--muted);font-size:.85rem;margin:2px 0 12px;font-variant-numeric:tabular-nums}
 .b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--acc);color:#1b1206;font:600 .95rem inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.b2{background:#2a2216;color:#f3d9a8;border:1px solid #7a5422;margin:2px 0 12px}
+.tt{margin:0 0 16px;max-width:75ch}.tt details{margin:0}
 .b[disabled]{opacity:.65;cursor:default}
 details{margin-top:12px;border-top:1px solid var(--rule);padding-top:4px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#8fc7ff;font-size:.92rem}
@@ -54,21 +56,24 @@ async function scarica(b,f){
     const a=el('a');a.href=u;a.download=f.file.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);b.textContent=t}
   catch(e){b.textContent='Non riuscito, riprova'}
   b.disabled=false}
+function testo(f){
+  const d=el('details'),p=el('p','sch',''),b=el('button','b b2','Scarica il testo');b.type='button';b.onclick=()=>scarica(b,f);
+  d.append(el('summary','',f.titolo),b,p);
+  d.addEventListener('toggle',async()=>{if(!d.open||p.dataset.ok)return;p.textContent='Carico…';
+    try{const r=await fetch(BASE+f.file);if(!r.ok)throw 0;p.textContent=await r.text();p.dataset.ok=1}catch(e){p.textContent='Testo non raggiungibile. Chiudi e riapri per riprovare.'}});
+  return d}
 function carta(f,nome){
   const a=el('article'),l=el('a');l.href=BASE+f.file;l.target='_blank';l.rel='noopener';
   const i=el('img');i.loading='lazy';i.alt=nome+': '+f.titolo;i.src=BASE+f.anteprima;l.append(i);
   const x=el('div','tx');x.append(el('h3','',f.titolo),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
-  if(f.scheda){const d=el('details'),p=el('p','sch','');d.append(el('summary','','Scheda per il sito'),p);
-    d.addEventListener('toggle',async()=>{if(!d.open||p.dataset.ok)return;p.textContent='Carico…';
-      try{const r=await fetch(BASE+f.scheda);if(!r.ok)throw 0;p.textContent=await r.text();p.dataset.ok=1}catch(e){p.textContent='Scheda non raggiungibile. Chiudi e riapri per riprovare.'}});
-    x.append(d)}
+  if(f.scheda)x.append(testo({file:f.scheda,titolo:'Scheda per il sito'}));
   a.append(l,x);return a}
 fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);
-  document.getElementById('int').textContent=n+' JPEG alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Tocca una foto per aprirla intera.';
+  document.getElementById('int').textContent=n+' JPEG alla massima risoluzione, '+Math.round(b/1e6)+' MB in tutto. Tocca una foto per aprirla intera; i testi si leggono qui o si scaricano.';
   document.getElementById('tutte').hidden=false;
-  for(const g of G){const r=el('div','gr');for(const f of g.foto)r.append(carta(f,g.nome));document.getElementById('el').append(el('h2','',g.nome),r)}
+  for(const g of G){const r=el('div','gr');for(const f of g.foto)r.append(carta(f,g.nome));const E=document.getElementById('el');E.append(el('h2','',g.nome));if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}E.append(r)}
 }).catch(()=>{const p=document.getElementById('int');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Camera oscura');a.href='https://jacklions05.github.io/cielo-punta-falcone/oscura.html';a.target='_blank';a.rel='noopener';p.append(a)});
 </script>
 </body>
