@@ -300,6 +300,105 @@
     "h": 3826,
     "byte": 3524879,
     "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M33/J_M33_2026-07-21.jpg",
+    "anteprima": "anteprime/J_M33_2026-07-21.jpg",
+    "titolo": "J · Prima notte · 21 lug 2026 · 1 h 15",
+    "w": 4000,
+    "h": 2518,
+    "byte": 1596484,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-08-14.jpg",
+    "anteprima": "anteprime/J_M33_2026-08-14.jpg",
+    "titolo": "J · Due notti · 14 ago 2026 · 4 h 39",
+    "w": 4000,
+    "h": 2660,
+    "byte": 1486398,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-09-08.jpg",
+    "anteprima": "anteprime/J_M33_2026-09-08.jpg",
+    "titolo": "J · Tre notti · 8 set 2026 · 8 h 30",
+    "w": 4000,
+    "h": 2450,
+    "byte": 1540712,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-09-13.jpg",
+    "anteprima": "anteprime/J_M33_2026-09-13.jpg",
+    "titolo": "J · Tre notti, colori caldi · 13 set 2026 · 8 h 30",
+    "w": 4000,
+    "h": 2601,
+    "byte": 1513660,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-09-16.jpg",
+    "anteprima": "anteprime/J_M33_2026-09-16.jpg",
+    "titolo": "J · Quattro notti · 16 set 2026 · 12 h 39",
+    "w": 4000,
+    "h": 2658,
+    "byte": 1450244,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-09-25.jpg",
+    "anteprima": "anteprime/J_M33_2026-09-25.jpg",
+    "titolo": "J · Cinque notti · 25 set 2026 · 20 h 33",
+    "w": 4000,
+    "h": 2645,
+    "byte": 3645415,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/JC_M33_2026-12-21.jpg",
+    "anteprima": "anteprime/JC_M33_2026-12-21.jpg",
+    "titolo": "J+C · Con Hα del TDIG · 21 dic 2026",
+    "w": 3415,
+    "h": 3898,
+    "byte": 3688548,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-12-22.jpg",
+    "anteprima": "anteprime/J_M33_2026-12-22.jpg",
+    "titolo": "J · Sette notti · 22 dic 2026 · 25 h 39",
+    "w": 4000,
+    "h": 2637,
+    "byte": 2140229,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/J_M33_2026-12-24.jpg",
+    "anteprima": "anteprime/J_M33_2026-12-24.jpg",
+    "titolo": "J · Sette notti, ultima versione · 24 dic 2026 · 25 h 39",
+    "w": 4000,
+    "h": 2637,
+    "byte": 1639558,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M33/C_M33_2026-12-27_video.jpg",
+    "anteprima": "anteprime/C_M33_2026-12-27_video.jpg",
+    "titolo": "C · Quella del video, elaborazione veloce · 27 dic 2026 · 25 h 39",
+    "w": 4000,
+    "h": 2628,
+    "byte": 2269602,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M33/M33_evoluzione_7_notti.mp4",
+    "anteprima": "anteprime/M33_evoluzione_7_notti.jpg",
+    "titolo": "Video: M33 notte dopo notte, da 1 h 15 a 25 h 39",
+    "w": 1920,
+    "h": 1080,
+    "byte": 21388527,
+    "video": true
    }
   ],
   "testi": [
@@ -390,6 +489,15 @@
     "h": 3632,
     "byte": 1854834,
     "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M101/J_M101_2026-04-07.jpg",
+    "anteprima": "anteprime/J_M101_2026-04-07.jpg",
+    "titolo": "J · Prima versione · 7 apr 2026",
+    "w": 4000,
+    "h": 2673,
+    "byte": 1956940,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -492,6 +600,33 @@
     "h": 2070,
     "byte": 6459819,
     "scheda": "NGC891/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.txt"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-04-26.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-04-26.jpg",
+    "titolo": "J · Prima versione buona · 26 apr 2026 · 2 h 22",
+    "w": 4000,
+    "h": 2390,
+    "byte": 2212472,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-07-09.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-07-09.jpg",
+    "titolo": "J · Cielo più scuro · 9 lug 2026 · 2 h 22",
+    "w": 4000,
+    "h": 2495,
+    "byte": 1377286,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-12-22.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-12-22.jpg",
+    "titolo": "J · Ultima versione · 22 dic 2026",
+    "w": 3002,
+    "h": 2332,
+    "byte": 3043056,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -586,6 +721,24 @@
     "h": 2840,
     "byte": 3127540,
     "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
+   },
+   {
+    "file": "NGC3718/J_NGC3718_2026-07-11.jpg",
+    "anteprima": "anteprime/J_NGC3718_2026-07-11.jpg",
+    "titolo": "J · Prima versione · 11 lug 2026",
+    "w": 4000,
+    "h": 3230,
+    "byte": 3145882,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC3718/J_NGC3718_2026-11-21.jpg",
+    "anteprima": "anteprime/J_NGC3718_2026-11-21.jpg",
+    "titolo": "J · Rifatta · 21 nov 2026",
+    "w": 4000,
+    "h": 3230,
+    "byte": 954367,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -703,6 +856,24 @@
     "h": 2240,
     "byte": 1039392,
     "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "M27/J_M27_2026-11-23.jpg",
+    "anteprima": "anteprime/J_M27_2026-11-23.jpg",
+    "titolo": "J · Rifatta con le riprese del 2023 · 23 nov 2026",
+    "w": 3240,
+    "h": 2737,
+    "byte": 3346661,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M27/J_M27_2026-12-14.jpg",
+    "anteprima": "anteprime/J_M27_2026-12-14.jpg",
+    "titolo": "J · Finale · 14 dic 2026 · 8 h 39",
+    "w": 3545,
+    "h": 3096,
+    "byte": 3226082,
+    "gruppo": "Versioni J"
    }
   ],
   "tipo": "Nebulose",
@@ -748,6 +919,15 @@
     "w": 3340,
     "h": 2740,
     "byte": 1018938
+   },
+   {
+    "file": "NGC5982/J_NGC5982_2026-07-09.jpg",
+    "anteprima": "anteprime/J_NGC5982_2026-07-09.jpg",
+    "titolo": "J · Ultima versione · 9 lug 2026 · 8 h 54",
+    "w": 4000,
+    "h": 2584,
+    "byte": 788113,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -800,6 +980,24 @@
     "w": 3795,
     "h": 4005,
     "byte": 1848039
+   },
+   {
+    "file": "ABELL1656/J_ABELL1656_2026-07-09.jpg",
+    "anteprima": "anteprime/J_ABELL1656_2026-07-09.jpg",
+    "titolo": "J · Versione di luglio · 9 lug 2026",
+    "w": 4000,
+    "h": 2852,
+    "byte": 1599670,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "ABELL1656/J_ABELL1656_2026-12-16.jpg",
+    "anteprima": "anteprime/J_ABELL1656_2026-12-16.jpg",
+    "titolo": "J · Versione di dicembre · 16 dic 2026 · 15 h 27",
+    "w": 4000,
+    "h": 3693,
+    "byte": 5024034,
+    "gruppo": "Versioni J"
    }
   ],
   "tipo": "Galassie",
@@ -1014,6 +1212,193 @@
     "w": 900,
     "h": 900,
     "byte": 44475
+   }
+  ]
+ },
+ {
+  "id": "M3",
+  "nome": "M3, ammasso globulare",
+  "tipo": "Ammassi globulari",
+  "foto": [
+   {
+    "file": "M3/J_M3_2026-07-10.jpg",
+    "anteprima": "anteprime/J_M3_2026-07-10.jpg",
+    "titolo": "J · Prima versione · 10 lug 2026",
+    "w": 4000,
+    "h": 2615,
+    "byte": 1610491,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M3/J_M3_2026-12-27.jpg",
+    "anteprima": "anteprime/J_M3_2026-12-27.jpg",
+    "titolo": "J · Ultima versione · 27 dic 2026",
+    "w": 3065,
+    "h": 2951,
+    "byte": 1905390,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M13",
+  "nome": "M13, ammasso globulare",
+  "tipo": "Ammassi globulari",
+  "foto": [
+   {
+    "file": "M13/J_M13_2026-04-07.jpg",
+    "anteprima": "anteprime/J_M13_2026-04-07.jpg",
+    "titolo": "J · Prima versione · 7 apr 2026",
+    "w": 4000,
+    "h": 2673,
+    "byte": 2342778,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M13/J_M13_2026-12-27.jpg",
+    "anteprima": "anteprime/J_M13_2026-12-27.jpg",
+    "titolo": "J · Ultima versione · 27 dic 2026",
+    "w": 4000,
+    "h": 3205,
+    "byte": 2246818,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M53",
+  "nome": "M53, ammasso globulare",
+  "tipo": "Ammassi globulari",
+  "foto": [
+   {
+    "file": "M53/J_M53_2026-05-02.jpg",
+    "anteprima": "anteprime/J_M53_2026-05-02.jpg",
+    "titolo": "J · Prima versione · 2 mag 2026 · 6 h 12",
+    "w": 4000,
+    "h": 3000,
+    "byte": 1665730,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M53/J_M53_2026-12-27.jpg",
+    "anteprima": "anteprime/J_M53_2026-12-27.jpg",
+    "titolo": "J · Ultima versione · 27 dic 2026 · 6 h 12",
+    "w": 3021,
+    "h": 2834,
+    "byte": 1646340,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M65",
+  "nome": "M65 e M66",
+  "tipo": "Galassie",
+  "foto": [
+   {
+    "file": "M65/J_M65_2026-04-26.jpg",
+    "anteprima": "anteprime/J_M65_2026-04-26.jpg",
+    "titolo": "J · Versione finale · 26 apr 2026 · 1 h 31",
+    "w": 4000,
+    "h": 2957,
+    "byte": 2389339,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC7331",
+  "nome": "NGC 7331",
+  "tipo": "Galassie",
+  "foto": [
+   {
+    "file": "NGC7331/J_NGC7331_2026-10-14.jpg",
+    "anteprima": "anteprime/J_NGC7331_2026-10-14.jpg",
+    "titolo": "J · Versione a colori · 14 ott 2026",
+    "w": 3487,
+    "h": 2482,
+    "byte": 3732802,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC7662",
+  "nome": "NGC 7662, Palla di neve blu",
+  "tipo": "Nebulose",
+  "foto": [
+   {
+    "file": "NGC7662/J_NGC7662_2026-11-21.jpg",
+    "anteprima": "anteprime/J_NGC7662_2026-11-21.jpg",
+    "titolo": "J · Ultima versione · 21 nov 2026",
+    "w": 3169,
+    "h": 2756,
+    "byte": 772036,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC5907",
+  "nome": "NGC 5907",
+  "tipo": "Galassie",
+  "foto": [
+   {
+    "file": "NGC5907/J_NGC5907_2026-04-28.jpg",
+    "anteprima": "anteprime/J_NGC5907_2026-04-28.jpg",
+    "titolo": "J · Versione finale · 28 apr 2026 · 1 h 21",
+    "w": 4000,
+    "h": 2673,
+    "byte": 2579639,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC5466",
+  "nome": "NGC 5466, ammasso globulare",
+  "tipo": "Ammassi globulari",
+  "foto": [
+   {
+    "file": "NGC5466/J_NGC5466_2026-04-07.jpg",
+    "anteprima": "anteprime/J_NGC5466_2026-04-07.jpg",
+    "titolo": "J · Unica versione · 7 apr 2026 · 0 h 18",
+    "w": 4000,
+    "h": 2673,
+    "byte": 4299396,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC4205",
+  "nome": "NGC 4205",
+  "tipo": "Galassie",
+  "foto": [
+   {
+    "file": "NGC4205/J_NGC4205_2026-04-15.jpg",
+    "anteprima": "anteprime/J_NGC4205_2026-04-15.jpg",
+    "titolo": "J · Unica versione · 15 apr 2026 · 1 h 10",
+    "w": 4000,
+    "h": 2673,
+    "byte": 1650479,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "NGC2359",
+  "nome": "NGC 2359, Elmo di Thor",
+  "tipo": "Nebulose",
+  "foto": [
+   {
+    "file": "NGC2359/J_NGC2359_2026-04-07.jpg",
+    "anteprima": "anteprime/J_NGC2359_2026-04-07.jpg",
+    "titolo": "J · Unica versione · 7 apr 2026 · 0 h 14",
+    "w": 4000,
+    "h": 2673,
+    "byte": 3550587,
+    "gruppo": "Versioni J"
    }
   ]
  }
