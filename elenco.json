@@ -1900,6 +1900,33 @@
   "nome": "NGC 5349, 5351 e 5341",
   "foto": [
    {
+    "file": "NGC5349/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_1_base.jpg",
+    "anteprima": "anteprime/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_1_base.jpg",
+    "titolo": "TDIG, bianco e nero, base · 1 h 14",
+    "w": 4066,
+    "h": 2696,
+    "byte": 3530210,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5349/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "titolo": "TDIG, bianco e nero, stelle attenuate · 1 h 14",
+    "w": 4066,
+    "h": 2696,
+    "byte": 3529123,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5349/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC5349_2026_L_1h14_37x120s_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "titolo": "TDIG, bianco e nero, cielo più scuro · 1 h 14",
+    "w": 4066,
+    "h": 2696,
+    "byte": 3120501,
+    "gruppo": "Foto"
+   },
+   {
     "file": "NGC5349/J_NGC5349_2026-05-17.jpg",
     "anteprima": "anteprime/J_NGC5349_2026-05-17.jpg",
     "titolo": "J · Luminanza, bianco e nero · 17 mag 2026 · 1 h 14",
@@ -1916,6 +1943,14 @@
     "h": 4776,
     "byte": 12182046,
     "gruppo": "Mappa"
+   },
+   {
+    "file": "NGC5349/NGC5349_dettagli.jpg",
+    "anteprima": "anteprime/NGC5349_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 1716,
+    "byte": 602152
    }
   ],
   "testi": [
