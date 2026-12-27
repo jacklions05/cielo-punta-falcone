@@ -1149,6 +1149,42 @@
   "nome": "IC 10, galassia nana irregolare",
   "foto": [
    {
+    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "titolo": "Versione 5, senza anello verde, base · 5 h 28",
+    "w": 2576,
+    "h": 1816,
+    "byte": 1555192,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "titolo": "Versione 5, senza anello verde, stelle attenuate · 5 h 28",
+    "w": 2576,
+    "h": 1816,
+    "byte": 1544250,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "titolo": "Versione 5, senza anello verde, cielo più scuro · 5 h 28",
+    "w": 2576,
+    "h": 1816,
+    "byte": 1459348,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
+    "titolo": "Versione 5, senza anello verde, più luminosa · 5 h 28",
+    "w": 2576,
+    "h": 1816,
+    "byte": 1703983,
+    "gruppo": "Foto"
+   },
+   {
     "file": "IC10/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG.jpg",
     "anteprima": "anteprime/IC10_2026_LRGBHa_5h28_ZEUS455_TDIG.jpg",
     "titolo": "TDIG con Hα · 5 h 28",
@@ -1172,6 +1208,14 @@
     "h": 1732,
     "byte": 1103012,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "IC10/IC10_dettagli.jpg",
+    "anteprima": "anteprime/IC10_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 1854,
+    "h": 1716,
+    "byte": 549171
    }
   ],
   "testi": [
