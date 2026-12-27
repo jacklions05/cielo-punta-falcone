@@ -1,0 +1,31 @@
+TITOLO
+NGC 891, una galassia vista di taglio
+
+NOME OGGETTO
+NGC 891, in Andromeda
+
+DESCRIZIONE SINTETICA
+Una spirale vista esattamente di profilo, tagliata in due dalla sua striscia di polvere. Quasi quattro ore e mezza di posa con il telescopio GSO da 20 cm.
+
+DESCRIZIONE DETTAGLIATA
+NGC 891 dista circa 30 milioni di anni luce. Per dimensioni e luminosità somiglia alla Via Lattea: guardarla è un po' come vedere la nostra galassia da fuori, di fianco.
+
+La striscia scura che la attraversa è polvere, concentrata nel piano del disco: copre la luce delle stelle che ha dietro. Nelle immagini più dettagliate da lì si alzano filamenti che escono dal disco, spinti probabilmente dalle esplosioni di supernova. Al centro il rigonfiamento appare più giallo, perché lì prevalgono stelle vecchie.
+
+La scoprì William Herschel il 6 ottobre 1784. In cielo è lunga circa 13 primi d'arco, poco meno di metà della Luna piena. Le stelle sparse nella foto sono della Via Lattea, molto più vicine.
+
+DATI DI RIPRESA
+  dicembre 2025   119 x 60 s  = 1 h 59 min
+  dicembre 2026    50 x 180 s = 2 h 30 min
+
+  TOTALE: 169 pose, 4 h 29 min, camera a colori (RGB)
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori)
+  Osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+FILE
+  NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.jpg
+
+FONTI
+Wikipedia, NGC 891: https://en.wikipedia.org/wiki/NGC_891

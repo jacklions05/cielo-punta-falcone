@@ -31,6 +31,30 @@
     "scheda": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO.txt"
    },
    {
+    "file": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_poche_stelle.jpg",
+    "anteprima": "anteprime/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_poche_stelle.jpg",
+    "titolo": "GSO, poche stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6589772
+   },
+   {
+    "file": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_stelle_medie.jpg",
+    "anteprima": "anteprime/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_stelle_medie.jpg",
+    "titolo": "GSO, stelle medie · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6818896
+   },
+   {
+    "file": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_tante_stelle.jpg",
+    "anteprima": "anteprime/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO_tante_stelle.jpg",
+    "titolo": "GSO, tante stelle · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 7330983
+   },
+   {
     "file": "M33/M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.jpg",
     "anteprima": "anteprime/M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.jpg",
     "titolo": "TDIG con Hα · 5 h 27",
@@ -187,26 +211,58 @@
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
-    "titolo": "GSO · 7 h 15",
+    "titolo": "Versione 5, la più recente · 7 h 15",
     "w": 4440,
     "h": 3710,
     "byte": 2195361,
     "scheda": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.txt"
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v4.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v4.jpg",
+    "titolo": "Versione 4, bracci esterni più morbidi",
+    "w": 4440,
+    "h": 3710,
+    "byte": 2204427
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v3.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v3.jpg",
+    "titolo": "Versione 3, cielo nero e contrasto forte",
+    "w": 4440,
+    "h": 3710,
+    "byte": 1785720
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v2.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v2.jpg",
+    "titolo": "Versione 2, colore misurato e cielo corretto",
+    "w": 4440,
+    "h": 3710,
+    "byte": 2539688
+   },
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v1.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v1.jpg",
+    "titolo": "Versione 1, quella con la nebbia",
+    "w": 4440,
+    "h": 3710,
+    "byte": 5538227
    }
   ]
  },
  {
-  "id": "NGC3718",
-  "nome": "NGC 3718, la galassia deformata",
+  "id": "NGC891",
+  "nome": "NGC 891, la galassia vista di taglio",
   "foto": [
    {
-    "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
-    "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
-    "titolo": "TDIG · 4 h 51",
-    "w": 4070,
-    "h": 2840,
-    "byte": 3127540,
-    "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
+    "file": "NGC891/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.jpg",
+    "titolo": "GSO · 4 h 29",
+    "w": 3427,
+    "h": 2070,
+    "byte": 6459819,
+    "scheda": "NGC891/NGC891_2025-2026_RGB_4h29_169xRGB_ASI2600_GSO.txt"
    }
   ]
  },
@@ -222,6 +278,43 @@
     "h": 1772,
     "byte": 978101,
     "scheda": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.txt"
+   },
+   {
+    "file": "NGC3079/NGC3079_TwinQuasar_scheda_con_zoom.jpg",
+    "anteprima": "anteprime/NGC3079_TwinQuasar_scheda_con_zoom.jpg",
+    "titolo": "Scheda con i nomi e lo zoom sul Twin Quasar",
+    "w": 2476,
+    "h": 1772,
+    "byte": 554241
+   },
+   {
+    "file": "NGC3079/NGC3079_TwinQuasar_ingrandito.jpg",
+    "anteprima": "anteprime/NGC3079_TwinQuasar_ingrandito.jpg",
+    "titolo": "Twin Quasar ingrandito",
+    "w": 1600,
+    "h": 1780,
+    "byte": 162661
+   }
+  ],
+  "testi": [
+   {
+    "file": "NGC3079/TwinQuasar_testo.txt",
+    "titolo": "La storia del Twin Quasar"
+   }
+  ]
+ },
+ {
+  "id": "NGC3718",
+  "nome": "NGC 3718, la galassia deformata",
+  "foto": [
+   {
+    "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG · 4 h 51",
+    "w": 4070,
+    "h": 2840,
+    "byte": 3127540,
+    "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
    }
   ]
  }
