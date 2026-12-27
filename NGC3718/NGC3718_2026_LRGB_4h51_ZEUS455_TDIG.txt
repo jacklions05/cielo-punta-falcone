@@ -1,0 +1,23 @@
+NGC 3718, NGC 3729 e il gruppo Hickson 56 (Arp 322) - galassie in Orsa Maggiore
+
+DATI DI RIPRESA
+Telescopio: TDIG, Ritchey-Chretien Officina Stellare 360 mm, focale nominale 2880 mm
+Camera: Player One Zeus 455M Pro, -10 C, guadagno 100
+Filtri: L, R, G, B (Antlia)
+Pose: L 57 x 120 s + 19 x 180 s; R, G, B: 5 x 120 s + 10 x 180 s ciascuno
+Totale: 121 pose, 4 h 51 min (L 2 h 51 min; R, G, B 40 min ciascuno)
+Date: 5-6 luglio 2026 e 20-21 luglio 2026
+Elaborazione: Siril, SetiAstroSuite Pro
+
+DESCRIZIONE BREVE
+NGC 3718 e' una galassia dalla forma contorta, a circa 52 milioni di anni luce. Una striscia di polvere scura le attraversa il nucleo e due lunghe code deboli si allargano ai lati.
+
+DESCRIZIONE
+La forma distorta e' probabilmente il risultato dell'interazione gravitazionale con la vicina NGC 3729, la galassia piu' piccola in alto nella foto. A sinistra di NGC 3718 c'e' il gruppo compatto Hickson 56: cinque galassie molto vicine tra loro, almeno tre delle quali si toccano. Sembrano compagne, ma sono sullo sfondo: distano oltre 400 milioni di anni luce, circa otto volte di piu'.
+
+Nota: nelle code deboli il colore e' indicativo, perche' le pose a colori sono poche.
+
+FONTI
+https://noirlab.edu/public/images/noao-ngc3718
+https://science.nasa.gov/image-article/apod-2008-july-17-extra-galaxies/
+https://www.deepskycorner.ch/obj/ngc3718.en.php

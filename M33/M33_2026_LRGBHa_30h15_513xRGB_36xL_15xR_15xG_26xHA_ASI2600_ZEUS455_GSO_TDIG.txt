@@ -1,0 +1,56 @@
+TITOLO
+M33, l'unione: due telescopi, oltre 30 ore di luce
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+Tutta la luce raccolta su M33 dai due telescopi di Punta Falcone: oltre 30 ore di posa in un'unica immagine.
+
+DESCRIZIONE DETTAGLIATA
+È l'immagine più profonda di M33 che abbiamo fatto. Mette insieme i dati di due telescopi e due camere diverse: il GSO da 20 cm con una camera a colori e il TDIG da 36 cm con una camera in bianco e nero e i filtri.
+
+Il telescopio più grande, con il filtro di luminanza, in meno di due ore arriva a un livello di rumore simile a quello del piccolo in 25. Uniti, il rumore scende di circa un quinto rispetto al solo GSO. Lo si nota nelle zone deboli tra un braccio e l'altro, che restano pulite.
+
+Vale la pena di ingrandire. Verso il centro le polveri formano una rete di filamenti scuri. In basso a sinistra c'è NGC 604, con le sue cavità: sono bolle scavate nel gas dai venti delle stelle che ci sono dentro. Sopra il nucleo si vede NGC 595, con un lungo filamento che ne esce.
+
+L'inquadratura è la parte in comune tra i due telescopi: circa 24.000 x 19.500 anni luce. Il nord è a sinistra.
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto4.jpg: le due nebulose più luminose della galassia.
+- NGC 604: circa 1.300 anni luce, più di 200 stelle calde e massicce, circa 3 milioni e mezzo di anni.
+- NGC 595: la seconda per luminosità, scoperta da d'Arrest nel 1864. Si nota il lungo filamento.
+
+DATI DI RIPRESA
+  RGB  513 x 180 s = 25 h 39 min (camera a colori), in 8 notti:
+         21 luglio 2026        25 pose   1 h 15 min
+         13 agosto 2026        59 pose   2 h 57 min
+         6 settembre 2026      76 pose   3 h 48 min
+         15-16 settembre      122 pose   6 h 06 min
+         16-17 settembre       47 pose   2 h 21 min
+         22-23 settembre      129 pose   6 h 27 min
+         13 e 14 dicembre      55 pose   2 h 45 min
+  L    36 x 180 s = 1 h 48 min   dal 7 dic 2026 al 16 dic 2026, in più notti
+  R    15 x 180 s = 45 min       14 dic 2026
+  G    15 x 180 s = 45 min       14-15 dic 2026
+  Ha   26 x 180 s = 1 h 18 min   14 dic 2026
+
+  TOTALE: 30 h 15 min
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori)
+  TDIG: Ritchey-Chretien 360 mm f/8, camera Player One Zeus 455M Pro (mono), -15 C
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+NASA, NGC 604 con Hubble: https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/
+NASA, NGC 604 con Webb: https://science.nasa.gov/missions/webb/peering-into-the-tendrils-of-ngc-604-with-nasas-webb/
+Drissen e altri 2008, NGC 595, 592 e 588: https://arxiv.org/abs/0806.2655
+NGC/IC Project, NGC 595: https://ngcicproject.observers.org/NGC/NGC_05xx/NGC_0595.htm

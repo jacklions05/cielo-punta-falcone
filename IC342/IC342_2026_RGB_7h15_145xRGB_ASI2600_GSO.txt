@@ -1,0 +1,44 @@
+TITOLO
+IC 342, la galassia nascosta
+
+NOME OGGETTO
+IC 342 (Caldwell 5), Galassia Nascosta
+
+DESCRIZIONE SINTETICA
+Una grande spirale vicina, nascosta dietro le polveri della Via Lattea, ripresa in una sola notte con il telescopio GSO da 20 cm.
+
+DESCRIZIONE DETTAGLIATA
+IC 342 è una spirale vista di faccia nella costellazione della Giraffa, a circa 11 milioni di anni luce. In cielo è larga circa 21 primi d'arco, due terzi della Luna piena. Sarebbe una delle galassie più appariscenti del nostro cielo, se non fosse nel posto sbagliato: la sua direzione è vicina al piano della Via Lattea, e per arrivare fino a noi la sua luce deve attraversare gas, polveri e stelle della nostra galassia. Per questo la chiamano "galassia nascosta".
+
+Le polveri fanno due cose: la indeboliscono e la arrossano, come succede al Sole al tramonto. Rendono anche difficile misurarne la distanza: le stime vanno da 7 a 11 milioni di anni luce.
+
+La scoprì l'astrofilo inglese William Frederick Denning nel 1892. Fa parte del gruppo IC 342/Maffei, uno dei gruppi di galassie più vicini al nostro. Il secondo nome è quello dell'astronomo italiano Paolo Maffei, che scoprì le due galassie Maffei 1 e 2, nascoste allo stesso modo.
+
+Le tante stelle sparse su tutta la foto non appartengono a IC 342: sono della Via Lattea, molto più vicine.
+
+COSA GUARDARE NELLA FOTO
+- Il nucleo: il punto chiaro al centro. È una regione in cui stanno nascendo molte stelle nuove, e il gas attorno è ionizzato dalla loro luce ultravioletta.
+- Le strisce di polvere: si avvolgono a spirale fin quasi al nucleo.
+- I grumi rosa lungo i bracci: nubi di idrogeno in cui si formano stelle.
+- I bracci esterni azzurri: stelle giovani e calde.
+
+DATI DI RIPRESA
+  RGB  145 x 180 s = 7 h 15 min (camera a colori)
+  Notte tra il 26 e il 27 dicembre 2026 (155 pose riprese, 145 usate)
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori), -15 C
+  Osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+  L'arrossamento dovuto alla Via Lattea è stato corretto solo in parte e il contrasto dei bracci è accentuato: i colori non vanno usati per misure.
+
+FILE
+  IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg
+
+FONTI
+NASA, Caldwell 5: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-5
+NASA, Hubble Spies a Hidden Galaxy: https://science.nasa.gov/missions/hubble/hubble-spies-a-hidden-galaxy
+ESA, Hubble's Hidden Galaxy (il nucleo): https://www.esa.int/ESA_Multimedia/Images/2017/07/Hubble_s_Hidden_Galaxy
+Wikipedia, IC 342 (scoperta, distanza, gruppo): https://en.wikipedia.org/wiki/IC_342

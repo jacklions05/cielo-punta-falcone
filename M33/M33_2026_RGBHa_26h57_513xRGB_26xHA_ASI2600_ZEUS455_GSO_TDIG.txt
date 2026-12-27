@@ -1,0 +1,49 @@
+TITOLO
+M33: 25 ore di colore e l'idrogeno del telescopio grande
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+Il colore di oltre 25 ore di riprese con il telescopio da 20 cm, unito all'idrogeno ripreso con quello da 36 cm.
+
+DESCRIZIONE DETTAGLIATA
+Questa foto unisce due telescopi dello stesso osservatorio. Il colore viene dal GSO, da 20 cm, che ha raccolto luce per 25 ore e 39 minuti in otto notti tra luglio e dicembre 2026. Il rosso delle nebulose viene dal TDIG, da 36 cm, con un filtro che isola la luce dell'idrogeno.
+
+Tante ore servono per una ragione precisa. M33 è luminosa nel complesso, ma la sua luce è sparsa su un'area grande, quindi ogni punto è debole. Il rumore cala con la radice quadrata del tempo: per dimezzarlo bisogna quadruplicare le ore.
+
+Il risultato è nei blu. Nei bracci si distinguono, una per una, molte delle stelle più brillanti della galassia: sono supergiganti, centinaia di migliaia di volte più luminose del Sole, e per questo si vedono anche da quasi tre milioni di anni luce.
+
+L'inquadratura è la parte in comune tra i due telescopi, circa 30 x 24 primi d'arco. Il nord è a sinistra.
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto3.jpg: due nebulose lontane dal centro, NGC 592 e NGC 588.
+Le scoprì entrambe Heinrich d'Arrest nella stessa notte, il 2 ottobre 1861. Sono da 3 a 10 volte meno luminose di NGC 604 e NGC 595.
+
+DATI DI RIPRESA
+  RGB  513 x 180 s = 25 h 39 min (camera a colori), in 8 notti:
+         21 luglio 2026        25 pose   1 h 15 min
+         13 agosto 2026        59 pose   2 h 57 min
+         6 settembre 2026      76 pose   3 h 48 min
+         15-16 settembre      122 pose   6 h 06 min
+         16-17 settembre       47 pose   2 h 21 min
+         22-23 settembre      129 pose   6 h 27 min
+         13 e 14 dicembre      55 pose   2 h 45 min
+  Ha   26 x 180 s = 1 h 18 min   14 dic 2026
+
+  TOTALE: 26 h 57 min
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori)
+  TDIG: Ritchey-Chretien 360 mm f/8, camera Player One Zeus 455M Pro (mono), -15 C
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_RGBHa_26h57_513xRGB_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+Drissen e altri 2008, NGC 595, 592 e 588: https://arxiv.org/abs/0806.2655

@@ -1,0 +1,50 @@
+TITOLO
+M33, 25 ore con il telescopio da 20 centimetri
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+La Galassia del Triangolo a colori, ripresa in otto notti con il telescopio GSO da 20 cm: oltre 25 ore di posa e il campo più ampio della serie.
+
+DESCRIZIONE DETTAGLIATA
+Questa è M33 in luce naturale, senza filtri per l'idrogeno. Viene da un telescopio da 20 centimetri e da una camera a colori: 513 pose da tre minuti, raccolte in otto notti tra luglio e dicembre 2026.
+
+È l'inquadratura più ampia della serie, circa 48 x 31 primi d'arco, cioè 38.000 x 24.000 anni luce alla distanza di M33. Nemmeno così la galassia ci sta tutta: in cielo è lunga più di due Lune piene.
+
+I bracci sono pieni di grumi azzurri, le associazioni di stelle giovani. Tra un braccio e l'altro la luce è più diffusa e giallastra: viene da stelle più vecchie, troppo deboli per vederle una per una. Le macchie scure sono nubi di polvere.
+
+Il nord è a sinistra.
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto0.jpg, mappa in M33_mappa_GSO_con_nomi.jpg.
+- IC 132 e IC 133: due regioni di formazione stellare nella parte nord della galassia. Si vedono solo in questa foto, perché le altre hanno un campo più stretto.
+- IC 143, IC 137, IC 139 e IC 140: associazioni di stelle giovani lungo i bracci. Il colore azzurro viene dalle stelle più calde.
+- Il nucleo: compatto e luminoso, ma senza un buco nero gigante. Il limite misurato con il telescopio Hubble è di 1.500 - 3.000 masse solari.
+
+DATI DI RIPRESA
+  RGB  513 x 180 s = 25 h 39 min (camera a colori), in 8 notti:
+         21 luglio 2026        25 pose   1 h 15 min
+         13 agosto 2026        59 pose   2 h 57 min
+         6 settembre 2026      76 pose   3 h 48 min
+         15-16 settembre      122 pose   6 h 06 min
+         16-17 settembre       47 pose   2 h 21 min
+         22-23 settembre      129 pose   6 h 27 min
+         13 e 14 dicembre      55 pose   2 h 45 min
+
+  TOTALE: 25 h 39 min
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori)
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_RGB_25h39_513xRGB_ASI2600_GSO.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+Gebhardt e altri 2001, limite sul buco nero centrale: https://arxiv.org/abs/astro-ph/0107135
+Merritt e altri 2001, limite sul buco nero centrale: https://arxiv.org/abs/astro-ph/0107359

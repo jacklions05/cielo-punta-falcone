@@ -1,0 +1,25 @@
+NGC 3079 e il Quasar Gemello (Twin Quasar, QSO 0957+561) - Orsa Maggiore
+
+DATI DI RIPRESA
+Telescopio: TDIG, Ritchey-Chretien Officina Stellare 360 mm, focale nominale 2880 mm
+Camera: Player One Zeus 455M Pro, guadagno 100
+Filtri: R, G, B (Antlia)
+Pose: R 68, G 67, B 70, da 90 s ciascuna
+Totale: 205 pose, 5 h 07 min
+Data: 23 aprile 2026
+Elaborazione: Siril, SetiAstroSuite Pro
+
+DESCRIZIONE BREVE
+NGC 3079 e' una galassia a spirale barrata vista quasi di taglio, a circa 50 milioni di anni luce. Nella stessa inquadratura, in basso a destra, c'e' un oggetto enormemente piu' lontano: il Quasar Gemello.
+
+DESCRIZIONE
+Le strisce scure lungo il disco sono polvere; le zone azzurre sono regioni con stelle giovani. Al centro di NGC 3079 il telescopio Hubble ha osservato una bolla di gas larga oltre 3.000 anni luce (non visibile in questa foto).
+Il Quasar Gemello appare come due puntini separati da circa 6 secondi d'arco, ma e' un solo oggetto: la gravita' di una galassia interposta ne devia la luce e ne forma due immagini. Scoperto nel 1979, e' stato il primo esempio noto di lente gravitazionale. La sua luce ha viaggiato per circa 9 miliardi di anni.
+In basso a sinistra c'e' la galassia NGC 3073.
+
+DOVE SI TROVA NELLA FOTO
+Quasar Gemello: in basso a destra, circa 2266 pixel da sinistra e 1592 dall'alto.
+
+FONTI
+https://www.astronomy.com/science/ngc-3079-and-q0957561/
+https://science.nasa.gov/?p=456654

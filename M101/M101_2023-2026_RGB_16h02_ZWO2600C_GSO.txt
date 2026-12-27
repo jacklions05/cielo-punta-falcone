@@ -1,0 +1,61 @@
+TITOLO
+M101, la Galassia Girandola: 16 ore di luce in tre anni
+
+NOME OGGETTO
+M101 (NGC 5457), Galassia Girandola
+
+DESCRIZIONE SINTETICA
+La Galassia Girandola nell'Orsa Maggiore, ottenuta unendo 16 ore di riprese fatte con il telescopio GSO da 20 cm tra aprile 2023 e dicembre 2026.
+
+DESCRIZIONE DETTAGLIATA
+M101 è una grande spirale vista di faccia, nella costellazione dell'Orsa Maggiore. Le misure più recenti la collocano a circa 21 milioni di anni luce; la scheda della NASA riporta 25 milioni. Il disco è largo almeno 170.000 anni luce. La scoprì Pierre Méchain nel 1781 e Charles Messier la inserì nel suo catalogo.
+
+La prima cosa che si nota è che è storta: il nucleo non sta al centro del disco e i bracci si allungano di più da una parte. La causa sono le galassie vicine, che con la loro gravità l'hanno deformata.
+
+I bracci sono punteggiati di nebulose in cui nascono stelle. Alcune sono così grandi e luminose che hanno un numero NGC proprio, come se fossero oggetti a sé. Al centro prevale la luce calda di stelle più vecchie, attraversata da sottili strisce di polvere.
+
+L'immagine copre circa 30 x 29 primi d'arco, quasi quanto la Luna piena. Il nord è a sinistra.
+
+DETTAGLI NELLA FOTO
+Riquadri in M101_dettagli.jpg, posizioni in M101_mappa_con_nomi.jpg.
+- NGC 5471: la macchia luminosa isolata in basso, lontana dal disco. È una regione di formazione stellare gigante, e una sola delle sue componenti è luminosa quanto la Nebulosa Tarantola. Contiene il resto di un'esplosione molto energetica, proposto come possibile ipernova.
+- NGC 5462: catena di nebulose e stelle giovani nel braccio est. Qui nel 1951 apparve la supernova SN 1951H.
+- NGC 5461 e SN 2023ixf: la nebulosa più rosata della foto. La croce segna il punto in cui il 19 maggio 2023 l'astrofilo giapponese Koichi Itagaki scoprì una supernova, una delle più vicine degli ultimi anni.
+- NGC 5447 e NGC 5450: coppia di nebulose attaccate, nel braccio ovest.
+- NGC 5455: compatta e brillante, sul bordo sud. Vicino a questa nebulosa apparve la supernova SN 1970G.
+- Nucleo: strisce di polvere a spirale che arrivano fin quasi al centro.
+
+UNA CURIOSITÀ
+Le pose del 2023 usate qui sono del 16-21 aprile: meno di un mese prima della supernova SN 2023ixf. Nella croce la supernova quindi non c'è. Le pose che l'osservatorio fece a fine maggio 2023, dopo l'esplosione, sono state lasciate fuori apposta.
+
+DATI DI RIPRESA
+  aprile 2023                   110 x 180 s = 5 h 30 min
+  6 aprile 2026                   5 x 600 s =     50 min
+  17 e 23 aprile 2026           189 x 120 s = 6 h 18 min
+  luglio e agosto 2026           45 x 180 s = 2 h 15 min
+  27 dicembre 2026               23 x 180 s = 1 h 09 min
+
+  TOTALE: 372 pose, 16 h 02 min, camera a colori (RGB)
+
+STRUMENTAZIONE
+  GSO: Ritchey-Chretien 200 mm f/8, camera ZWO ASI2600MC Pro (a colori)
+  Osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+  Colore calibrato sulle stelle del catalogo Gaia, saturazione aumentata.
+
+FILE
+  M101_2023-2026_RGB_16h02_ZWO2600C_GSO.jpg
+  M101_dettagli.jpg
+  M101_mappa_con_nomi.jpg
+
+FONTI
+NASA, Messier 101: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/
+Wikipedia, Pinwheel Galaxy (distanza, asimmetria): https://en.wikipedia.org/wiki/Pinwheel_Galaxy
+Itagaki e altri 2023, scoperta di SN 2023ixf: https://arxiv.org/abs/2307.03165
+Van Dyk e altri 2023, SN 2023ixf e NGC 5461: https://arxiv.org/abs/2308.14844
+Chen e altri 2002, resto di ipernova in NGC 5471: https://arxiv.org/abs/astro-ph/0202047
+Storia della formazione stellare in NGC 5471: https://arxiv.org/abs/1102.2439
+Astronomy, nebulose e supernove di M101: https://www.astronomy.com/?p=45668
+NGC/IC Project, NGC 5447 e le altre: https://ngcicproject.observers.org/NGC/NGC_54xx/NGC_5447.htm

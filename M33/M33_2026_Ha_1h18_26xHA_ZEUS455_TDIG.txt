@@ -1,0 +1,43 @@
+TITOLO
+M33 nella sola luce dell'idrogeno
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+M33 come appare guardando soltanto l'idrogeno: spariscono le stelle e restano le nebulose, le bolle e i filamenti di gas.
+
+DESCRIZIONE DETTAGLIATA
+In questa immagine in bianco e nero abbiamo tenuto soltanto la luce dell'idrogeno, a 656,3 nanometri. La luce delle stelle che passava comunque dal filtro è stata sottratta. La galassia quasi scompare, e resta la mappa dei luoghi in cui stanno nascendo le stelle.
+
+Le forme raccontano la storia di ogni nube. Alcune sono compatte e brillanti: lì le stelle sono ancora immerse nel gas. Altre sono anelli e gusci vuoti: i venti stellari e le esplosioni di supernova hanno spazzato il centro e ammassato il gas sul bordo. Un bell'esempio è la coppia di bolle in alto a destra, IC 131 e dintorni.
+
+Di regioni come queste, in M33, ne sono state catalogate più di duemila.
+
+Nota tecnica: i livelli di grigio sono compressi per mostrare insieme le parti deboli e NGC 604. L'immagine quindi non va usata per misurare le luminosità.
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto5.jpg: la forma del gas in NGC 604, NGC 595, IC 131 e NGC 588.
+Senza il colore delle stelle si distinguono meglio cavità, gusci e filamenti.
+
+DATI DI RIPRESA
+  Ha   26 x 180 s = 1 h 18 min   14 dic 2026
+
+  TOTALE: 1 h 18 min
+
+STRUMENTAZIONE
+  TDIG: Ritchey-Chretien 360 mm f/8, camera Player One Zeus 455M Pro (mono), -15 C
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_Ha_1h18_26xHA_ZEUS455_TDIG.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+Hodge e altri 1999, regioni HII di M33: https://iopscience.iop.org/article/10.1086/316374
+NASA, NGC 604 con Hubble: https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/
+NASA, NGC 604 con Webb: https://science.nasa.gov/missions/webb/peering-into-the-tendrils-of-ngc-604-with-nasas-webb/
+Drissen e altri 2008, NGC 595, 592 e 588: https://arxiv.org/abs/0806.2655

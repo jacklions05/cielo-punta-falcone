@@ -1,0 +1,50 @@
+TITOLO
+M33 con l'idrogeno acceso
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+La stessa inquadratura con l'aggiunta del filtro Ha: compaiono decine di nebulose rosse, le zone in cui M33 sta formando nuove stelle.
+
+DESCRIZIONE DETTAGLIATA
+Le macchie rosse sono regioni HII, nubi di idrogeno ionizzato. Funzionano così: le stelle appena nate più calde emettono luce ultravioletta, che strappa gli elettroni agli atomi di idrogeno. Quando gli elettroni si ricombinano, parte dell'energia esce come luce rossa a una lunghezza d'onda precisa, 656,3 nanometri. È la riga Ha.
+
+Il filtro lascia passare quasi solo quella riga, quindi le nebulose si staccano dal resto. La loro posizione non è casuale: seguono i bracci, perché è lì che il gas si comprime e nascono le stelle. Accanto a molte nebulose ci sono gruppi di stelle azzurre, che sono proprio quelle che le illuminano.
+
+La più grande è NGC 604, in alto a sinistra. È larga circa 1.300 anni luce e contiene più di 200 stelle molto calde e massicce. La Nebulosa di Orione, che dalla Terra vediamo a occhio nudo, al confronto è quasi cento volte più piccola. A destra del nucleo spicca NGC 595, con i suoi filamenti, la seconda per luminosità.
+
+In questo campo c'è anche la Stella di Romano, sul bordo sinistro della galassia: una stella rarissima, scoperta da un astronomo italiano (vedi la scheda generale).
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto2.jpg: le nebulose del catalogo IC.
+- IC 131: un gruppo di bolle e gusci di idrogeno.
+- IC 142: una nebulosa compatta nel braccio nord. La stella più brillante al centro è B324.
+- IC 135 e IC 136: gas e stelle giovani mescolati, nel braccio sud-est.
+
+DATI DI RIPRESA
+  L    36 x 180 s = 1 h 48 min   dal 7 dic 2026 al 16 dic 2026, in più notti
+  R    15 x 180 s = 45 min       14 dic 2026
+  G    15 x 180 s = 45 min       14-15 dic 2026
+  B    17 x 180 s = 51 min       16 dic 2026
+  Ha   26 x 180 s = 1 h 18 min   14 dic 2026
+
+  TOTALE: 5 h 27 min
+
+STRUMENTAZIONE
+  TDIG: Ritchey-Chretien 360 mm f/8, camera Player One Zeus 455M Pro (mono), -15 C
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+NASA, NGC 604 con Hubble: https://science.nasa.gov/asset/hubble/firestorm-of-star-birth-in-galaxy-m33/
+NASA, NGC 604 con Webb: https://science.nasa.gov/missions/webb/peering-into-the-tendrils-of-ngc-604-with-nasas-webb/
+Maryeva e altri 2019, Stella di Romano: https://mdpi.com/2075-4434/7/3/79
+Clark e altri 2012, variabili blu luminose e B324: https://arxiv.org/abs/1202.4409
+Hodge e altri 1999, regioni HII di M33: https://iopscience.iop.org/article/10.1086/316374

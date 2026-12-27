@@ -1,0 +1,48 @@
+TITOLO
+M33, la Galassia del Triangolo, in luce visibile
+
+NOME OGGETTO
+M33 (NGC 598), Galassia del Triangolo
+
+DESCRIZIONE SINTETICA
+La Galassia del Triangolo ripresa con il telescopio da 36 cm di Punta Falcone: bracci azzurri di stelle giovani, polveri scure e il nucleo dorato.
+
+DESCRIZIONE DETTAGLIATA
+M33 si trova a circa 2,7 milioni di anni luce da noi. La luce che vedete in questa foto è partita quando sulla Terra non esisteva ancora la nostra specie.
+
+È una spirale vista quasi di faccia, e si nota subito che i suoi bracci non sono netti come quelli di altre galassie: sono spezzati in tanti ciuffi azzurri. Ognuno è un'associazione di stelle giovani, calde e massicce. Verso il centro il colore vira al giallo, perché lì prevalgono stelle più vecchie e fredde. Le venature scure sono polveri che coprono la luce delle stelle dietro.
+
+Il punto rosa in alto a sinistra è NGC 604, una delle regioni di formazione stellare più grandi che si conoscano nelle galassie vicine. In questa versione, senza il filtro Ha, si vede appena: nella foto successiva cambia tutto.
+
+L'inquadratura copre circa 38 x 27 primi d'arco, un po' più della Luna piena in larghezza. Alla distanza di M33 sono circa 30.000 x 21.000 anni luce. Il nord è in alto.
+
+DETTAGLI NELLA FOTO
+Mosaico in M33_dettagli_foto1.jpg: sei stelle fuori dal comune. Sono stelle singole in un'altra galassia.
+- Stella di Romano (GR 290): variabile blu luminosa pubblicata da Giuliano Romano nel 1978.
+- Variabile B, Variabile C, Variabile 83: altre variabili blu luminose, enormi e instabili.
+- B324: un'ipergigante che sembra superare il limite di luminosità delle stelle stabili.
+- M33 X-7: la stella visibile, da circa 70 masse solari, ha per compagno un buco nero da quasi 16.
+
+DATI DI RIPRESA
+  L    36 x 180 s = 1 h 48 min   dal 7 dic 2026 al 16 dic 2026, in più notti
+  R    15 x 180 s = 45 min       14 dic 2026
+  G    15 x 180 s = 45 min       14-15 dic 2026
+  B    17 x 180 s = 51 min       16 dic 2026
+
+  TOTALE: 4 h 09 min
+
+STRUMENTAZIONE
+  TDIG: Ritchey-Chretien 360 mm f/8, camera Player One Zeus 455M Pro (mono), -15 C
+  Montatura 10Micron GM2000, osservatorio di Punta Falcone (Piombino), Associazione Astrofili Piombino
+
+ELABORAZIONE
+  Siril 1.4.6, Seti Astro Suite Pro (Cosmic Clarity), VeraLux
+
+FILE
+  M33_2026_LRGB_4h09_36xL_15xR_15xG_17xB_ZEUS455_TDIG.jpg
+
+FONTI
+NASA, Messier 33: https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-33
+Maryeva e altri 2019, Stella di Romano: https://mdpi.com/2075-4434/7/3/79
+Clark e altri 2012, variabili blu luminose e B324: https://arxiv.org/abs/1202.4409
+Orosz e altri 2007, M33 X-7: https://arxiv.org/abs/0710.3165

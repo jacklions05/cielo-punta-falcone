@@ -1,0 +1,146 @@
+[
+ {
+  "id": "M33",
+  "nome": "M33, Galassia del Triangolo",
+  "foto": [
+   {
+    "file": "M33/M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
+    "anteprima": "anteprime/M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
+    "titolo": "Due telescopi uniti, con Hα · 30 h 15",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3497619,
+    "scheda": "M33/M33_2026_LRGBHa_30h15_513xRGB_36xL_15xR_15xG_26xHA_ASI2600_ZEUS455_GSO_TDIG.txt"
+   },
+   {
+    "file": "M33/M33_2026_RGBHa_26h57_513xRGB_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
+    "anteprima": "anteprime/M33_2026_RGBHa_26h57_513xRGB_26xHA_ASI2600_ZEUS455_GSO_TDIG.jpg",
+    "titolo": "GSO a colori con Hα del TDIG · 26 h 57",
+    "w": 3084,
+    "h": 3826,
+    "byte": 3543652,
+    "scheda": "M33/M33_2026_RGBHa_26h57_513xRGB_26xHA_ASI2600_ZEUS455_GSO_TDIG.txt"
+   },
+   {
+    "file": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO.jpg",
+    "titolo": "GSO, campo più ampio · 25 h 39",
+    "w": 6049,
+    "h": 3860,
+    "byte": 7139344,
+    "scheda": "M33/M33_2026_RGB_25h39_513xRGB_ASI2600_GSO.txt"
+   },
+   {
+    "file": "M33/M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG con Hα · 5 h 27",
+    "w": 4380,
+    "h": 3090,
+    "byte": 4975495,
+    "scheda": "M33/M33_2026_LRGBHa_5h27_36xL_15xR_15xG_17xB_26xHA_ZEUS455_TDIG.txt"
+   },
+   {
+    "file": "M33/M33_2026_LRGB_4h09_36xL_15xR_15xG_17xB_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/M33_2026_LRGB_4h09_36xL_15xR_15xG_17xB_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG in luce visibile · 4 h 09",
+    "w": 4380,
+    "h": 3090,
+    "byte": 4960653,
+    "scheda": "M33/M33_2026_LRGB_4h09_36xL_15xR_15xG_17xB_ZEUS455_TDIG.txt"
+   },
+   {
+    "file": "M33/M33_2026_Ha_1h18_26xHA_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/M33_2026_Ha_1h18_26xHA_ZEUS455_TDIG.jpg",
+    "titolo": "Solo Hα, bianco e nero · 1 h 18",
+    "w": 4380,
+    "h": 3090,
+    "byte": 959462,
+    "scheda": "M33/M33_2026_Ha_1h18_26xHA_ZEUS455_TDIG.txt"
+   },
+   {
+    "file": "M33/M33_mappa_GSO_con_nomi.jpg",
+    "anteprima": "anteprime/M33_mappa_GSO_con_nomi.jpg",
+    "titolo": "Mappa con i nomi, campo del GSO",
+    "w": 6049,
+    "h": 3860,
+    "byte": 6626119
+   },
+   {
+    "file": "M33/M33_mappa_con_nomi.jpg",
+    "anteprima": "anteprime/M33_mappa_con_nomi.jpg",
+    "titolo": "Mappa con i nomi, campo del TDIG",
+    "w": 4380,
+    "h": 3090,
+    "byte": 4655161
+   }
+  ]
+ },
+ {
+  "id": "M101",
+  "nome": "M101, Galassia Girandola",
+  "foto": [
+   {
+    "file": "M101/M101_2023-2026_RGB_16h02_ZWO2600C_GSO.jpg",
+    "anteprima": "anteprime/M101_2023-2026_RGB_16h02_ZWO2600C_GSO.jpg",
+    "titolo": "GSO · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 4045571,
+    "scheda": "M101/M101_2023-2026_RGB_16h02_ZWO2600C_GSO.txt"
+   },
+   {
+    "file": "M101/M101_mappa_con_nomi.jpg",
+    "anteprima": "anteprime/M101_mappa_con_nomi.jpg",
+    "titolo": "Mappa con i nomi",
+    "w": 3824,
+    "h": 3632,
+    "byte": 2427633
+   }
+  ]
+ },
+ {
+  "id": "IC342",
+  "nome": "IC 342, la galassia nascosta",
+  "foto": [
+   {
+    "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
+    "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
+    "titolo": "GSO · 7 h 15",
+    "w": 4440,
+    "h": 3710,
+    "byte": 2195361,
+    "scheda": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.txt"
+   }
+  ]
+ },
+ {
+  "id": "NGC3718",
+  "nome": "NGC 3718, la galassia deformata",
+  "foto": [
+   {
+    "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG · 4 h 51",
+    "w": 4070,
+    "h": 2840,
+    "byte": 3127540,
+    "scheda": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG.txt"
+   }
+  ]
+ },
+ {
+  "id": "NGC3079",
+  "nome": "NGC 3079 e il quasar doppio",
+  "foto": [
+   {
+    "file": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.jpg",
+    "anteprima": "anteprime/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.jpg",
+    "titolo": "TDIG · 5 h 07",
+    "w": 2476,
+    "h": 1772,
+    "byte": 978101,
+    "scheda": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG.txt"
+   }
+  ]
+ }
+]
