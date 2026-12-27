@@ -498,6 +498,15 @@
     "h": 2673,
     "byte": 1956940,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M101/J_M101_2026-12.jpg",
+    "anteprima": "anteprime/J_M101_2026-12.jpg",
+    "titolo": "J · Versione di dicembre · dic 2026",
+    "w": 3870,
+    "h": 3928,
+    "byte": 2832050,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -577,6 +586,33 @@
     "h": 3710,
     "byte": 5538227,
     "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "IC342/J_IC342_2026-12_a.jpg",
+    "anteprima": "anteprime/J_IC342_2026-12_a.jpg",
+    "titolo": "J · Versione con più stelle · dic 2026",
+    "w": 3597,
+    "h": 3309,
+    "byte": 1235415,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "IC342/J_IC342_2026-12_b.jpg",
+    "anteprima": "anteprime/J_IC342_2026-12_b.jpg",
+    "titolo": "J · Versione con meno stelle · dic 2026",
+    "w": 3597,
+    "h": 3309,
+    "byte": 1082586,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "IC342/J_IC342_2026-12_c.jpg",
+    "anteprima": "anteprime/J_IC342_2026-12_c.jpg",
+    "titolo": "J · Versione con stretching iperbolico · dic 2026",
+    "w": 3597,
+    "h": 3309,
+    "byte": 1363482,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -626,6 +662,24 @@
     "w": 3002,
     "h": 2332,
     "byte": 3043056,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-12_a.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-12_a.jpg",
+    "titolo": "J · Versione di dicembre · dic 2026",
+    "w": 3427,
+    "h": 2070,
+    "byte": 1150294,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-12_b.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-12_b.jpg",
+    "titolo": "J · Versione di dicembre, cielo più scuro · dic 2026",
+    "w": 3427,
+    "h": 2070,
+    "byte": 1549915,
     "gruppo": "Versioni J"
    }
   ]
@@ -777,6 +831,15 @@
     "w": 2800,
     "h": 2000,
     "byte": 699210
+   },
+   {
+    "file": "M1/J_M1_2026-12.jpg",
+    "anteprima": "anteprime/J_M1_2026-12.jpg",
+    "titolo": "J · Versione di dicembre · dic 2026",
+    "w": 2667,
+    "h": 2398,
+    "byte": 1360049,
+    "gruppo": "Versioni J"
    }
   ],
   "tipo": "Nebulose",
@@ -1027,6 +1090,15 @@
     "w": 2580,
     "h": 2060,
     "byte": 330542
+   },
+   {
+    "file": "IC10/J_IC10_2026-12.jpg",
+    "anteprima": "anteprime/J_IC10_2026-12.jpg",
+    "titolo": "J · Prova VeraLux · dic 2026",
+    "w": 2324,
+    "h": 1732,
+    "byte": 1103012,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -1308,9 +1380,117 @@
  },
  {
   "id": "NGC7331",
-  "nome": "NGC 7331",
+  "nome": "NGC 7331 e il Quintetto di Stephan",
   "tipo": "Galassie",
   "foto": [
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
+    "titolo": "GSO e TDIG insieme · 5 h 57, base",
+    "w": 3020,
+    "h": 2080,
+    "byte": 1248874,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_5h57_GSO-TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_5h57_GSO-TDIG_2_meno_stelle.jpg",
+    "titolo": "GSO e TDIG insieme · 5 h 57, meno stelle",
+    "w": 3020,
+    "h": 2080,
+    "byte": 1238996,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_5h57_GSO-TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_5h57_GSO-TDIG_3_cielo_scuro.jpg",
+    "titolo": "GSO e TDIG insieme · 5 h 57, cielo più scuro",
+    "w": 3020,
+    "h": 2080,
+    "byte": 1019592,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_5h57_GSO-TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_5h57_GSO-TDIG_4_luminosa.jpg",
+    "titolo": "GSO e TDIG insieme · 5 h 57, più luminosa",
+    "w": 3020,
+    "h": 2080,
+    "byte": 1537510,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_1_base.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_1_base.jpg",
+    "titolo": "Solo TDIG · 4 h 03, base",
+    "w": 3346,
+    "h": 2135,
+    "byte": 1381300,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "titolo": "Solo TDIG · 4 h 03, meno stelle",
+    "w": 3346,
+    "h": 2135,
+    "byte": 1369816,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "titolo": "Solo TDIG · 4 h 03, cielo più scuro",
+    "w": 3346,
+    "h": 2135,
+    "byte": 1140657,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/NGC7331_2026_LRGB_4h03_81x180s_ZEUS455_TDIG_4_luminosa.jpg",
+    "titolo": "Solo TDIG · 4 h 03, più luminosa",
+    "w": 3346,
+    "h": 2135,
+    "byte": 1701839,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_1_base.jpg",
+    "titolo": "Con il Quintetto di Stephan, GSO · 1 h 54, base",
+    "w": 6166,
+    "h": 4106,
+    "byte": 6501931,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_2_meno_stelle.jpg",
+    "titolo": "Con il Quintetto di Stephan, GSO · 1 h 54, meno stelle",
+    "w": 6166,
+    "h": 4106,
+    "byte": 6469233,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "titolo": "Con il Quintetto di Stephan, GSO · 1 h 54, cielo più scuro",
+    "w": 6166,
+    "h": 4106,
+    "byte": 5451207,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_4_luminosa.jpg",
+    "anteprima": "anteprime/NGC7331_Quintetto_Stephan_2026_RGB_1h54_38x180s_ASI2600_GSO_4_luminosa.jpg",
+    "titolo": "Con il Quintetto di Stephan, GSO · 1 h 54, più luminosa",
+    "w": 6166,
+    "h": 4106,
+    "byte": 7606687,
+    "gruppo": "Foto"
+   },
    {
     "file": "NGC7331/J_NGC7331_2026-10-14.jpg",
     "anteprima": "anteprime/J_NGC7331_2026-10-14.jpg",
@@ -1318,6 +1498,15 @@
     "w": 3487,
     "h": 2482,
     "byte": 3732802,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC7331/J_NGC7331_2026-12.jpg",
+    "anteprima": "anteprime/J_NGC7331_2026-12.jpg",
+    "titolo": "J · Versione satura · dic 2026",
+    "w": 4002,
+    "h": 3257,
+    "byte": 3631928,
     "gruppo": "Versioni J"
    }
   ]
@@ -1398,6 +1587,37 @@
     "w": 4000,
     "h": 2673,
     "byte": 3550587,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M51",
+  "nome": "M51, Galassia Vortice",
+  "foto": [
+   {
+    "file": "M51/J_M51_2026-04-05.jpg",
+    "anteprima": "anteprime/J_M51_2026-04-05.jpg",
+    "titolo": "J · Versione finale · 5 apr 2026 · 3 h 32",
+    "w": 5128,
+    "h": 3906,
+    "byte": 3412313,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M42",
+  "nome": "M42, Nebulosa di Orione",
+  "tipo": "Nebulose",
+  "foto": [
+   {
+    "file": "M42/J_M42_2026-12-15.jpg",
+    "anteprima": "anteprime/J_M42_2026-12-15.jpg",
+    "titolo": "J · GSO · 15 dic 2026 · 1 h 51",
+    "w": 4292,
+    "h": 2864,
+    "byte": 1475598,
     "gruppo": "Versioni J"
    }
   ]
