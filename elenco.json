@@ -1013,6 +1013,15 @@
     "h": 2499,
     "byte": 4210350,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/J_NGC891_2026-04-07.jpg",
+    "anteprima": "anteprime/J_NGC891_2026-04-07.jpg",
+    "titolo": "J · Prima prova, cielo grigio · 7 apr 2026",
+    "w": 3332,
+    "h": 2499,
+    "byte": 4295018,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -3001,6 +3010,15 @@
     "w": 1700,
     "h": 1424,
     "byte": 915916,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M51/J_M51_2026-04-07.jpg",
+    "anteprima": "anteprime/J_M51_2026-04-07.jpg",
+    "titolo": "J · Seconda prova, cielo grigio · 7 apr 2026 · 3 h 32",
+    "w": 4079,
+    "h": 3094,
+    "byte": 4954846,
     "gruppo": "Versioni J"
    }
   ],
