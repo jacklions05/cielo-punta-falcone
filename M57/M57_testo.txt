@@ -1,0 +1,31 @@
+M57, NEBULOSA ANELLO NELLA LIRA (CON LA GALASSIA IC 1296)
+
+DATI DI RIPRESA
+Data: 5 luglio 2024
+Pose: 13 da 180 secondi, 39 minuti in tutto
+Telescopio: GSO Ritchey-Chrétien 200 mm f/8
+Camera: ZWO ASI2600MC Pro a colori, senza filtri
+Nord in alto, est a sinistra (circa)
+
+COS'È
+Una nebulosa planetaria, a circa 2.570 anni luce. Con i pianeti non c'entra: il nome viene dall'aspetto a dischetto nei telescopi del Settecento. È il gas che una stella simile al Sole ha perso alla fine della sua vita.
+La stella rimasta si vede nella foto: è il puntino azzurro al centro dell'anello, una nana bianca di magnitudine 15,75 con la superficie a circa 125.000 gradi. Il puntino più chiaro accanto è un'altra stella.
+
+I COLORI
+Il verde-azzurro dell'interno è luce dell'ossigeno che ha perso due elettroni. Il rosso del bordo viene dall'idrogeno e dall'azoto, più lontani dalla stella.
+
+L'ALONE
+Attorno all'anello c'è una luce molto più debole, gas espulso prima. L'alone esterno misurato dagli astronomi ha un raggio di circa 2 primi d'arco. Si nota meglio nella versione "alone in evidenza".
+
+LA GALASSIA VICINA
+In alto a destra dell'anello c'è IC 1296, una spirale barrata a circa 200-240 milioni di anni luce: quasi centomila volte più lontana di M57. Sono vicine solo per prospettiva.
+
+STORIA
+Fu scoperta nel gennaio 1779 da Charles Messier; pochi giorni dopo la ritrovò, da solo, Antoine Darquier de Pellepoix.
+
+FONTI
+Ring Nebula: https://en.wikipedia.org/wiki/Ring_Nebula
+IC 1296: https://en.wikipedia.org/wiki/IC_1296
+M57 e IC 1296 insieme (NASA APOD): https://science.nasa.gov/image-article/apod-2025-august-22-a-tale-of-two-nebulae/
+Struttura e alone: https://arxiv.org/pdf/1301.6636
+Distanza: https://arxiv.org/pdf/2308.09027
