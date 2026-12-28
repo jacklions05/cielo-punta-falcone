@@ -417,6 +417,50 @@
   "nome": "M101, Galassia Girandola",
   "foto": [
    {
+    "file": "M101/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_1_base.jpg",
+    "anteprima": "anteprime/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_1_base.jpg",
+    "titolo": "Versione 5, GSO e TDIG insieme, base · 17 h 32",
+    "w": 3904,
+    "h": 3846,
+    "byte": 698022,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M101/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_2_meno_stelle.jpg",
+    "titolo": "Versione 5, GSO e TDIG insieme, meno stelle · 17 h 32",
+    "w": 3904,
+    "h": 3846,
+    "byte": 689786,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M101/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_3_cielo_scuro.jpg",
+    "titolo": "Versione 5, GSO e TDIG insieme, cielo più scuro · 17 h 32",
+    "w": 3904,
+    "h": 3846,
+    "byte": 645097,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M101/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/M101_v5_2023-2026_LRGB_17h32_GSO-TDIG_4_luminosa.jpg",
+    "titolo": "Versione 5, GSO e TDIG insieme, più luminosa · 17 h 32",
+    "w": 3904,
+    "h": 3846,
+    "byte": 773768,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M101/M101_v5_dettagli.jpg",
+    "anteprima": "anteprime/M101_v5_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 270592
+   },
+   {
     "file": "M101/M101_v5_RGB_16h02_ASI2600_GSO_1_base.jpg",
     "anteprima": "anteprime/M101_v5_RGB_16h02_ASI2600_GSO_1_base.jpg",
     "titolo": "Versione 5, sfumata (base) · 16 h 02",
