@@ -1633,6 +1633,42 @@
   "tipo": "Galassie",
   "foto": [
    {
+    "file": "NGC7331/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
+    "anteprima": "anteprime/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
+    "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, base · 5 h 57",
+    "w": 2076,
+    "h": 3016,
+    "byte": 656495,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_2_meno_stelle.jpg",
+    "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, meno stelle · 5 h 57",
+    "w": 2076,
+    "h": 3016,
+    "byte": 642602,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_3_cielo_scuro.jpg",
+    "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, cielo più scuro · 5 h 57",
+    "w": 2076,
+    "h": 3016,
+    "byte": 587415,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC7331/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_4_luminosa.jpg",
+    "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, più luminosa · 5 h 57",
+    "w": 2076,
+    "h": 3016,
+    "byte": 779742,
+    "gruppo": "Foto"
+   },
+   {
     "file": "NGC7331/NGC7331_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
     "anteprima": "anteprime/NGC7331_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
     "titolo": "GSO e TDIG insieme · 5 h 57, base",
