@@ -36,7 +36,11 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1
 .gr button[aria-pressed=true]::after{content:"Fuori";position:absolute;inset:0;display:grid;place-items:center;color:#ff9c86;font-weight:650}
 .box{position:relative;overflow:hidden;background:#000;border:1px solid var(--rule);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;margin:0 auto}
 .box.z{touch-action:none;cursor:grab}
-.box img{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none}
+/* Foto intera sopra la copia allineata: «m» in confronti.json porta i pixel dell'originale (o di «hd») su quelli della copia */
+.box .foto{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+.box img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.box .foto img+img{inset:auto;left:0;top:0;max-width:none;transform-origin:0 0}
+.res{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:8px;background:rgba(8,8,10,.78);font-size:.8rem;pointer-events:none}
 #sx{clip-path:inset(0 50% 0 0)}
 .lin{position:absolute;top:0;bottom:0;width:44px;min-height:0;margin-left:-22px;left:50%;border:0;border-radius:0;padding:0;background:linear-gradient(var(--acc),var(--acc)) center/2px 100% no-repeat;cursor:ew-resize;touch-action:none}
 .lin::after{content:"‹ ›";position:absolute;left:3px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--acc);color:#1b1206;font:700 17px/36px var(--f);text-align:center}
@@ -80,10 +84,10 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 
 <section id="gio" hidden>
 <h2 id="t2" tabindex="-1"></h2><p class="nota" id="fase"></p><progress id="bar" max="100" value="0" aria-label="Avanzamento"></progress>
-<div class="box" id="box"><img id="dx" alt="Foto di destra"><img id="sx" alt="Foto di sinistra"><span class="tag" id="tsx">Sinistra</span><span class="tag" id="tdx">Destra</span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><div class="car" id="car"><span>Carico le due foto…</span></div></div>
+<div class="box" id="box"><div class="foto" id="dx"><img alt="Foto di destra"></div><div class="foto" id="sx"><img alt="Foto di sinistra"></div><span class="res" id="res" role="status"></span><span class="tag" id="tsx">Sinistra</span><span class="tag" id="tdx">Destra</span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><div class="car" id="car"><span>Carico le due foto…</span></div></div>
 <div class="voto"><button type="button" class="pr" id="vs">Meglio sinistra</button><button type="button" id="vp">Pari</button><button type="button" class="pr" id="vd">Meglio destra</button></div>
 <div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="an">Annulla l’ultima</button></div>
-<p class="nota">Sul computer: 1 sinistra, 2 destra, 0 pari. Puoi chiudere e riprendere quando vuoi.</p>
+<p class="nota">Ingrandendo si carica la foto intera. Sul computer: 1 sinistra, 2 destra, 0 pari. Puoi chiudere e riprendere quando vuoi.</p>
 </section>
 
 <section id="fin" hidden>
@@ -113,7 +117,6 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/',MEM='pf-torneo-1';
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],data=d=>{const p=d.split('-');return +p[2]+' '+MESI[p[1]-1]+' '+p[0]};
-const src=v=>v.hd||BASE+v.al;
 /* sigla breve e stabile di una foto, dal nome del file */
 const sig=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){a=(a*33^s.charCodeAt(i))>>>0;b=(b*31^s.charCodeAt(i))>>>0}return(a.toString(36)+b.toString(36)).slice(0,7)};
 let MM={};try{MM=JSON.parse(localStorage.getItem(MEM))||{}}catch(e){}
@@ -186,22 +189,31 @@ let pos=50,z=1,px=0,py=0,timer=0,pronta=false,giro=0;
 function gioca(e,su){cop=e.sfida;const a=F[cop[0]],b=F[cop[1]],o=k.o;$('t2').textContent=nomeK(k);
   $('fase').textContent=e.nome+'. '+e.resta+' ancora in gara, circa '+Math.ceil(e.stima)+' sfide alla fine.';$('bar').value=100*e.fatte/(e.fatte+e.stima);
   mostra('gio',su?'t2':'');fermaA();$('box').style.aspectRatio=o.w+' / '+o.h;$('box').style.maxWidth='calc(68vh * '+(o.w/o.h)+')';
-  $('an').disabled=!MM[k.id].m.length;pronta=false;bott();$('car').hidden=false;$('car').firstChild.textContent='Carico le due foto…';const g=++giro;$('sx').style.visibility=$('dx').style.visibility='hidden';
+  $('an').disabled=!MM[k.id].m.length;pronta=false;bott();togli();$('car').hidden=false;$('car').firstChild.textContent='Carico le due foto…';const g=++giro;$('sx').style.visibility=$('dx').style.visibility='hidden';
   /* si parte dalla parte di cielo che c'è in tutte e due, senza bordi neri */
   const A=a.dentro||[0,0,1,1],B=b.dentro||[0,0,1,1],x0=Math.max(A[0],B[0]),y0=Math.max(A[1],B[1]),x1=Math.min(A[2],B[2]),y1=Math.min(A[3],B[3]),r=$('box').getBoundingClientRect();
   z=x1>x0&&y1>y0?Math.min(2.5,Math.max(1,1/(x1-x0),1/(y1-y0))):1;px=r.width*(.5-z*(x0+x1)/2);py=r.height*(.5-z*(y0+y1)/2);if(z===1)px=py=0;pos=50;
-  Promise.all([['sx',a],['dx',b]].map(([i,v])=>new Promise((ok,no)=>{const m=$(i);m.onload=ok;m.onerror=no;m.src=src(v);if(m.complete&&m.naturalWidth)ok()}))).then(()=>{if(g!==giro)return;$('sx').style.visibility=$('dx').style.visibility='';$('car').hidden=true;pronta=true;bott()},()=>{if(g===giro)$('car').firstChild.textContent='Una foto non si carica. Controlla la rete e ricarica la pagina.'});
+  Promise.all([['sx',a],['dx',b]].map(([i,v])=>new Promise((ok,no)=>{const m=$(i).firstChild;m.onload=ok;m.onerror=no;m.src=BASE+v.al;if(m.complete&&m.naturalWidth)ok()}))).then(()=>{if(g!==giro)return;$('sx').style.visibility=$('dx').style.visibility='';$('car').hidden=true;pronta=true;bott()},()=>{if(g===giro)$('car').firstChild.textContent='Una foto non si carica. Controlla la rete e ricarica la pagina.'});
   disegna()}
 const bott=()=>{for(const i of['vs','vp','vd'])$(i).disabled=!pronta};
 function vota(r){if(!pronta||$('gio').hidden)return;pronta=false;MM[k.id].m.push([cop[0],cop[1],r]);salva();const e=stato(MM[k.id]);if(e.fine)finale(e);else gioca(e)}
 function annulla(){const t=MM[k.id];t.m.pop();salva();const e=stato(t);if(e.fine)finale(e);else gioca(e)}
 $('vs').onclick=()=>vota(1);$('vd').onclick=()=>vota(2);$('vp').onclick=()=>vota(0);$('an').onclick=$('an2').onclick=annulla;
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const v={1:1,2:2,0:0}[e.key];if(v!=null)vota(v)});
+const OGG=()=>k.o,ZM=10;
+/* ---- foto intera quando si ingrandisce ---- */
+const intera={sx:null,dx:null};let giroI=0;
+function togli(){giroI++;for(const s of['sx','dx']){const i=$(s).children[1];if(i)i.remove();intera[s]=null}$('res').textContent=''}
+function adatta(){const w=$('box').clientWidth/OGG().w;for(const s of['sx','dx']){const i=$(s).children[1],v=intera[s];if(i&&v){const m=v.m;i.style.transform='matrix('+[m[0]*w,m[1]*w,m[2]*w,m[3]*w,m[4]*w,m[5]*w].join(',')+')'}}}
+function piena(vs,vd){adatta();if(!vs.m||!vd.m)return;if(z*$('box').clientWidth*Math.min(3,devicePixelRatio||1)<OGG().w*.95||intera.sx)return;
+  const n=++giroI,L=[['sx',vs],['dx',vd]];for(const[s,v]of L)intera[s]=v;$('res').textContent='Carico la risoluzione piena…';
+  Promise.all(L.map(([s,v])=>{const i=new Image();i.alt='';i.src=v.hd||BASE+v.file;return i.decode().then(()=>[s,v,i])})).then(R=>{if(n!==giroI)return;
+    for(const[s,v,i]of R){i.style.width=v.w+'px';i.style.height=v.h+'px';$(s).append(i)}adatta();$('res').textContent='Risoluzione piena'}).catch(()=>{if(n===giroI)$('res').textContent='Risoluzione piena non caricata'})}
 const lim=()=>{const r=$('box').getBoundingClientRect();px=Math.min(0,Math.max(px,r.width*(1-z)));py=Math.min(0,Math.max(py,r.height*(1-z)))};
 function disegna(){lim();const r=$('box').getBoundingClientRect(),t='translate('+px+'px,'+py+'px) scale('+z+')';$('sx').style.transform=$('dx').style.transform=t;
   const x=(r.width*pos/100-px)/z;$('sx').style.clipPath='inset(0 '+Math.max(0,r.width-x)+'px 0 0)';
-  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=6}
-function zoom(q,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(6,Math.max(1,z*q));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
+  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=ZM;if(cop)piena(F[cop[0]],F[cop[1]])}
+function zoom(q,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(ZM,Math.max(1,z*q));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
 function fermaA(){clearInterval(timer);timer=0;$('al').setAttribute('aria-pressed','false')}
 const P=new Map();let trasc=null,dist=0;
 $('box').addEventListener('pointerdown',e=>{P.set(e.pointerId,e);fermaA();const l=e.target===$('lin');if(P.size===1){trasc=l||z===1?'lin':'pan';if(l||e.pointerType==='mouse'||z>1)$('box').setPointerCapture(e.pointerId);if(trasc==='lin'&&!l&&e.pointerType==='mouse')muovi(e)}

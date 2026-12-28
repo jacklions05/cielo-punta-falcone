@@ -26,7 +26,11 @@ h2{font-size:1.4rem;font-weight:650;margin:8px 0 12px}h3{font-size:1.1rem;font-w
 .sel select{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);font:500 16px var(--f)}
 .box{position:relative;overflow:hidden;background:#000;border:1px solid var(--rule);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;max-height:82vh;margin:0 auto}
 .box.z{touch-action:none;cursor:grab}
-.box img{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none}
+/* Foto intera sopra la copia allineata: «m» in confronti.json porta i pixel dell'originale (o di «hd») su quelli della copia */
+.box .foto{position:absolute;inset:0;transform-origin:0 0;pointer-events:none}
+.box img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.box .foto img+img{inset:auto;left:0;top:0;max-width:none;transform-origin:0 0}
+.res{position:absolute;left:10px;bottom:10px;padding:3px 10px;border-radius:8px;background:rgba(8,8,10,.78);font-size:.8rem;pointer-events:none}
 #sx{clip-path:inset(0 50% 0 0)}
 .lin{position:absolute;top:0;bottom:0;width:44px;margin-left:-22px;left:50%;border:0;padding:0;background:linear-gradient(var(--acc),var(--acc)) center/2px 100% no-repeat;cursor:ew-resize;touch-action:none}
 .lin::after{content:"‹ ›";position:absolute;left:3px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--acc);color:#1b1206;font:700 17px/36px var(--f);text-align:center}
@@ -54,9 +58,9 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <h2 id="tit" tabindex="-1"></h2>
 <div id="cf">
 <div class="sel"><label>A sinistra<select id="a"></select></label><label>A destra<select id="b"></select></label></div>
-<div class="box" id="box"><img id="dx" alt=""><img id="sx" alt=""><span class="tag" id="tsx"></span><span class="tag" id="tdx"></span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button></div>
+<div class="box" id="box"><div class="foto" id="dx"><img alt=""></div><div class="foto" id="sx"><img alt=""></div><span class="res" id="res" role="status"></span><span class="tag" id="tsx"></span><span class="tag" id="tdx"></span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button></div>
 <div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="sc">Scambia</button></div>
-<p class="nota">Le foto sono allineate sulle stelle: lo stesso punto dello schermo è lo stesso punto di cielo. Il nero ai bordi è fuori dal campo di quella ripresa.</p>
+<p class="nota">Le foto sono allineate sulle stelle: lo stesso punto dello schermo è lo stesso punto di cielo. Ingrandendo si carica la foto intera. Il nero ai bordi è fuori dal campo di quella ripresa.</p>
 </div>
 <h3>In ordine di data</h3><div class="gr" id="gr"></div>
 </div></main>
@@ -66,16 +70,25 @@ const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/fo
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],data=d=>{const p=d.split('-');return +p[2]+' '+MESI[p[1]-1]+' '+p[0]};
 let G=[],g=null,A=0,B=0,pos=50,z=1,px=0,py=0,timer=0;
+const OGG=()=>g,ZM=10;
+/* ---- foto intera quando si ingrandisce ---- */
+const intera={sx:null,dx:null};let giroI=0;
+function togli(){giroI++;for(const s of['sx','dx']){const i=$(s).children[1];if(i)i.remove();intera[s]=null}$('res').textContent=''}
+function adatta(){const w=$('box').clientWidth/OGG().w;for(const s of['sx','dx']){const i=$(s).children[1],v=intera[s];if(i&&v){const m=v.m;i.style.transform='matrix('+[m[0]*w,m[1]*w,m[2]*w,m[3]*w,m[4]*w,m[5]*w].join(',')+')'}}}
+function piena(vs,vd){adatta();if(!vs.m||!vd.m)return;if(z*$('box').clientWidth*Math.min(3,devicePixelRatio||1)<OGG().w*.95||intera.sx)return;
+  const n=++giroI,L=[['sx',vs],['dx',vd]];for(const[s,v]of L)intera[s]=v;$('res').textContent='Carico la risoluzione piena…';
+  Promise.all(L.map(([s,v])=>{const i=new Image();i.alt='';i.src=v.hd||BASE+v.file;return i.decode().then(()=>[s,v,i])})).then(R=>{if(n!==giroI)return;
+    for(const[s,v,i]of R){i.style.width=v.w+'px';i.style.height=v.h+'px';$(s).append(i)}adatta();$('res').textContent='Risoluzione piena'}).catch(()=>{if(n===giroI)$('res').textContent='Risoluzione piena non caricata'})}
 const lim=()=>{const r=$('box').getBoundingClientRect();px=Math.min(0,Math.max(px,r.width*(1-z)));py=Math.min(0,Math.max(py,r.height*(1-z)))};
 function disegna(){lim();const r=$('box').getBoundingClientRect(),t='translate('+px+'px,'+py+'px) scale('+z+')';
   $('sx').style.transform=$('dx').style.transform=t;
   /* il ritaglio segue lo schermo, non l'immagine ingrandita */
   const x=(r.width*pos/100-px)/z;$('sx').style.clipPath='inset(0 '+Math.max(0,r.width-x)+'px 0 0)';
-  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=6}
+  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=ZM;piena(g.voci[A],g.voci[B])}
 const nome=v=>v.chi+' · '+data(v.data)+' · '+v.titolo;
-function scegli(){const a=g.voci[A],b=g.voci[B];$('a').value=A;$('b').value=B;
-  $('sx').src=BASE+a.al;$('dx').src=BASE+b.al;$('sx').alt=nome(a);$('dx').alt=nome(b);$('tsx').textContent=a.chi+(a.ore?' · '+a.ore:'');$('tdx').textContent=b.chi+(b.ore?' · '+b.ore:'')}
-function zoom(k,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(6,Math.max(1,z*k));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
+function scegli(){if(!g.voci[A]||!g.voci[B])return;const a=g.voci[A],b=g.voci[B];$('a').value=A;$('b').value=B;
+  togli();const S=$('sx').firstChild,D=$('dx').firstChild;S.src=BASE+a.al;D.src=BASE+b.al;S.alt=nome(a);D.alt=nome(b);$('tsx').textContent=a.chi+(a.ore?' · '+a.ore:'');$('tdx').textContent=b.chi+(b.ore?' · '+b.ore:'');disegna()}
+function zoom(k,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(ZM,Math.max(1,z*k));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
 function ferma(){clearInterval(timer);timer=0;$('al').setAttribute('aria-pressed','false')}
 const P=new Map();let trasc=null,dist=0;
 $('box').addEventListener('pointerdown',e=>{P.set(e.pointerId,e);ferma();const l=e.target===$('lin');if(P.size===1){trasc=l||z===1?'lin':'pan';if(l||e.pointerType==='mouse'||z>1)$('box').setPointerCapture(e.pointerId);if(trasc==='lin'&&!l&&e.pointerType==='mouse')muovi(e)}
