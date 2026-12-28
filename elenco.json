@@ -1149,39 +1149,39 @@
   "nome": "IC 10, galassia nana irregolare",
   "foto": [
    {
-    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
-    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
-    "titolo": "Versione 5, senza anello verde, base · 5 h 28",
-    "w": 2576,
-    "h": 1816,
-    "byte": 1555192,
+    "file": "IC10/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "anteprima": "anteprime/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "titolo": "Versione 6, base · 5 h 28",
+    "w": 2180,
+    "h": 1600,
+    "byte": 898683,
     "gruppo": "Foto"
    },
    {
-    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
-    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
-    "titolo": "Versione 5, senza anello verde, stelle attenuate · 5 h 28",
-    "w": 2576,
-    "h": 1816,
-    "byte": 1544250,
+    "file": "IC10/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_2_meno_stelle.jpg",
+    "titolo": "Versione 6, stelle attenuate · 5 h 28",
+    "w": 2180,
+    "h": 1600,
+    "byte": 884801,
     "gruppo": "Foto"
    },
    {
-    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
-    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
-    "titolo": "Versione 5, senza anello verde, cielo più scuro · 5 h 28",
-    "w": 2576,
-    "h": 1816,
-    "byte": 1459348,
+    "file": "IC10/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_3_cielo_scuro.jpg",
+    "titolo": "Versione 6, cielo più scuro · 5 h 28",
+    "w": 2180,
+    "h": 1600,
+    "byte": 842186,
     "gruppo": "Foto"
    },
    {
-    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
-    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
-    "titolo": "Versione 5, senza anello verde, più luminosa · 5 h 28",
-    "w": 2576,
-    "h": 1816,
-    "byte": 1703983,
+    "file": "IC10/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
+    "anteprima": "anteprime/IC10_v6_2026_LRGBHa_5h28_ZEUS455_TDIG_4_luminosa.jpg",
+    "titolo": "Versione 6, più luminosa · 5 h 28",
+    "w": 2180,
+    "h": 1600,
+    "byte": 1024254,
     "gruppo": "Foto"
    },
    {
@@ -1201,12 +1201,21 @@
     "byte": 330542
    },
    {
+    "file": "IC10/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "anteprima": "anteprime/IC10_v5_2026_LRGBHa_5h28_ZEUS455_TDIG_1_base.jpg",
+    "titolo": "Versione 5, prova (specchiata) · 5 h 28",
+    "w": 2576,
+    "h": 1816,
+    "byte": 1555192,
+    "gruppo": "Versioni precedenti"
+   },
+   {
     "file": "IC10/J_IC10_2026-12.jpg",
     "anteprima": "anteprime/J_IC10_2026-12.jpg",
     "titolo": "J · Prova VeraLux · dic 2026",
     "w": 2324,
     "h": 1732,
-    "byte": 1103012,
+    "byte": 1103166,
     "gruppo": "Versioni J"
    },
    {
@@ -1215,7 +1224,7 @@
     "titolo": "Dettagli",
     "w": 1854,
     "h": 1716,
-    "byte": 549171
+    "byte": 462689
    }
   ],
   "testi": [
