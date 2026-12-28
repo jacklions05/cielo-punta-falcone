@@ -1879,6 +1879,42 @@
   "tipo": "Nebulose",
   "foto": [
    {
+    "file": "M42/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_1_base.jpg",
+    "titolo": "GSO, base, con il Trapezio visibile · 1 h 51",
+    "w": 4303,
+    "h": 2882,
+    "byte": 2154288,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M42/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_2_contrastata.jpg",
+    "anteprima": "anteprime/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_2_contrastata.jpg",
+    "titolo": "GSO, più contrasto, con il Trapezio visibile · 1 h 51",
+    "w": 4303,
+    "h": 2882,
+    "byte": 1841265,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M42/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_3_delicata.jpg",
+    "anteprima": "anteprime/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_3_delicata.jpg",
+    "titolo": "GSO, delicata, con il Trapezio visibile · 1 h 51",
+    "w": 4303,
+    "h": 2882,
+    "byte": 2437740,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M42/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_4_polveri.jpg",
+    "anteprima": "anteprime/M42_2026_RGB_1h51_37x180s_ASI2600_GSO_4_polveri.jpg",
+    "titolo": "GSO, polveri in evidenza, con il Trapezio visibile · 1 h 51",
+    "w": 4303,
+    "h": 2882,
+    "byte": 2642393,
+    "gruppo": "Foto"
+   },
+   {
     "file": "M42/J_M42_2026-12-15.jpg",
     "anteprima": "anteprime/J_M42_2026-12-15.jpg",
     "titolo": "J · GSO · 15 dic 2026 · 1 h 51",
@@ -1893,8 +1929,7 @@
     "titolo": "Dettagli",
     "w": 2772,
     "h": 1716,
-    "byte": 469156,
-    "chi": "J+C"
+    "byte": 413369
    }
   ],
   "testi": [
