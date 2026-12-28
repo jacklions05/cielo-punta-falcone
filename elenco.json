@@ -766,7 +766,7 @@
     "titolo": "Versione 8, rifatta da zero, base · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1160526,
+    "byte": 1037679,
     "gruppo": "Foto"
    },
    {
@@ -775,7 +775,7 @@
     "titolo": "Versione 8, rifatta da zero, meno stelle · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1128590,
+    "byte": 1005190,
     "gruppo": "Foto"
    },
    {
@@ -784,7 +784,7 @@
     "titolo": "Versione 8, rifatta da zero, cielo più scuro · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1092715,
+    "byte": 973923,
     "gruppo": "Foto"
    },
    {
@@ -793,7 +793,7 @@
     "titolo": "Versione 8, rifatta da zero, più luminosa · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1270599,
+    "byte": 1143859,
     "gruppo": "Foto"
    },
    {
@@ -1469,6 +1469,42 @@
   "nome": "Tripletto del Drago, NGC 5981, 5982 e 5985",
   "foto": [
    {
+    "file": "NGC5982/TriplettoDrago_v5_8h54_GSO_1_base.jpg",
+    "anteprima": "anteprime/TriplettoDrago_v5_8h54_GSO_1_base.jpg",
+    "titolo": "Versione 5, base · 8 h 54",
+    "w": 3576,
+    "h": 2376,
+    "byte": 472691,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_v5_8h54_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/TriplettoDrago_v5_8h54_GSO_2_meno_stelle.jpg",
+    "titolo": "Versione 5, meno stelle · 8 h 54",
+    "w": 3576,
+    "h": 2376,
+    "byte": 468041,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_v5_8h54_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/TriplettoDrago_v5_8h54_GSO_3_cielo_scuro.jpg",
+    "titolo": "Versione 5, cielo più scuro · 8 h 54",
+    "w": 3576,
+    "h": 2376,
+    "byte": 441271,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_v5_8h54_GSO_4_luminosa.jpg",
+    "anteprima": "anteprime/TriplettoDrago_v5_8h54_GSO_4_luminosa.jpg",
+    "titolo": "Versione 5, più luminosa · 8 h 54",
+    "w": 3576,
+    "h": 2376,
+    "byte": 527136,
+    "gruppo": "Foto"
+   },
+   {
     "file": "NGC5982/TriplettoDrago_8h54_GSO_v4a_naturale.jpg",
     "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v4a_naturale.jpg",
     "titolo": "Versione 4, galassia centrale senza grumi · 8 h 54",
@@ -1552,6 +1588,14 @@
     "h": 2643,
     "byte": 2190041,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_v5_dettagli.jpg",
+    "anteprima": "anteprime/TriplettoDrago_v5_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 906,
+    "byte": 133717
    }
   ],
   "testi": [
@@ -2051,7 +2095,7 @@
     "titolo": "GSO, base · 1 h 31",
     "w": 3876,
     "h": 2626,
-    "byte": 2392216,
+    "byte": 2149325,
     "gruppo": "Foto"
    },
    {
@@ -2060,7 +2104,7 @@
     "titolo": "GSO, meno stelle · 1 h 31",
     "w": 3876,
     "h": 2626,
-    "byte": 2389905,
+    "byte": 2147076,
     "gruppo": "Foto"
    },
    {
@@ -2069,7 +2113,7 @@
     "titolo": "GSO, cielo più scuro · 1 h 31",
     "w": 3876,
     "h": 2626,
-    "byte": 2095069,
+    "byte": 1851421,
     "gruppo": "Foto"
    },
    {
@@ -2078,7 +2122,7 @@
     "titolo": "GSO, più luminosa · 1 h 31",
     "w": 3876,
     "h": 2626,
-    "byte": 2746642,
+    "byte": 2526541,
     "gruppo": "Foto"
    },
    {
@@ -2162,7 +2206,7 @@
     "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, base · 5 h 57",
     "w": 2076,
     "h": 3016,
-    "byte": 656495,
+    "byte": 550441,
     "gruppo": "Foto"
    },
    {
@@ -2171,7 +2215,7 @@
     "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, meno stelle · 5 h 57",
     "w": 2076,
     "h": 3016,
-    "byte": 642602,
+    "byte": 536285,
     "gruppo": "Foto"
    },
    {
@@ -2180,7 +2224,7 @@
     "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, cielo più scuro · 5 h 57",
     "w": 2076,
     "h": 3016,
-    "byte": 587415,
+    "byte": 480885,
     "gruppo": "Foto"
    },
    {
@@ -2189,7 +2233,7 @@
     "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, più luminosa · 5 h 57",
     "w": 2076,
     "h": 3016,
-    "byte": 779742,
+    "byte": 673035,
     "gruppo": "Foto"
    },
    {
@@ -2469,7 +2513,7 @@
     "titolo": "GSO, base · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2444243,
+    "byte": 2199009,
     "gruppo": "Foto"
    },
    {
@@ -2478,7 +2522,7 @@
     "titolo": "GSO, meno stelle · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2441275,
+    "byte": 2196803,
     "gruppo": "Foto"
    },
    {
@@ -2487,7 +2531,7 @@
     "titolo": "GSO, cielo più scuro · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2160853,
+    "byte": 1907617,
     "gruppo": "Foto"
    },
    {
@@ -2496,7 +2540,7 @@
     "titolo": "GSO, aloni deboli in evidenza · 3 h 20",
     "w": 2876,
     "h": 3276,
-    "byte": 2931542,
+    "byte": 2698290,
     "gruppo": "Foto"
    },
    {
