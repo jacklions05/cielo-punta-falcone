@@ -1012,6 +1012,42 @@
   "nome": "NGC 3718, la galassia deformata",
   "foto": [
    {
+    "file": "NGC3718/NGC3718_v4_2026_LRGB_4h51_TDIG_1_base.jpg",
+    "anteprima": "anteprime/NGC3718_v4_2026_LRGB_4h51_TDIG_1_base.jpg",
+    "titolo": "Versione 4, base · 4 h 51",
+    "w": 4046,
+    "h": 2806,
+    "byte": 750016,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC3718/NGC3718_v4_2026_LRGB_4h51_TDIG_2_meno_stelle.jpg",
+    "anteprima": "anteprime/NGC3718_v4_2026_LRGB_4h51_TDIG_2_meno_stelle.jpg",
+    "titolo": "Versione 4, meno stelle · 4 h 51",
+    "w": 4046,
+    "h": 2806,
+    "byte": 747928,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC3718/NGC3718_v4_2026_LRGB_4h51_TDIG_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/NGC3718_v4_2026_LRGB_4h51_TDIG_3_cielo_scuro.jpg",
+    "titolo": "Versione 4, cielo più scuro · 4 h 51",
+    "w": 4046,
+    "h": 2806,
+    "byte": 700308,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC3718/NGC3718_v4_2026_LRGB_4h51_TDIG_4_code_deboli.jpg",
+    "anteprima": "anteprime/NGC3718_v4_2026_LRGB_4h51_TDIG_4_code_deboli.jpg",
+    "titolo": "Versione 4, code deboli in evidenza · 4 h 51",
+    "w": 4046,
+    "h": 2806,
+    "byte": 797968,
+    "gruppo": "Foto"
+   },
+   {
     "file": "NGC3718/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v3_fondo_scuro.jpg",
     "anteprima": "anteprime/NGC3718_2026_LRGB_4h51_ZEUS455_TDIG_v3_fondo_scuro.jpg",
     "titolo": "TDIG, versione 3 con cielo più scuro · 4 h 51",
@@ -1061,6 +1097,14 @@
     "w": 1854,
     "h": 1716,
     "byte": 149555
+   },
+   {
+    "file": "NGC3718/NGC3718_v4_dettagli.jpg",
+    "anteprima": "anteprime/NGC3718_v4_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 241828
    }
   ],
   "testi": [
