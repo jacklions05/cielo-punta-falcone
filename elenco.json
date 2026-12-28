@@ -1000,6 +1000,36 @@
   "nome": "NGC 3079 e il quasar doppio",
   "foto": [
    {
+    "file": "NGC3079/JC_NGC3079_2026-12-28_v1_nitida.jpg",
+    "anteprima": "anteprime/JC_NGC3079_2026-12-28_v1_nitida.jpg",
+    "titolo": "J+C · TDIG, nitida, stelle piccole · 28 dic 2026 · 6 h 21",
+    "w": 3189,
+    "h": 2446,
+    "byte": 1446533,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
+    "file": "NGC3079/JC_NGC3079_2026-12-28_v2_naturale.jpg",
+    "anteprima": "anteprime/JC_NGC3079_2026-12-28_v2_naturale.jpg",
+    "titolo": "J+C · TDIG, naturale, galassia a mezza nitidezza · 28 dic 2026 · 6 h 21",
+    "w": 3189,
+    "h": 2446,
+    "byte": 1343663,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
+    "file": "NGC3079/JC_NGC3079_2026-12-28_v3_stelle_naturali.jpg",
+    "anteprima": "anteprime/JC_NGC3079_2026-12-28_v3_stelle_naturali.jpg",
+    "titolo": "J+C · TDIG, galassia nitida, stelle naturali · 28 dic 2026 · 6 h 21",
+    "w": 3189,
+    "h": 2446,
+    "byte": 1345716,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
     "file": "NGC3079/NGC3079_2026_RGB_5h07_ZEUS455_TDIG_v2_fondo_scuro.jpg",
     "anteprima": "anteprime/NGC3079_2026_RGB_5h07_ZEUS455_TDIG_v2_fondo_scuro.jpg",
     "titolo": "TDIG, versione 2 con cielo più scuro · 5 h 07",
