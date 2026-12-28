@@ -521,13 +521,49 @@
   "nome": "IC 342, la galassia nascosta",
   "foto": [
    {
+    "file": "IC342/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_1_base.jpg",
+    "titolo": "Versione 8, rifatta da zero, base · 7 h 15",
+    "w": 3776,
+    "h": 3476,
+    "byte": 1224773,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC342/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_2_meno_stelle.jpg",
+    "titolo": "Versione 8, rifatta da zero, meno stelle · 7 h 15",
+    "w": 3776,
+    "h": 3476,
+    "byte": 1196769,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC342/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_3_cielo_scuro.jpg",
+    "titolo": "Versione 8, rifatta da zero, cielo più scuro · 7 h 15",
+    "w": 3776,
+    "h": 3476,
+    "byte": 1147301,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "IC342/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_4_luminosa.jpg",
+    "anteprima": "anteprime/IC342_v8_2026_RGB_7h15_145x180s_ASI2600_GSO_4_luminosa.jpg",
+    "titolo": "Versione 8, rifatta da zero, più luminosa · 7 h 15",
+    "w": 3776,
+    "h": 3476,
+    "byte": 1342724,
+    "gruppo": "Foto"
+   },
+   {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7.jpg",
     "anteprima": "anteprime/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7.jpg",
     "titolo": "Versione 7, colori rifatti · 7 h 15",
     "w": 4440,
     "h": 3710,
     "byte": 1879720,
-    "gruppo": "Foto"
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v7_delicata.jpg",
@@ -536,7 +572,7 @@
     "w": 4440,
     "h": 3710,
     "byte": 1855936,
-    "gruppo": "Foto"
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO_v6.jpg",
@@ -545,7 +581,7 @@
     "w": 4440,
     "h": 3710,
     "byte": 1911894,
-    "gruppo": "Foto"
+    "gruppo": "Versioni precedenti"
    },
    {
     "file": "IC342/IC342_2026_RGB_7h15_145xRGB_ASI2600_GSO.jpg",
@@ -625,8 +661,8 @@
     "anteprima": "anteprime/IC342_dettagli.jpg",
     "titolo": "Dettagli",
     "w": 2772,
-    "h": 906,
-    "byte": 293712
+    "h": 1716,
+    "byte": 450637
    }
   ],
   "testi": [
