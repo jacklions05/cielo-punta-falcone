@@ -1434,6 +1434,26 @@
     "h": 2657,
     "byte": 2591832,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M27/JC_M27_2026-12-28_nitidezza_e_rumore.jpg",
+    "anteprima": "anteprime/JC_M27_2026-12-28_nitidezza_e_rumore.jpg",
+    "titolo": "J+C · Versione J finale con sharpening e denoise · 8 h 39",
+    "w": 3545,
+    "h": 3096,
+    "byte": 4019038,
+    "gruppo": "Versioni J",
+    "chi": "J+C"
+   },
+   {
+    "file": "M27/JC_M27_2026-12-28_nitidezza_centro_morbido.jpg",
+    "anteprima": "anteprime/JC_M27_2026-12-28_nitidezza_centro_morbido.jpg",
+    "titolo": "J+C · Versione J finale con sharpening e denoise, centro meno bruciato · 8 h 39",
+    "w": 3545,
+    "h": 3096,
+    "byte": 4009288,
+    "gruppo": "Versioni J",
+    "chi": "J+C"
    }
   ],
   "tipo": "Nebulose",
