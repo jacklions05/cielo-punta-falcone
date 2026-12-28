@@ -2121,6 +2121,26 @@
   ],
   "foto": [
    {
+    "file": "MARTE/C_Marte_2026-12-27_T0_piu_93min_piu_dettaglio.jpg",
+    "anteprima": "anteprime/C_Marte_2026-12-27_T0_piu_93min_piu_dettaglio.jpg",
+    "titolo": "Marte, più dettaglio · T0 + 1 h 33 min",
+    "w": 600,
+    "h": 600,
+    "byte": 37147,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
+   {
+    "file": "MARTE/C_Marte_2026-12-27_T0_piu_145min_piu_dettaglio.jpg",
+    "anteprima": "anteprime/C_Marte_2026-12-27_T0_piu_145min_piu_dettaglio.jpg",
+    "titolo": "Marte, più dettaglio · T0 + 2 h 25 min",
+    "w": 600,
+    "h": 600,
+    "byte": 36839,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
+   {
     "file": "MARTE/Marte_2026-12-27_rotazione_T0.mp4",
     "anteprima": "anteprime/Marte_2026-12-27_rotazione_T0_video.jpg",
     "titolo": "Video: rotazione in 13 riprese · 27 dicembre 2026",
@@ -2165,6 +2185,16 @@
    }
   ],
   "foto": [
+   {
+    "file": "SATURNO/C_Saturno_2026-12-26_T0_piu_130min_piu_dettaglio.jpg",
+    "anteprima": "anteprime/C_Saturno_2026-12-26_T0_piu_130min_piu_dettaglio.jpg",
+    "titolo": "Saturno, più dettaglio · 26 dicembre 2026 · T0 + 2 h 10 min",
+    "w": 1400,
+    "h": 720,
+    "byte": 85333,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
    {
     "file": "SATURNO/Saturno_2026-12-26_rotazione_T0.mp4",
     "anteprima": "anteprime/Saturno_2026-12-26_rotazione_T0_video.jpg",
@@ -2334,6 +2364,36 @@
   "nome": "M65 e M66",
   "tipo": "Galassie",
   "foto": [
+   {
+    "file": "M65/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v1_naturale.jpg",
+    "anteprima": "anteprime/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v1_naturale.jpg",
+    "titolo": "Luminanza TDIG con SBIG e colori GSO, naturale · 2 h 59",
+    "w": 3699,
+    "h": 2325,
+    "byte": 918908,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
+   {
+    "file": "M65/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v2_dettaglio.jpg",
+    "anteprima": "anteprime/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v2_dettaglio.jpg",
+    "titolo": "Luminanza TDIG con SBIG e colori GSO, più dettaglio · 2 h 59",
+    "w": 3699,
+    "h": 2325,
+    "byte": 922195,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
+   {
+    "file": "M65/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v3_parti_deboli.jpg",
+    "anteprima": "anteprime/M65_M66_2026_LRGB_2h59_SBIG-TDIG_ASI2600-GSO_v3_parti_deboli.jpg",
+    "titolo": "Luminanza TDIG con SBIG e colori GSO, parti deboli in evidenza · 2 h 59",
+    "w": 3699,
+    "h": 2325,
+    "byte": 1162214,
+    "gruppo": "Foto",
+    "chi": "C"
+   },
    {
     "file": "M65/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_1_base.jpg",
     "anteprima": "anteprime/M65_M66_2026_RGB_1h31_91x60s_ASI2600_GSO_1_base.jpg",
