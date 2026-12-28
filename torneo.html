@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Torneo delle foto</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a0708'/%3E%3Cpath d='M10 14h16v16h14M10 46h16V30M40 30h14' fill='none' stroke='%23f0b35e' stroke-width='5'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b0b0c">
+<style>
+:root{--bg:#0b0b0c;--pan:#141416;--rule:#2b2b30;--ink:#ecebe7;--muted:#a3a199;--acc:#f0b35e;--ci:#8fc7ff;--f:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--f)}
+a{color:var(--ci)}[hidden]{display:none!important}
+h2:focus{outline:none}
+:focus-visible:not(h2){outline:2px solid var(--acc);outline-offset:2px}
+header{border-bottom:1px solid var(--rule);padding:12px 16px;display:flex;align-items:center;gap:12px}
+h1{margin:0;font-size:1.25rem;font-weight:650;flex:1}
+.torna{border:1px solid #7a5422;background:#2a2216;color:#f3d9a8;border-radius:10px;padding:.45rem .8rem;text-decoration:none;font-size:.9rem;white-space:nowrap}
+main{max-width:1280px;margin:0 auto;padding:12px 16px 48px}
+h2{font-size:1.4rem;font-weight:650;margin:8px 0 6px}h3{font-size:1.1rem;font-weight:650;margin:28px 0 10px}
+p{max-width:70ch}.nota{color:var(--muted);font-size:.9rem;margin:8px 0}
+button,.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--pan);color:var(--ink);font:500 .95rem var(--f);text-decoration:none;cursor:pointer}
+button.pr,.bt.pr{background:var(--acc);border-color:var(--acc);color:#1b1206;font-weight:650}
+button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1b1206}
+.cmd{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.li{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.li a{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none}
+.li img{width:72px;height:54px;object-fit:cover;border-radius:6px;background:#000;display:block}
+.li b{font-weight:600;display:block}.li span{color:var(--muted);font-size:.88rem}.li em{font-style:normal;font-size:.88rem;color:var(--acc);text-align:right}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:10px}
+.gr button{display:block;padding:0;overflow:hidden;position:relative;background:#000}
+.gr img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gr button[aria-pressed=true]{border-color:#d8593f;background:#000}.gr button[aria-pressed=true] img{opacity:.25}
+.gr button[aria-pressed=true]::after{content:"Fuori";position:absolute;inset:0;display:grid;place-items:center;color:#ff9c86;font-weight:650}
+.box{position:relative;overflow:hidden;background:#000;border:1px solid var(--rule);border-radius:12px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;margin:0 auto}
+.box.z{touch-action:none;cursor:grab}
+.box img{position:absolute;inset:0;width:100%;height:100%;transform-origin:0 0;pointer-events:none}
+#sx{clip-path:inset(0 50% 0 0)}
+.lin{position:absolute;top:0;bottom:0;width:44px;min-height:0;margin-left:-22px;left:50%;border:0;border-radius:0;padding:0;background:linear-gradient(var(--acc),var(--acc)) center/2px 100% no-repeat;cursor:ew-resize;touch-action:none}
+.lin::after{content:"‹ ›";position:absolute;left:3px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:50%;background:var(--acc);color:#1b1206;font:700 17px/36px var(--f);text-align:center}
+.tag{position:absolute;top:10px;max-width:46%;padding:3px 10px;border-radius:8px;background:rgba(8,8,10,.78);font-size:.85rem;font-weight:600;pointer-events:none}
+#tsx{left:10px}#tdx{right:10px;text-align:right}
+.car{position:absolute;inset:auto 0 12px;text-align:center;font-size:.9rem;pointer-events:none}.car span{background:rgba(8,8,10,.85);padding:4px 12px;border-radius:8px}
+.voto{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;padding:10px 0;background:var(--bg)}
+.voto button{min-height:54px}
+progress{width:100%;height:6px;accent-color:var(--acc);display:block;margin:6px 0 10px}
+.pod{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:12px 0}
+.pod article{background:var(--pan);border:1px solid var(--rule);border-radius:12px;overflow:hidden}.pod article:first-child{border-color:var(--acc)}
+.pod img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#000}.pod div{padding:10px 12px}.pod p{margin:2px 0;color:var(--muted);font-size:.88rem}
+.chi{display:inline-block;margin-right:8px;padding:0 9px;border-radius:7px;font-weight:700;background:var(--acc);color:#1b1206}.chi.C{background:var(--ci)}
+ol.cl{padding-left:1.6rem}ol.cl li{margin:4px 0}
+.neri{display:grid;grid-template-columns:repeat(5,1fr);background:#000;border:1px solid var(--rule);gap:18px;padding:18px;max-width:640px}
+.neri i{aspect-ratio:1;display:block}.num{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;gap:18px;padding:6px 18px;color:var(--muted);font-size:.85rem;text-align:center}
+</style>
+<script>
+(function(){var no=false;try{no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
+if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
+</script>
+</head>
+<body>
+<header><h1>Torneo delle foto</h1><a class="torna" id="ind" href="oscura.html">← Tutte le foto</a></header>
+<main>
+<p id="st" class="nota">Carico le foto…</p>
+
+<section id="home" hidden>
+<p>Due foto alla volta, scegli la migliore. Una foto esce solo alla <b>seconda sconfitta</b>, così una buona non sparisce perché ha incontrato subito la più forte.</p>
+<p class="nota">Prima giocano tra loro le foto J, poi le J+C, poi le C. Le due migliori di ogni gruppo vanno in finale. Autore e titolo restano nascosti fino alla fine. Il punteggio resta su questo dispositivo.</p>
+<div class="cmd"><a class="bt" href="#schermo">Prova lo schermo</a></div>
+<div id="lista"></div>
+</section>
+
+<section id="scr" hidden>
+<h2 id="t1" tabindex="-1"></h2><p id="n1"></p>
+<div class="cmd"><button type="button" class="pr" id="via">Comincia</button></div>
+<h3>Vuoi togliere subito le peggiori?</h3><p class="nota">Tocca quelle che non vincerebbero mai: avrai meno sfide. Puoi anche saltare.</p>
+<div class="gr" id="gr"></div>
+</section>
+
+<section id="gio" hidden>
+<h2 id="t2" tabindex="-1"></h2><p class="nota" id="fase"></p><progress id="bar" max="100" value="0" aria-label="Avanzamento"></progress>
+<div class="box" id="box"><img id="dx" alt="Foto di destra"><img id="sx" alt="Foto di sinistra"><span class="tag" id="tsx">Sinistra</span><span class="tag" id="tdx">Destra</span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><div class="car" id="car"><span>Carico le due foto…</span></div></div>
+<div class="voto"><button type="button" class="pr" id="vs">Meglio sinistra</button><button type="button" id="vp">Pari</button><button type="button" class="pr" id="vd">Meglio destra</button></div>
+<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="an">Annulla l’ultima</button></div>
+<p class="nota">Sul computer: 1 sinistra, 2 destra, 0 pari. Puoi chiudere e riprendere quando vuoi.</p>
+</section>
+
+<section id="fin" hidden>
+<h2 id="t3" tabindex="-1"></h2><p class="nota" id="n3"></p>
+<div class="pod" id="pod"></div>
+<div class="cmd"><button type="button" class="pr" id="inv">Copia il risultato</button><button type="button" id="nuo" hidden></button><button type="button" id="an2">Annulla l’ultima scelta</button><button type="button" id="ric">Rifai da capo</button></div>
+<p class="nota" id="inf" role="status"></p>
+<h3>Classifica</h3><ol class="cl" id="cl"></ol>
+</section>
+
+<section id="sch" hidden>
+<h2 tabindex="-1" id="t4">Prova lo schermo</h2>
+<p>Metti la pagina al buio, con la luminosità che usi di solito. Qual è il primo quadrato che si stacca dal nero?</p>
+<div class="neri" id="neri"></div><div class="num" id="num" aria-hidden="true"></div>
+<ul>
+<li><b>Vedi 4 o 8:</b> lo schermo mostra bene i toni scuri. Va bene per giudicare il cielo.</li>
+<li><b>Solo da 16 in su:</b> chiude i neri. Cieli e aloni deboli ti sembreranno più neri di come sono nel file.</li>
+<li><b>Anche il fondo attorno ai quadrati è grigio:</b> è la luce dello schermo, normale su un monitor LCD. Non è un difetto della foto.</li>
+</ul>
+<p id="gam"></p>
+<p class="nota">Per un torneo equo usa sempre lo stesso schermo, con luminosità fissa, filtro luce blu spento e, sui Samsung, la modalità schermo «Naturale» invece di «Vivace».</p>
+<div class="cmd"><a class="bt" href="#">Torna al torneo</a></div>
+</section>
+</main>
+<script>
+/* Dati nel ramo «foto»: confronti.json (campi facoltativi per il torneo: «cat» della voce, «torneo»:0 dell'oggetto, «hd» = versione senza perdita) e vincitori.json */
+const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/',MEM='pf-torneo-1';
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],data=d=>{const p=d.split('-');return +p[2]+' '+MESI[p[1]-1]+' '+p[0]};
+const src=v=>v.hd||BASE+v.al;
+/* sigla breve e stabile di una foto, dal nome del file */
+const sig=s=>{let a=5381,b=52711;for(let i=0;i<s.length;i++){a=(a*33^s.charCodeAt(i))>>>0;b=(b*31^s.charCodeAt(i))>>>0}return(a.toString(36)+b.toString(36)).slice(0,7)};
+let MM={};try{MM=JSON.parse(localStorage.getItem(MEM))||{}}catch(e){}
+const salva=()=>{try{localStorage.setItem(MEM,JSON.stringify(MM))}catch(e){}};
+let K=[],F={},W={},k=null,cop=null;
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+
+/* ---- regole ----
+   Stato salvato: p = foto in gara (sigle), v = tolte prima di iniziare, s = seme, m = sfide [a,b,esito] con esito 1 vince a, 2 vince b, 0 pari.
+   Tutto il resto si ricava ripercorrendo le sfide, quindi annullare vuol dire togliere l'ultima. */
+const caso=(s,x)=>sig(s+x);
+function girone(foto,meta,pool,seme){ /* pool: sfide ancora da leggere, in ordine */
+  const per={},n={},in_={},ordine=[],viste={};let gioc=0;for(const f of foto){per[f]=0;n[f]=0;in_[f]=1}
+  const cop_=(a,b)=>a<b?a+b:b+a;
+  for(;;){const vivi=foto.filter(f=>in_[f]);
+    if(vivi.length<=meta)return{fine:true,vivi,ordine,per,n,gioc};
+    let best=null,bp=1/0;
+    for(let i=0;i<vivi.length;i++)for(let j=i+1;j<vivi.length;j++){const a=vivi[i],b=vivi[j],t=viste[cop_(a,b)]||{g:0,p:0};if(t.p)continue;
+      const c=t.g*1e6+Math.abs(per[a]-per[b])*1e4+(n[a]+n[b])*100+parseInt(caso(seme,cop_(a,b)).slice(0,3),36)/46656*99;if(c<bp){bp=c;best=[a,b]}}
+    if(!best)return{fine:true,vivi,ordine,per,n,gioc,pari:true};
+    if(!pool.length){if(parseInt(caso(seme+gioc,best[0]+best[1]).slice(-1),36)%2)best.reverse();
+      return{fine:false,sfida:best,vivi,ordine,per,n,gioc,manca:vivi.reduce((s,f)=>s+2-per[f],0)-(meta>1?meta*1.5:1)}}
+    const[a,b,r]=pool.shift(),c=cop_(a,b),t=viste[c]||(viste[c]={g:0,p:0});gioc++;t.g++;n[a]++;n[b]++;
+    if(r===0)t.p=1;else{const q=r===1?b:a;if(++per[q]>=2){in_[q]=0;ordine.push(q)}}}}
+const NG={J:'foto J','J+C':'foto J+C',C:'foto C'};
+function stato(t){
+  const foto=t.p.filter(f=>F[f]&&!t.v.includes(f)),pool=t.m.filter(x=>F[x[0]]&&F[x[1]]).map(x=>[...x]),fuori=[...t.v].reverse();
+  let fin=[],elim=[],fatte=0,stima=0,cor=null;
+  const gr=['J','J+C','C'].map(c=>[c,foto.filter(f=>F[f].chi===c)]).filter(g=>g[1].length);
+  if(foto.length<=4||gr.length<2)fin=foto;
+  else for(const[c,l]of gr){if(l.length<3){fin.push(...l);continue}
+    if(cor){stima+=2*l.length-3;fin.push(...l.slice(0,2));continue}
+    const g=girone(l,2,pool,t.s+c);fatte+=g.gioc;if(g.fine){fin.push(...g.vivi.sort((a,b)=>g.per[a]-g.per[b]).slice(0,g.pari?3:2));elim.push(...g.ordine,...(g.pari?g.vivi.slice(3):[]))}
+    else{cor={...g,nome:'Gruppo '+NG[c]+': passano le due migliori'};stima+=Math.max(1,g.manca)}}
+  if(cor)return{sfida:cor.sfida,nome:cor.nome,resta:cor.vivi.length,fatte,stima:stima+2*fin.length};
+  const g=girone(fin,1,pool,t.s+'F');fatte+=g.gioc;
+  if(!g.fine)return{sfida:g.sfida,nome:gr.length>1&&foto.length>4?'Finale tra le migliori dei gruppi':'Tutte insieme',resta:g.vivi.length,fatte,stima:Math.max(1,g.manca)};
+  return{fine:true,primi:g.vivi.length,cl:[...g.vivi.sort((a,b)=>g.per[a]-g.per[b]),...g.ordine.reverse(),...elim.reverse(),...fuori],fatte}}
+
+/* ---- elenco delle gare ---- */
+function prepara(G){for(const o of G){if(o.torneo===0)continue;const cat={};
+    for(const v of o.voci){const s=sig(v.file);F[s]={...v,o};(cat[v.cat||'']=cat[v.cat||'']||[]).push(s)}
+    const c=Object.keys(cat).filter(x=>cat[x].length>1);
+    for(const x of c)K.push({id:o.id+(x?'~'+slug(x):''),o,cat:x,foto:cat[x]});
+    if(c.length>1)K.push({id:o.id+'~finale',o,cat:'Finale tra le categorie',figli:c.map(x=>o.id+(x?'~'+slug(x):'')),foto:[]})}}
+const esito=q=>{const t=MM[q.id];return t&&t.via?stato(t):null};
+function fotoDi(q){if(!q.figli)return q.foto;const r=[];for(const f of q.figli){const e=esito(K.find(x=>x.id===f));if(!e||!e.fine)return[];r.push(e.cl[0])}return r}
+const nomeK=q=>q.o.nome.split(',')[0]+(q.cat?' · '+q.cat:'');
+const nome=v=>v.titolo+' · '+data(v.data)+(v.ore?' · '+v.ore:'');
+function mostra(id,t){for(const s of['home','scr','gio','fin','sch'])$(s).hidden=s!==id;$('ind').href=id==='home'?'oscura.html':'#';$('ind').textContent=id==='home'?'← Tutte le foto':'← Tutte le gare';if(t){scrollTo(0,0);$(t).focus({preventScroll:true})}}
+function home(){const L=$('lista');L.replaceChildren();const ul=el('ul','li');
+  for(const q of K){const f=fotoDi(q),e=esito(q),li=el('li'),a=el('a'),m=el('img'),d=el('div');a.href='#'+q.id;m.loading='lazy';m.alt='';
+    const w=W[q.id],best=e&&e.fine?e.cl[0]:w&&w.top.map(sig).find(x=>F[x]);m.src=BASE+(best?F[best]:q.figli?q.o.voci[0]:F[q.foto[0]]).ant;
+    d.append(el('b','',nomeK(q)),el('span','',q.figli?(f.length?f.length+' vincitori':'Si apre quando le categorie sono finite'):f.length+' foto'));
+    a.append(m,d,el('em','',e?e.fine?'Finito':'Fatte '+e.fatte+', circa '+Math.ceil(e.stima)+' da fare':w?'Vincitore registrato':''));li.append(a);ul.append(li)}
+  L.append(ul);mostra('home')}
+function apri(){fermaA();const h=decodeURIComponent(location.hash.slice(1));
+  if(h==='schermo'){mostra('sch','t4');return}
+  if(h.startsWith('r=')){importa(h.slice(2));return}
+  k=K.find(q=>q.id.toLowerCase()===h.toLowerCase());if(!k){if(h)history.replaceState(null,'',location.pathname);document.title='Torneo delle foto';home();return}
+  document.title=nomeK(k)+' · Torneo delle foto';const e=esito(k);if(!e)scrematura();else if(e.fine)finale(e);else gioca(e,true)}
+function scrematura(){const f=fotoDi(k),t={p:[...f],v:[],m:[],s:Math.random().toString(36).slice(2,7)};$('t1').textContent=nomeK(k);
+  const n=()=>{const r=f.length-t.v.length;$('n1').textContent=f.length?r+' foto in gara, al massimo circa '+Math.max(1,2*r-1)+' sfide.':'Prima finisci le singole categorie di questo oggetto.';$('via').disabled=r<2};n();
+  const G=$('gr');G.replaceChildren();[...f].sort((a,b)=>caso(t.s,a)<caso(t.s,b)?-1:1).forEach((s,i)=>{const b=el('button'),m=el('img');b.type='button';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Foto '+(i+1)+', togli dalla gara');m.src=BASE+F[s].ant;m.alt='';m.loading='lazy';b.append(m);
+    b.onclick=()=>{const i=t.v.indexOf(s);i<0?t.v.push(s):t.v.splice(i,1);b.setAttribute('aria-pressed',String(i<0));n()};G.append(b)});
+  $('via').onclick=()=>{t.via=1;MM[k.id]=t;salva();gioca(stato(t),true)};mostra('scr','t1')}
+
+/* ---- sfida ---- */
+let pos=50,z=1,px=0,py=0,timer=0,pronta=false,giro=0;
+function gioca(e,su){cop=e.sfida;const a=F[cop[0]],b=F[cop[1]],o=k.o;$('t2').textContent=nomeK(k);
+  $('fase').textContent=e.nome+'. '+e.resta+' ancora in gara, circa '+Math.ceil(e.stima)+' sfide alla fine.';$('bar').value=100*e.fatte/(e.fatte+e.stima);
+  mostra('gio',su?'t2':'');fermaA();$('box').style.aspectRatio=o.w+' / '+o.h;$('box').style.maxWidth='calc(68vh * '+(o.w/o.h)+')';
+  $('an').disabled=!MM[k.id].m.length;pronta=false;bott();$('car').hidden=false;$('car').firstChild.textContent='Carico le due foto…';const g=++giro;$('sx').style.visibility=$('dx').style.visibility='hidden';
+  /* si parte dalla parte di cielo che c'è in tutte e due, senza bordi neri */
+  const A=a.dentro||[0,0,1,1],B=b.dentro||[0,0,1,1],x0=Math.max(A[0],B[0]),y0=Math.max(A[1],B[1]),x1=Math.min(A[2],B[2]),y1=Math.min(A[3],B[3]),r=$('box').getBoundingClientRect();
+  z=x1>x0&&y1>y0?Math.min(2.5,Math.max(1,1/(x1-x0),1/(y1-y0))):1;px=r.width*(.5-z*(x0+x1)/2);py=r.height*(.5-z*(y0+y1)/2);if(z===1)px=py=0;pos=50;
+  Promise.all([['sx',a],['dx',b]].map(([i,v])=>new Promise((ok,no)=>{const m=$(i);m.onload=ok;m.onerror=no;m.src=src(v);if(m.complete&&m.naturalWidth)ok()}))).then(()=>{if(g!==giro)return;$('sx').style.visibility=$('dx').style.visibility='';$('car').hidden=true;pronta=true;bott()},()=>{if(g===giro)$('car').firstChild.textContent='Una foto non si carica. Controlla la rete e ricarica la pagina.'});
+  disegna()}
+const bott=()=>{for(const i of['vs','vp','vd'])$(i).disabled=!pronta};
+function vota(r){if(!pronta||$('gio').hidden)return;pronta=false;MM[k.id].m.push([cop[0],cop[1],r]);salva();const e=stato(MM[k.id]);if(e.fine)finale(e);else gioca(e)}
+function annulla(){const t=MM[k.id];t.m.pop();salva();const e=stato(t);if(e.fine)finale(e);else gioca(e)}
+$('vs').onclick=()=>vota(1);$('vd').onclick=()=>vota(2);$('vp').onclick=()=>vota(0);$('an').onclick=$('an2').onclick=annulla;
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const v={1:1,2:2,0:0}[e.key];if(v!=null)vota(v)});
+const lim=()=>{const r=$('box').getBoundingClientRect();px=Math.min(0,Math.max(px,r.width*(1-z)));py=Math.min(0,Math.max(py,r.height*(1-z)))};
+function disegna(){lim();const r=$('box').getBoundingClientRect(),t='translate('+px+'px,'+py+'px) scale('+z+')';$('sx').style.transform=$('dx').style.transform=t;
+  const x=(r.width*pos/100-px)/z;$('sx').style.clipPath='inset(0 '+Math.max(0,r.width-x)+'px 0 0)';
+  $('lin').style.left=pos+'%';$('lin').setAttribute('aria-valuenow',Math.round(pos));$('box').classList.toggle('z',z>1);$('me').disabled=z<=1;$('pi').disabled=z>=6}
+function zoom(q,cx,cy){const r=$('box').getBoundingClientRect();if(cx==null){cx=r.width/2;cy=r.height/2}const n=Math.min(6,Math.max(1,z*q));px=cx-(cx-px)*n/z;py=cy-(cy-py)*n/z;z=n;disegna()}
+function fermaA(){clearInterval(timer);timer=0;$('al').setAttribute('aria-pressed','false')}
+const P=new Map();let trasc=null,dist=0;
+$('box').addEventListener('pointerdown',e=>{P.set(e.pointerId,e);fermaA();const l=e.target===$('lin');if(P.size===1){trasc=l||z===1?'lin':'pan';if(l||e.pointerType==='mouse'||z>1)$('box').setPointerCapture(e.pointerId);if(trasc==='lin'&&!l&&e.pointerType==='mouse')muovi(e)}
+  if(P.size===2){const[p,q]=[...P.values()];dist=Math.hypot(p.clientX-q.clientX,p.clientY-q.clientY);trasc='due'}});
+function muovi(e){const r=$('box').getBoundingClientRect();pos=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100));disegna()}
+$('box').addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;if(trasc==='pan'){px+=e.clientX-p.clientX;py+=e.clientY-p.clientY;disegna()}else if(trasc==='lin')muovi(e);P.set(e.pointerId,e);
+  if(trasc==='due'&&P.size===2){const[a,b]=[...P.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=$('box').getBoundingClientRect();if(dist)zoom(d/dist,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);dist=d}});
+for(const t of['pointerup','pointercancel'])$('box').addEventListener(t,e=>{P.delete(e.pointerId);if(!P.size)trasc=null});
+$('box').addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+$('box').addEventListener('wheel',e=>{if(!e.ctrlKey&&z===1&&!e.altKey)return;e.preventDefault();const r=$('box').getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+$('lin').addEventListener('keydown',e=>{const q={ArrowLeft:-2,ArrowRight:2,Home:-100,End:100}[e.key];if(!q)return;e.preventDefault();fermaA();pos=Math.min(100,Math.max(0,pos+q));disegna()});
+$('pi').onclick=()=>zoom(1.6);$('me').onclick=()=>zoom(1/1.6);
+$('al').onclick=()=>{if(timer){fermaA();pos=50;disegna();return}$('al').setAttribute('aria-pressed','true');pos=100;disegna();timer=setInterval(()=>{pos=pos>50?0:100;disegna()},1300)};
+addEventListener('resize',()=>{if(!$('gio').hidden)disegna()});
+
+/* ---- risultato ---- */
+function finale(e){const t=MM[k.id];$('t3').textContent=nomeK(k);$('n3').textContent=(e.primi>1?'Primo posto a pari merito tra '+e.primi+' foto. ':'')+e.fatte+' sfide fatte. J, C e J+C sono le sigle di chi ha elaborato la foto.';
+  const D=$('pod');D.replaceChildren();e.cl.slice(0,3).forEach((s,i)=>{const v=F[s],a=el('article'),l=el('a'),m=el('img'),x=el('div'),h=el('div');h.style.padding=0;l.href=BASE+v.file;l.target='_blank';l.rel='noopener';m.src=BASE+v.ant;m.alt=nome(v)+', apri la foto intera';l.append(m);
+    h.append(el('span','chi '+v.chi[0],v.chi),el('b','',i<e.primi?'Vincitrice':(i+1)+'ª'));x.append(h,el('p','',nome(v)));a.append(l,x);D.append(a)});
+  const C=$('cl');C.replaceChildren();for(const s of e.cl){const v=F[s],l=el('li');l.append(el('span','chi '+v.chi[0],v.chi),nome(v)+(t.v.includes(s)?' (tolta prima di iniziare)':''));C.append(l)}
+  const nuove=fotoDi(k).filter(f=>!t.p.includes(f));$('nuo').hidden=!nuove.length;$('nuo').textContent=nuove.length+(nuove.length>1?' foto nuove':' foto nuova')+': sfida le prime tre';
+  $('nuo').onclick=()=>{MM[k.id]={p:[...e.cl.slice(0,3),...nuove],v:[],m:[],s:Math.random().toString(36).slice(2,7),via:1};salva();apri()};
+  $('an2').disabled=!t.m.length;$('inf').textContent='';mostra('fin','t3')}
+let sic=0;$('ric').onclick=()=>{if(!sic){sic=1;$('ric').textContent='Sicuro? Cancella e rifai';setTimeout(()=>{sic=0;$('ric').textContent='Rifai da capo'},4000);return}sic=0;$('ric').textContent='Rifai da capo';delete MM[k.id];salva();apri()};
+$('inv').onclick=async()=>{const t=MM[k.id],e=stato(t),i=x=>t.p.indexOf(x).toString(36).padStart(2,'0');
+  const url=location.origin+location.pathname+'#r='+[k.id,t.s,t.p.join(''),t.v.map(i).join(''),t.m.map(x=>i(x[0])+i(x[1])+x[2]).join('')].join('.');
+  const tx='Torneo '+nomeK(k)+'\n'+e.cl.slice(0,5).map((s,n)=>(n<e.primi?1:n+1)+'. ['+F[s].chi+'] '+F[s].titolo+' – '+F[s].file.split('/').pop()).join('\n')+'\n'+url;
+  try{if(navigator.share&&matchMedia('(pointer:coarse)').matches){await navigator.share({text:tx});return}await navigator.clipboard.writeText(tx);$('inf').textContent='Copiato. Incollalo nella chat per registrare il vincitore, o aprilo su un altro dispositivo.'}
+  catch(x){if(x&&x.name==='AbortError')return;$('inf').textContent=tx}};
+function importa(c){const q=c.split('.'),id=q[0],gara=K.find(x=>x.id===id);try{if(!gara||q.length!==5)throw 0;const p=q[2].match(/.{7}/g)||[],d=x=>{const s=p[parseInt(x,36)];if(!s)throw 0;return s};
+    const t={p,s:q[1].slice(0,9),v:(q[3].match(/../g)||[]).map(d),m:(q[4].match(/.{5}/g)||[]).map(x=>{const r=+x[4];if(![0,1,2].includes(r))throw 0;return[d(x.slice(0,2)),d(x.slice(2,4)),r]}),via:1};
+    if(p.filter(s=>F[s]).length<2)throw 0;
+    if(MM[id]&&MM[id].m.length&&JSON.stringify(MM[id].m)!==JSON.stringify(t.m)&&!confirm('Su questo dispositivo c’è già una gara su '+nomeK(gara)+'. La sostituisco con quella del link?')){location.replace('#'+id);return}
+    MM[id]=t;salva();location.replace('#'+id)}catch(e){history.replaceState(null,'',location.pathname);home();$('st').hidden=false;$('st').textContent='Questo link non è completo o la gara non esiste più.'}}
+
+for(const n of[4,8,12,16,20,24,28,32,40,50]){const i=el('i');i.style.background='rgb('+n+','+n+','+n+')';$('neri').append(i);$('num').append(el('span','',n))}
+{const m=q=>matchMedia(q).matches;$('gam').textContent='Colori di questo schermo, secondo il browser: '+(m('(color-gamut:p3)')?'più ampi dello standard del web (P3). Se la modalità è «Vivace» i colori possono apparire più accesi del vero.':m('(color-gamut:srgb)')?'quelli standard del web (sRGB).':'meno dello standard del web: alcune tinte appariranno più spente.')}
+Promise.all([fetch(BASE+'confronti.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(BASE+'vincitori.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]).then(([g,w])=>{W=w;prepara(g);$('st').hidden=true;apri();addEventListener('hashchange',apri)}).catch(()=>{const p=$('st');p.textContent='Qui le foto non si caricano. Aprile dal sito: ';const a=el('a','','Torneo delle foto');a.href='https://jacklions05.github.io/cielo-punta-falcone/torneo.html';a.target='_blank';a.rel='noopener';p.append(a)});
+</script>
+</body>
+</html>
