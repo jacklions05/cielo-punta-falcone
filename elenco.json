@@ -1610,6 +1610,42 @@
   "nome": "Abell 1656, ammasso della Chioma",
   "foto": [
    {
+    "file": "ABELL1656/Abell1656_v4_15h27_GSO_1_base.jpg",
+    "anteprima": "anteprime/Abell1656_v4_15h27_GSO_1_base.jpg",
+    "titolo": "Versione 4, campo più largo, base · 15 h 27",
+    "w": 4176,
+    "h": 3376,
+    "byte": 812210,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "ABELL1656/Abell1656_v4_15h27_GSO_2_meno_stelle.jpg",
+    "anteprima": "anteprime/Abell1656_v4_15h27_GSO_2_meno_stelle.jpg",
+    "titolo": "Versione 4, campo più largo, meno stelle · 15 h 27",
+    "w": 4176,
+    "h": 3376,
+    "byte": 809376,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "ABELL1656/Abell1656_v4_15h27_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/Abell1656_v4_15h27_GSO_3_cielo_scuro.jpg",
+    "titolo": "Versione 4, campo più largo, cielo più scuro · 15 h 27",
+    "w": 4176,
+    "h": 3376,
+    "byte": 762185,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "ABELL1656/Abell1656_v4_15h27_GSO_4_luminosa.jpg",
+    "anteprima": "anteprime/Abell1656_v4_15h27_GSO_4_luminosa.jpg",
+    "titolo": "Versione 4, campo più largo, più luminosa · 15 h 27",
+    "w": 4176,
+    "h": 3376,
+    "byte": 890227,
+    "gruppo": "Foto"
+   },
+   {
     "file": "ABELL1656/Abell1656_15h27_GSO_v3a.jpg",
     "anteprima": "anteprime/Abell1656_15h27_GSO_v3a.jpg",
     "titolo": "Versione 3, galassie più luminose · 15 h 27",
@@ -1703,6 +1739,14 @@
     "h": 2666,
     "byte": 6414305,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "ABELL1656/Abell1656_v4_dettagli.jpg",
+    "anteprima": "anteprime/Abell1656_v4_dettagli.jpg",
+    "titolo": "Dettagli",
+    "w": 2772,
+    "h": 1716,
+    "byte": 268008
    }
   ],
   "tipo": "Galassie",
