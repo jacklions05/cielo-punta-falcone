@@ -879,6 +879,15 @@
     "gruppo": "Versioni precedenti"
    },
    {
+    "file": "IC342/J_IC342_2026-12-28.jpg",
+    "anteprima": "anteprime/J_IC342_2026-12-28.jpg",
+    "titolo": "J · Rielaborata, nuove curve · dic 2026",
+    "w": 3597,
+    "h": 3309,
+    "byte": 9457688,
+    "gruppo": "Versioni J"
+   },
+   {
     "file": "IC342/J_IC342_2026-12_a.jpg",
     "anteprima": "anteprime/J_IC342_2026-12_a.jpg",
     "titolo": "J · Versione con più stelle · dic 2026",
@@ -2076,6 +2085,15 @@
     "h": 1816,
     "byte": 1555192,
     "gruppo": "Versioni precedenti"
+   },
+   {
+    "file": "IC10/J_IC10_2026-12-28.jpg",
+    "anteprima": "anteprime/J_IC10_2026-12-28.jpg",
+    "titolo": "J · Nuova versione, curve riviste · dic 2026",
+    "w": 1860,
+    "h": 1612,
+    "byte": 2117216,
+    "gruppo": "Versioni J"
    },
    {
     "file": "IC10/J_IC10_2026-12.jpg",
