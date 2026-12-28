@@ -45,7 +45,10 @@ article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;backgroun
 .tx{padding:10px 12px 12px}.tx b{font-weight:600}.tx p{margin:2px 0 10px;color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
 .chi{display:inline-block;margin-right:8px;padding:0 9px;border-radius:7px;font-weight:700;background:var(--acc);color:#1b1206}.chi.C{background:var(--ci)}
 .tx .cmd{margin:0}
-</style>
+/* Confronto a tutto schermo: la sezione copre la pagina, «dim» calcola il riquadro nello spazio che resta */
+.tutto{overflow:hidden}.tutto #cf{position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;justify-content:center;padding:4px 6px}
+.tutto #cf>*{flex:none}.tutto #cf .nota{display:none}.tutto .box{border:0;border-radius:0;width:100%}.tutto .cmd{justify-content:center;margin:6px 0 0}
+.tutto .sel{margin:0 0 4px;gap:6px}.tutto .sel label{font-size:0}.tutto .sel select{margin:0}</style>
 <script>
 (function(){var no=false;try{no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
 if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
@@ -60,11 +63,12 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <div id="cf">
 <div class="sel"><label>A sinistra<select id="a"></select></label><label>A destra<select id="b"></select></label></div>
 <div class="box" id="box"><div class="foto" id="dx"><img alt=""></div><div class="foto" id="sx"><img alt=""></div><span class="res" id="res" role="status"></span><span class="tag" id="tsx"></span><span class="tag" id="tdx"></span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button></div>
-<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="sc">Scambia</button></div>
+<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="sc">Scambia</button><button type="button" id="fs" aria-pressed="false">Schermo intero</button></div>
 <p class="nota">Le foto sono allineate sulle stelle: lo stesso punto dello schermo è lo stesso punto di cielo. Ingrandendo si carica la foto intera. Il nero ai bordi è fuori dal campo di quella ripresa.</p>
 </div>
 <h3>In ordine di data</h3><div class="gr" id="gr"></div>
 </div></main>
+<script src="visore.js"></script>
 <script>
 /* Dati e immagini nel ramo «foto»: confronti.json, CONFRONTI/<oggetto>/ (versioni allineate) e le foto intere di ogni oggetto */
 const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/';
@@ -107,15 +111,24 @@ $('pi').onclick=()=>zoom(1.6);$('me').onclick=()=>zoom(1/1.6);
 $('sc').onclick=()=>{[A,B]=[B,A];scegli()};
 $('al').onclick=()=>{if(timer){ferma();pos=50;disegna();return}$('al').setAttribute('aria-pressed','true');pos=100;disegna();timer=setInterval(()=>{pos=pos>50?0:100;disegna()},1300)};
 $('a').onchange=e=>{A=+e.target.value;scegli()};$('b').onchange=e=>{B=+e.target.value;scegli()};
-addEventListener('resize',()=>g&&disegna());
+/* ---- schermo intero: dove il browser non lo permette (iPhone) il confronto copre comunque tutta la pagina ---- */
+let largo=0;const tutto=()=>document.documentElement.classList.contains('tutto');
+function dim(){const b=$('box'),o=OGG();if(!o)return;const r=o.w/o.h;b.style.aspectRatio=o.w+' / '+o.h;
+  if(tutto()){b.style.maxWidth='0px';let h=innerHeight-10;for(const c of b.parentElement.children)if(c!==b&&c.offsetHeight){const s=getComputedStyle(c);h-=c.offsetHeight+parseFloat(s.marginTop)+parseFloat(s.marginBottom)}b.style.maxWidth=Math.max(120,h*r)+'px'}else b.style.maxWidth='calc(82vh * '+r+')';
+  const w=b.clientWidth;if(largo&&w){px*=w/largo;py*=w/largo}largo=w}
+function apriTutto(v){document.documentElement.classList.toggle('tutto',v);$('fs').textContent=v?'Esci':'Schermo intero';$('fs').setAttribute('aria-pressed',v);dim();disegna()}
+$('fs').onclick=()=>{const v=!tutto();apriTutto(v);if(SCHERMO.ok())v?SCHERMO.entra():SCHERMO.esci()};
+SCHERMO.senti(()=>{if(!SCHERMO.on()&&tutto())apriTutto(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tutto()&&!SCHERMO.on())apriTutto(false)});
+addEventListener('resize',()=>{if(g){dim();disegna()}});
 function mostra(){const h=location.hash.slice(1).toUpperCase();g=G.find(o=>o.id===h)||G[0];ferma();z=1;px=py=0;pos=50;
   for(const a of $('ogg').children){if(a.dataset.id===g.id){a.setAttribute('aria-current','page');$('ogg').scrollLeft=a.offsetLeft-16}else a.removeAttribute('aria-current')}
   $('tit').textContent=g.nome;document.title=g.id+' · Confronto tra le versioni';
   const v=g.voci;$('cf').hidden=v.length<2;
   if(v.length>1){for(const s of[$('a'),$('b')]){s.replaceChildren();v.forEach((o,i)=>{const p=el('option','',nome(o));p.value=i;s.append(p)})}
     A=Math.max(0,v.findIndex(o=>o.pref));B=v.length-1-[...v].reverse().findIndex(o=>o.pref);if(A===B){A=0;B=v.length-1}
-    $('box').style.aspectRatio=g.w+' / '+g.h;$('box').style.maxWidth='calc(82vh * '+(g.w/g.h)+')';scegli();disegna()}
-  const R=$('gr');R.replaceChildren();v.forEach((o,i)=>{const c=el('article'),l=el('a'),m=el('img'),x=el('div','tx'),t=el('div'),q=el('div','cmd');l.href=BASE+o.file;l.target='_blank';l.rel='noopener';m.loading='lazy';m.src=BASE+o.ant;m.alt=nome(o)+', apri la foto intera';l.append(m);
+    dim();scegli();disegna()}
+  const R=$('gr');R.replaceChildren();v.forEach((o,i)=>{const c=el('article'),l=el('a'),m=el('img'),x=el('div','tx'),t=el('div'),q=el('div','cmd');l.href=BASE+o.file;l.target='_blank';l.rel='noopener';m.loading='lazy';m.src=BASE+o.ant;m.alt=nome(o)+', apri la foto intera';l.append(m);VISORE.lega(l,()=>[v.map(q=>({src:BASE+q.file,ant:BASE+q.ant,w:q.w,h:q.h,t:nome(q)})),i]);
     t.append(el('span','chi '+o.chi[0],o.chi),el('b','',o.titolo));x.append(t,el('p','',[data(o.data),o.ore,o.w+' × '+o.h,o.spec?'specchiata rispetto alle altre':''].filter(Boolean).join(' · ')));
     if(v.length>1)for(const[k,f]of[['A sinistra',()=>A=i],['A destra',()=>B=i]]){const b=el('button','',k);b.type='button';b.setAttribute('aria-label',k+': '+nome(o));b.onclick=()=>{f();scegli();$('tit').scrollIntoView({block:'start'})};q.append(b)}
     x.append(q);c.append(l,x);R.append(c)})}

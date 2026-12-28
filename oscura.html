@@ -49,6 +49,7 @@ html{scroll-padding-top:130px}
 .tit{font-size:1.4rem;margin:10px 0 12px}.tit:focus{outline:0}
 .sez{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 #el h3.gt{font-size:1.1rem;font-weight:650;margin:28px 0 12px}
+.fsb{min-width:44px;min-height:44px;font-size:1.1rem;cursor:pointer}.fsb[hidden]{display:none}
 </style>
 <script>
 (function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
@@ -56,14 +57,16 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 </script>
 </head>
 <body>
-<div class="barra"><header><h1>Camera oscura</h1><a class="torna" id="menu" href="#" hidden>← Tutti gli oggetti</a><a class="torna" id="mappa" href="index.html">← Mappa</a></header><nav class="ogg" id="ogg" aria-label="Oggetti" hidden></nav></div>
+<div class="barra"><header><h1>Camera oscura</h1><button class="torna fsb" id="fs" type="button" hidden>⛶</button><a class="torna" id="menu" href="#" hidden>← Tutti gli oggetti</a><a class="torna" id="mappa" href="index.html">← Mappa</a></header><nav class="ogg" id="ogg" aria-label="Oggetti" hidden></nav></div>
 <main>
 <p class="int" id="int">Carico le foto…</p>
 <p><a class="b b2" href="confronto.html">Confronta le versioni</a> <a class="b b2" href="torneo.html">Torneo delle foto</a></p>
 <p id="tutte" hidden><a class="b" href="https://github.com/jacklions05/cielo-punta-falcone/archive/refs/heads/foto.zip">Scarica tutto in uno zip</a></p>
 <div id="el"></div>
 </main>
+<script src="visore.js"></script>
 <script>
+SCHERMO.tasto(document.getElementById('fs'));
 /* Foto, anteprime, schede ed elenco.json stanno nel ramo «foto» del repository, non in main */
 const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/';
 const mb=b=>(b/1e6).toFixed(1).replace('.',',')+' MB';
@@ -82,9 +85,10 @@ function testo(f){
   return d}
 /* Autore dell'elaborazione: campo «chi» in elenco.json (J, C, J+C), altrimenti dall'inizio del nome del file (J_, JC_), altrimenti C */
 const chi=f=>{const n=f.file.split('/').pop();return f.chi||(/^JC_/.test(n)?'J+C':/^J_/.test(n)?'J':'C')},titolo=f=>f.titolo.replace(/^(J\+C|J|C) · /,'');
-function carta(f,nome){
+function carta(f,nome,lista){
   const a=el('article'),l=el('a');l.href=BASE+f.file;l.target='_blank';l.rel='noopener';
   const i=el('img');i.loading='lazy';i.alt=nome+': '+titolo(f)+', versione '+chi(f);i.src=BASE+f.anteprima;l.append(i);
+  if(!f.video)VISORE.lega(l,()=>[lista.map(o=>({src:BASE+o.file,ant:BASE+o.anteprima,w:o.w,h:o.h,t:chi(o)+' · '+titolo(o)})),lista.indexOf(f)]);
   const x=el('div','tx');x.append(el('h4','',titolo(f)),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
   if(f.video){const g=el('button','b b2 gv','Guarda il video');g.type='button';b.textContent='Scarica il video';
@@ -116,7 +120,7 @@ function avvia(G){
     const T=el('h2','tit',g.nome),S=el('div','sez'),q=ordina(g.foto.map(gruppo),SEZ);T.tabIndex=-1;E.append(T);if(q.length>1)E.append(S);
     if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}
     for(const k of q){const v=g.foto.filter(f=>gruppo(f)===k),H=el('h3','gt',k),r=el('div','gr'),b=el('button','',k+' ('+v.length+')');b.type='button';b.onclick=()=>H.scrollIntoView();S.append(b);
-      for(const f of v)r.append(carta(f,g.nome));E.append(H,r)}}
+      const vere=v.filter(f=>!f.video);for(const f of v)r.append(carta(f,g.nome,vere));E.append(H,r)}}
   addEventListener('hashchange',mostra);mostra()}
 fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);

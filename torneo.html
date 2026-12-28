@@ -58,7 +58,10 @@ progress{width:100%;height:6px;accent-color:var(--acc);display:block;margin:6px 
 ol.cl{padding-left:1.6rem}ol.cl li{margin:4px 0}
 .neri{display:grid;grid-template-columns:repeat(5,1fr);background:#000;border:1px solid var(--rule);gap:18px;padding:18px;max-width:640px}
 .neri i{aspect-ratio:1;display:block}.num{display:grid;grid-template-columns:repeat(5,1fr);max-width:640px;gap:18px;padding:6px 18px;color:var(--muted);font-size:.85rem;text-align:center}
-</style>
+/* Confronto a tutto schermo: la sezione copre la pagina, «dim» calcola il riquadro nello spazio che resta */
+.tutto{overflow:hidden}.tutto #gio:not([hidden]){position:fixed;inset:0;z-index:20;background:#000;display:flex;flex-direction:column;justify-content:center;padding:4px 6px}
+.tutto #gio>*{flex:none}.tutto #gio :is(h2,.nota,progress){display:none}.tutto .box{border:0;border-radius:0;width:100%}.tutto .cmd{justify-content:center;margin:6px 0 0}
+.tutto .voto{position:static;padding:6px 0 0;background:none}.tutto .voto button{min-height:48px}.tutto .cmd button{padding:6px 11px}</style>
 <script>
 (function(){var no=false;try{no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
 if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://jacklionse.goatcounter.com/count');document.head.appendChild(s)})();
@@ -87,7 +90,7 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <h2 id="t2" tabindex="-1"></h2><p class="nota" id="fase"></p><progress id="bar" max="100" value="0" aria-label="Avanzamento"></progress>
 <div class="box" id="box"><div class="foto" id="dx"><img alt="Foto di destra"></div><div class="foto" id="sx"><img alt="Foto di sinistra"></div><span class="res" id="res" role="status"></span><span class="tag" id="tsx">Sinistra</span><span class="tag" id="tdx">Destra</span><button class="lin" id="lin" type="button" role="slider" aria-label="Divisore tra le due foto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></button><div class="car" id="car"><span>Carico le due foto…</span></div></div>
 <div class="voto"><button type="button" class="pr" id="vs">Meglio sinistra</button><button type="button" id="vp">Pari</button><button type="button" class="pr" id="vd">Meglio destra</button></div>
-<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="an">Annulla l’ultima</button></div>
+<div class="cmd"><button type="button" id="me" aria-label="Rimpicciolisci">−</button><button type="button" id="pi" aria-label="Ingrandisci">+</button><button type="button" id="al" aria-pressed="false">Alterna da solo</button><button type="button" id="an">Annulla l’ultima</button><button type="button" id="fs" aria-pressed="false">Schermo intero</button></div>
 <p class="nota">Ingrandendo si carica la foto intera. Sul computer: 1 sinistra, 2 destra, 0 pari. Puoi chiudere e riprendere quando vuoi.</p>
 </section>
 
@@ -113,6 +116,7 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <div class="cmd"><a class="bt" href="#">Torna al torneo</a></div>
 </section>
 </main>
+<script src="visore.js"></script>
 <script>
 /* Dati nel ramo «foto»: confronti.json (campi facoltativi per il torneo: «cat» della voce, «torneo»:0 dell'oggetto, «hd» = versione senza perdita) e vincitori.json */
 const BASE='https://raw.githubusercontent.com/jacklions05/cielo-punta-falcone/foto/',MEM='pf-torneo-1';
@@ -167,7 +171,7 @@ const esito=q=>{const t=MM[q.id];return t&&t.via?stato(t):null};
 function fotoDi(q){if(!q.figli)return q.foto;const r=[];for(const f of q.figli){const e=esito(K.find(x=>x.id===f));if(!e||!e.fine)return[];r.push(e.cl[0])}return r}
 const nomeK=q=>q.o.nome.split(',')[0]+(q.cat?' · '+q.cat:'');
 const nome=v=>v.titolo+' · '+data(v.data)+(v.ore?' · '+v.ore:'');
-function mostra(id,t){for(const s of['home','scr','gio','fin','sch'])$(s).hidden=s!==id;$('ind').href=id==='home'?'oscura.html':'#';$('ind').textContent=id==='home'?'← Tutte le foto':'← Tutte le gare';if(t){scrollTo(0,0);$(t).focus({preventScroll:true})}}
+function mostra(id,t){if(id!=='gio'&&tutto()){apriTutto(false);SCHERMO.esci()}for(const s of['home','scr','gio','fin','sch'])$(s).hidden=s!==id;$('ind').href=id==='home'?'oscura.html':'#';$('ind').textContent=id==='home'?'← Tutte le foto':'← Tutte le gare';if(t){scrollTo(0,0);$(t).focus({preventScroll:true})}}
 function home(){const L=$('lista');L.replaceChildren();const ul=el('ul','li');
   for(const q of K){const f=fotoDi(q),e=esito(q),li=el('li'),a=el('a'),m=el('img'),d=el('div');a.href='#'+q.id;m.loading='lazy';m.alt='';
     const w=W[q.id],best=e&&e.fine?e.cl[0]:w&&w.top.map(sig).find(x=>F[x]);m.src=BASE+(best?F[best]:q.figli?q.o.voci[0]:F[q.foto[0]]).ant;
@@ -189,7 +193,7 @@ function scrematura(){const f=fotoDi(k),t={p:[...f],v:[],m:[],s:Math.random().to
 let pos=50,z=1,px=0,py=0,timer=0,pronta=false,giro=0;
 function gioca(e,su){cop=e.sfida;const a=F[cop[0]],b=F[cop[1]],o=k.o;$('t2').textContent=nomeK(k);
   $('fase').textContent=e.nome+'. '+e.resta+' ancora in gara, circa '+Math.ceil(e.stima)+' sfide alla fine.';$('bar').value=100*e.fatte/(e.fatte+e.stima);
-  mostra('gio',su?'t2':'');fermaA();$('box').style.aspectRatio=o.w+' / '+o.h;$('box').style.maxWidth='calc(68vh * '+(o.w/o.h)+')';
+  mostra('gio',su?'t2':'');fermaA();dim();
   $('an').disabled=!MM[k.id].m.length;pronta=false;bott();togli();$('car').hidden=false;$('car').firstChild.textContent='Carico le due foto…';const g=++giro;$('sx').style.visibility=$('dx').style.visibility='hidden';
   /* si parte dalla parte di cielo che c'è in tutte e due, senza bordi neri */
   const A=a.dentro||[0,0,1,1],B=b.dentro||[0,0,1,1],x0=Math.max(A[0],B[0]),y0=Math.max(A[1],B[1]),x1=Math.min(A[2],B[2]),y1=Math.min(A[3],B[3]),r=$('box').getBoundingClientRect();
@@ -228,11 +232,20 @@ $('box').addEventListener('wheel',e=>{if(!e.ctrlKey&&z===1&&!e.altKey)return;e.p
 $('lin').addEventListener('keydown',e=>{const q={ArrowLeft:-2,ArrowRight:2,Home:-100,End:100}[e.key];if(!q)return;e.preventDefault();fermaA();pos=Math.min(100,Math.max(0,pos+q));disegna()});
 $('pi').onclick=()=>zoom(1.6);$('me').onclick=()=>zoom(1/1.6);
 $('al').onclick=()=>{if(timer){fermaA();pos=50;disegna();return}$('al').setAttribute('aria-pressed','true');pos=100;disegna();timer=setInterval(()=>{pos=pos>50?0:100;disegna()},1300)};
-addEventListener('resize',()=>{if(!$('gio').hidden)disegna()});
+/* ---- schermo intero: dove il browser non lo permette (iPhone) il confronto copre comunque tutta la pagina ---- */
+let largo=0;const tutto=()=>document.documentElement.classList.contains('tutto');
+function dim(){const b=$('box'),o=OGG();if(!o)return;const r=o.w/o.h;b.style.aspectRatio=o.w+' / '+o.h;
+  if(tutto()){b.style.maxWidth='0px';let h=innerHeight-10;for(const c of b.parentElement.children)if(c!==b&&c.offsetHeight){const s=getComputedStyle(c);h-=c.offsetHeight+parseFloat(s.marginTop)+parseFloat(s.marginBottom)}b.style.maxWidth=Math.max(120,h*r)+'px'}else b.style.maxWidth='calc(68vh * '+r+')';
+  const w=b.clientWidth;if(largo&&w){px*=w/largo;py*=w/largo}largo=w}
+function apriTutto(v){document.documentElement.classList.toggle('tutto',v);$('fs').textContent=v?'Esci':'Schermo intero';$('fs').setAttribute('aria-pressed',v);dim();disegna()}
+$('fs').onclick=()=>{const v=!tutto();apriTutto(v);if(SCHERMO.ok())v?SCHERMO.entra():SCHERMO.esci()};
+SCHERMO.senti(()=>{if(!SCHERMO.on()&&tutto())apriTutto(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&tutto()&&!SCHERMO.on())apriTutto(false)});
+addEventListener('resize',()=>{if(!$('gio').hidden){dim();disegna()}});
 
 /* ---- risultato ---- */
 function finale(e){const t=MM[k.id];$('t3').textContent=nomeK(k);$('n3').textContent=(e.primi>1?'Primo posto a pari merito tra '+e.primi+' foto. ':'')+e.fatte+' sfide fatte. J, C e J+C sono le sigle di chi ha elaborato la foto.';
-  const D=$('pod');D.replaceChildren();e.cl.slice(0,3).forEach((s,i)=>{const v=F[s],a=el('article'),l=el('a'),m=el('img'),x=el('div'),h=el('div');h.style.padding=0;l.href=BASE+v.file;l.target='_blank';l.rel='noopener';m.src=BASE+v.ant;m.alt=nome(v)+', apri la foto intera';l.append(m);
+  const D=$('pod');D.replaceChildren();e.cl.slice(0,3).forEach((s,i)=>{const v=F[s],a=el('article'),l=el('a'),m=el('img'),x=el('div'),h=el('div');h.style.padding=0;l.href=BASE+v.file;l.target='_blank';l.rel='noopener';m.src=BASE+v.ant;m.alt=nome(v)+', apri la foto intera';l.append(m);VISORE.lega(l,()=>[e.cl.slice(0,3).map(q=>F[q]).map(q=>({src:BASE+q.file,ant:BASE+q.ant,w:q.w,h:q.h,t:q.chi+' · '+nome(q)})),i]);
     h.append(el('span','chi '+v.chi[0],v.chi),el('b','',i<e.primi?'Vincitrice':(i+1)+'ª'));x.append(h,el('p','',nome(v)));a.append(l,x);D.append(a)});
   const C=$('cl');C.replaceChildren();for(const s of e.cl){const v=F[s],l=el('li');l.append(el('span','chi '+v.chi[0],v.chi),nome(v)+(t.v.includes(s)?' (tolta prima di iniziare)':''));C.append(l)}
   const nuove=fotoDi(k).filter(f=>!t.p.includes(f));$('nuo').hidden=!nuove.length;$('nuo').textContent=nuove.length+(nuove.length>1?' foto nuove':' foto nuova')+': sfida le prime tre';
