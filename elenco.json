@@ -747,6 +747,15 @@
     "h": 6000,
     "byte": 3759152,
     "gruppo": "Mappe e mosaici"
+   },
+   {
+    "file": "M101/JC_M101_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M101_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 6 h 18",
+    "w": 3600,
+    "h": 3300,
+    "byte": 4672306,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -986,6 +995,15 @@
     "h": 2499,
     "byte": 2433833,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC891/JC_NGC891_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC891_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 2 h 04",
+    "w": 2600,
+    "h": 1800,
+    "byte": 2619145,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -1168,6 +1186,15 @@
     "h": 2668,
     "byte": 1639825,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC3079/JC_NGC3079_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC3079_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026",
+    "w": 4000,
+    "h": 2927,
+    "byte": 7595848,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -1287,6 +1314,15 @@
     "w": 4000,
     "h": 3745,
     "byte": 17552880,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC3718/JC_NGC3718_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC3718_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026",
+    "w": 4000,
+    "h": 3745,
+    "byte": 8866262,
     "gruppo": "Versioni J"
    }
   ],
@@ -1484,6 +1520,15 @@
     "byte": 4019294,
     "gruppo": "Versioni J",
     "chi": "J+C"
+   },
+   {
+    "file": "M27/JC_M27_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M27_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 8 h 39",
+    "w": 2400,
+    "h": 2400,
+    "byte": 2638538,
+    "gruppo": "Versioni J"
    }
   ],
   "tipo": "Nebulose",
@@ -1626,6 +1671,15 @@
     "w": 2772,
     "h": 906,
     "byte": 133717
+   },
+   {
+    "file": "NGC5982/JC_NGC5982_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC5982_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 8 h 54",
+    "w": 2000,
+    "h": 2700,
+    "byte": 2693185,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -1777,6 +1831,15 @@
     "w": 2772,
     "h": 1716,
     "byte": 268008
+   },
+   {
+    "file": "ABELL1656/JC_ABELL1656_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_ABELL1656_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 15 h 27",
+    "w": 3800,
+    "h": 3400,
+    "byte": 6421775,
+    "gruppo": "Versioni J"
    }
   ],
   "tipo": "Galassie",
@@ -2150,6 +2213,15 @@
     "h": 2951,
     "byte": 1905390,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M3/JC_M3_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M3_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 0 h 21",
+    "w": 2400,
+    "h": 2400,
+    "byte": 2899266,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -2190,6 +2262,15 @@
     "h": 2673,
     "byte": 8525006,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M13/JC_M13_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M13_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 0 h 08",
+    "w": 2800,
+    "h": 2800,
+    "byte": 3147749,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -2220,6 +2301,15 @@
     "w": 3021,
     "h": 2834,
     "byte": 1646340,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M53/JC_M53_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M53_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 6 h 12",
+    "w": 2200,
+    "h": 2200,
+    "byte": 2760276,
     "gruppo": "Versioni J"
    }
   ],
@@ -2332,6 +2422,15 @@
     "h": 3448,
     "byte": 2210065,
     "gruppo": "Mappe e mosaici"
+   },
+   {
+    "file": "M65/JC_M65_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M65_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 1 h 31",
+    "w": 2500,
+    "h": 3724,
+    "byte": 4352448,
+    "gruppo": "Versioni J"
    }
   ],
   "testi": [
@@ -2598,6 +2697,15 @@
     "h": 2673,
     "byte": 2579639,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC5907/JC_NGC5907_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC5907_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 1 h 21",
+    "w": 2500,
+    "h": 1600,
+    "byte": 2031971,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -2613,6 +2721,15 @@
     "w": 4000,
     "h": 2673,
     "byte": 4299396,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC5466/JC_NGC5466_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC5466_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 0 h 18",
+    "w": 2400,
+    "h": 2400,
+    "byte": 2784120,
     "gruppo": "Versioni J"
    }
   ]
@@ -2630,6 +2747,15 @@
     "h": 2673,
     "byte": 1650479,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC4205/JC_NGC4205_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC4205_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 1 h 10",
+    "w": 1600,
+    "h": 1200,
+    "byte": 1148972,
+    "gruppo": "Versioni J"
    }
   ]
  },
@@ -2645,6 +2771,15 @@
     "w": 4000,
     "h": 2673,
     "byte": 3550587,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "NGC2359/JC_NGC2359_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_NGC2359_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 0 h 14",
+    "w": 2400,
+    "h": 2400,
+    "byte": 3602926,
     "gruppo": "Versioni J"
    }
   ]
@@ -2722,6 +2857,15 @@
     "w": 4000,
     "h": 3047,
     "byte": 3681136,
+    "gruppo": "Versioni J"
+   },
+   {
+    "file": "M51/JC_M51_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M51_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 3 h 20",
+    "w": 1700,
+    "h": 1424,
+    "byte": 915916,
     "gruppo": "Versioni J"
    }
   ],
@@ -2943,6 +3087,38 @@
    {
     "file": "M57/M57_testo.txt",
     "titolo": "Testo su M57"
+   }
+  ]
+ },
+ {
+  "id": "M67",
+  "nome": "M67, ammasso aperto",
+  "tipo": "Ammassi aperti",
+  "foto": [
+   {
+    "file": "M67/JC_M67_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M67_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 1 h 39",
+    "w": 3600,
+    "h": 3000,
+    "byte": 4880284,
+    "gruppo": "Versioni J"
+   }
+  ]
+ },
+ {
+  "id": "M87",
+  "nome": "M87, galassia ellittica gigante",
+  "tipo": "Galassie",
+  "foto": [
+   {
+    "file": "M87/JC_M87_2026-12-07.jpg",
+    "anteprima": "anteprime/JC_M87_2026-12-07.jpg",
+    "titolo": "J+C · Rielaborazione del 7 dicembre · 7 dic 2026 · 0 h 21",
+    "w": 3000,
+    "h": 2400,
+    "byte": 3647681,
+    "gruppo": "Versioni J"
    }
   ]
  }
