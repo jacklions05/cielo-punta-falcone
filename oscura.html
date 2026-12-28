@@ -50,6 +50,7 @@ html{scroll-padding-top:130px}
 .sez{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 #el h3.gt{font-size:1.1rem;font-weight:650;margin:28px 0 12px}
 .fsb{min-width:44px;min-height:44px;font-size:1.1rem;cursor:pointer}.fsb[hidden]{display:none}
+.az{display:flex;flex-wrap:wrap;gap:10px}.az .b{font-size:.95rem}.az .b2{margin:0}
 </style>
 <script>
 (function(){var no=false;try{var h=location.hash;if(h==='#non-contarmi')localStorage.setItem('pf-noconta','1');if(h==='#conta-di-nuovo')localStorage.removeItem('pf-noconta');no=localStorage.getItem('pf-noconta')==='1'}catch(e){}
@@ -60,11 +61,12 @@ if(no)return;window.goatcounter={allow_frame:true};var s=document.createElement(
 <div class="barra"><header><h1>Camera oscura</h1><button class="torna fsb" id="fs" type="button" hidden>⛶</button><a class="torna" id="menu" href="#" hidden>← Tutti gli oggetti</a><a class="torna" id="mappa" href="index.html">← Mappa</a></header><nav class="ogg" id="ogg" aria-label="Oggetti" hidden></nav></div>
 <main>
 <p class="int" id="int">Carico le foto…</p>
-<p><a class="b b2" href="confronto.html">Confronta le versioni</a> <a class="b b2" href="torneo.html">Torneo delle foto</a></p>
+<p class="az"><button class="b" id="film" type="button" hidden>▶ Recap</button> <a class="b b2" id="conf" href="confronto.html">Confronta le versioni</a> <a class="b b2" href="torneo.html">Torneo delle foto</a></p>
 <p id="tutte" hidden><a class="b" href="https://github.com/jacklions05/cielo-punta-falcone/archive/refs/heads/foto.zip">Scarica tutto in uno zip</a></p>
 <div id="el"></div>
 </main>
 <script src="visore.js"></script>
+<script src="film.js"></script>
 <script>
 SCHERMO.tasto(document.getElementById('fs'));
 /* Foto, anteprime, schede ed elenco.json stanno nel ramo «foto» del repository, non in main */
@@ -85,10 +87,26 @@ function testo(f){
   return d}
 /* Autore dell'elaborazione: campo «chi» in elenco.json (J, C, J+C), altrimenti dall'inizio del nome del file (J_, JC_), altrimenti C */
 const chi=f=>{const n=f.file.split('/').pop();return f.chi||(/^JC_/.test(n)?'J+C':/^J_/.test(n)?'J':'C')},titolo=f=>f.titolo.replace(/^(J\+C|J|C) · /,'');
+/* confronti.json: versioni allineate, per il confronto nel visualizzatore e per i recap con la sbarra */
+let CONF=[];const VOCI=new Map(),voce=f=>VOCI.get(f.file);
+/* ---- recap (film.js): si calcola qui che cosa mostrare, le immagini si disegnano sul momento ---- */
+const MESI=['gen','feb','mar','apr','mag','giu','lug','ago','set','ott','nov','dic'],giorno=d=>{const p=d.split('-');return +p[2]+' '+MESI[p[1]-1]+' '+p[0]};
+const minuti=o=>{const m=/(\d+) h (\d+)/.exec(o||'');return m?+m[1]*60+ +m[2]:0};
+/* la copia allineata pesa meno: si usa al posto della foto intera solo se inquadra lo stesso campo senza bordi neri */
+function leggera(f){const k=voce(f);if(!k||!k.v.m||k.v.dentro)return f.file;const{g,v}=k,m=v.m,P=[[0,0],[v.w,0],[0,v.h],[v.w,v.h]].map(([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),e=.03;
+  return m[0]>0&&m[3]>0&&Math.abs(Math.min(...X))<e*g.w&&Math.abs(Math.max(...X)-g.w)<e*g.w&&Math.abs(Math.min(...Y))<e*g.h&&Math.abs(Math.max(...Y)-g.h)<e*g.h?v.al:f.file}
+const posa=(f,n)=>({src:BASE+leggera(f),t:(n?n+' · ':'')+titolo(f),s:'Versione '+chi(f)+(voce(f)?' · '+giorno(voce(f).v.data):'')});
+const barra=(v,ore)=>({src:BASE+v.al,d:v.dentro,b:ore?v.ore:v.chi+(v.ore?' · '+v.ore:''),t:ore?v.ore+' di esposizione':v.titolo,s:(ore?v.titolo+' · ':'')+'Versione '+v.chi+' · '+giorno(v.data)});
+function modiDi(g,foto){const M=[{nome:'Tutte le foto',foto:foto.map(f=>posa(f))}],c=CONF.find(c=>c.id===g.id),n=CONF.find(c=>c.id===g.id+'NOTTI');
+  if(c&&c.voci.length>1)M.push({nome:'Versioni con la sbarra',nota:'Le versioni in ordine di data, allineate sulle stelle.',sbarra:true,foto:c.voci.map(v=>barra(v))});
+  if(n)M.push({nome:'Ore di esposizione',nota:'Stessa elaborazione, sempre più ore sommate.',sbarra:true,foto:n.voci.map(v=>barra(v,1))});
+  else if(c){const o=new Map();for(const v of c.voci){const k=minuti(v.ore);if(k&&(!o.has(k)||v.pref||!o.get(k).pref))o.set(k,v)}
+    if(o.size>1)M.push({nome:'Ore di esposizione',nota:'Tra una foto e l’altra cambia anche l’elaborazione, non solo le ore.',sbarra:true,foto:[...o].sort((a,b)=>a[0]-b[0]).map(x=>barra(x[1],1))})}
+  return M}
 function carta(f,nome,lista){
   const a=el('article'),l=el('a');l.href=BASE+f.file;l.target='_blank';l.rel='noopener';
   const i=el('img');i.loading='lazy';i.alt=nome+': '+titolo(f)+', versione '+chi(f);i.src=BASE+f.anteprima;l.append(i);
-  if(!f.video)VISORE.lega(l,()=>[lista.map(o=>({src:BASE+o.file,ant:BASE+o.anteprima,w:o.w,h:o.h,t:chi(o)+' · '+titolo(o)})),lista.indexOf(f)]);
+  if(!f.video)VISORE.lega(l,()=>[lista.map(o=>({src:BASE+o.file,ant:BASE+o.anteprima,w:o.w,h:o.h,t:chi(o)+' · '+titolo(o),z:gruppo(o),k:voce(o),base:BASE})),lista.indexOf(f)]);
   const x=el('div','tx');x.append(el('h4','',titolo(f)),el('p','dt',f.w+' × '+f.h+' pixel · '+mb(f.byte)));
   const b=el('button','b','Scarica JPEG');b.type='button';b.setAttribute('aria-label','Scarica JPEG: '+nome+', '+f.titolo);b.onclick=()=>scarica(b,f);x.append(b);
   if(f.video){const g=el('button','b b2 gv','Guarda il video');g.type='button';b.textContent='Scarica il video';
@@ -105,10 +123,13 @@ const gruppo=f=>{const n=f.file.split('/').pop();return f.gruppo||(f.video?'Vide
 const ordina=(v,o)=>[...new Set(v)].sort((a,b)=>(o.indexOf(a)+1||99)-(o.indexOf(b)+1||99));
 const corto=g=>g.nome.split(/,| e il /)[0],conta=g=>{const v=g.foto.filter(f=>f.video).length,n=g.foto.length-v;return n+(n===1?' immagine':' immagini')+(v?' · '+v+' video':'')};
 function avvia(G){
+  const vere=g=>ordina(g.foto.map(gruppo),SEZ).flatMap(k=>g.foto.filter(f=>!f.video&&gruppo(f)===k)),prima1=g=>g.foto.find(f=>gruppo(f)==='Foto'&&!f.video)||vere(g)[0];let ora=null;
+  document.getElementById('film').hidden=false;document.getElementById('film').onclick=()=>{if(ora){const c=corto(ora),x=ora.nome.slice(c.length).replace(/^[, ]+|^ e /,'').trim();FILM.apri(c,x&&x[0].toUpperCase()+x.slice(1),modiDi(ora,vere(ora)))}
+    else{const T=tipi.flatMap(t=>G.filter(g=>tipo(g)===t)).filter(g=>vere(g).length);FILM.apri('Punta Falcone','',[{nome:'Una foto per oggetto',foto:T.map(g=>posa(prima1(g),corto(g)))},{nome:'Tutte le foto',foto:T.flatMap(g=>vere(g).map(f=>posa(f,corto(g))))}])}};
   const $=i=>document.getElementById(i),E=$('el'),N=$('ogg'),tipi=ordina(G.map(tipo),ORD);let prima=true;
   for(const t of tipi)for(const g of G.filter(g=>tipo(g)===t)){const a=el('a','',corto(g));a.href='#'+g.id;a.dataset.id=g.id;N.append(a)}
   function mostra(){
-    const h=location.hash.slice(1).toUpperCase(),g=G.find(g=>g.id.toUpperCase()===h);E.replaceChildren();
+    const h=location.hash.slice(1).toUpperCase(),g=G.find(g=>g.id.toUpperCase()===h);E.replaceChildren();ora=g;$('conf').href='confronto.html'+(g&&CONF.some(c=>c.id===g.id)?'#'+g.id:'');$('film').textContent=g?'▶ Recap di '+corto(g):'▶ Recap';
     N.hidden=$('menu').hidden=!g;$('mappa').hidden=$('int').hidden=$('tutte').hidden=!!g;
     document.title=(g?corto(g)+' · ':'')+'Camera oscura · foto da scaricare';
     if(g)oggetto(g);else for(const t of tipi){const m=el('div','menu');E.append(el('h2','',t),m);
@@ -120,9 +141,10 @@ function avvia(G){
     const T=el('h2','tit',g.nome),S=el('div','sez'),q=ordina(g.foto.map(gruppo),SEZ);T.tabIndex=-1;E.append(T);if(q.length>1)E.append(S);
     if(g.testi){const t=el('div','tt');for(const f of g.testi)t.append(testo(f));E.append(t)}
     for(const k of q){const v=g.foto.filter(f=>gruppo(f)===k),H=el('h3','gt',k),r=el('div','gr'),b=el('button','',k+' ('+v.length+')');b.type='button';b.onclick=()=>H.scrollIntoView();S.append(b);
-      const vere=v.filter(f=>!f.video);for(const f of v)r.append(carta(f,g.nome,vere));E.append(H,r)}}
+      for(const f of v)r.append(carta(f,g.nome,vere(g)));E.append(H,r)}}
   addEventListener('hashchange',mostra);mostra()}
-fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(G=>{
+Promise.all([fetch(BASE+'elenco.json').then(r=>{if(!r.ok)throw 0;return r.json()}),fetch(BASE+'confronti.json').then(r=>r.ok?r.json():[]).catch(()=>[])]).then(([G,K])=>{
+  CONF=K;for(const g of K)if(g.voci.length>1)for(const v of g.voci)if(!VOCI.has(v.file))VOCI.set(v.file,{g,v});
   const n=G.reduce((s,g)=>s+g.foto.length,0),b=G.reduce((s,g)=>s+g.foto.reduce((q,f)=>q+f.byte,0),0);
   document.getElementById('int').textContent=n+' file, '+Math.round(b/1e6)+' MB in tutto. Scegli un oggetto per vedere e scaricare le sue foto.';
   document.getElementById('tutte').hidden=false;
