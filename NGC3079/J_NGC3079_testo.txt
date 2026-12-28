@@ -1,0 +1,36 @@
+NGC 3079 E IL DOPPIO QUASAR (TWIN QUASAR, Q0957+561)
+
+DATI DI RIPRESA
+Data: notte 23-24 aprile 2026
+Telescopio: TDIG Filtri e pose (tutte da 90 s):
+  L  48 x 90 s
+  R  68 x 90 s
+  G  68 x 90 s
+  B  70 x 90 s
+Totale: 254 pose, 22.860 s, circa 6 h 21 min
+Nota: ripresa senza guida, quindi le stelle non sono perfettamente tonde.
+
+NGC 3079
+Galassia a spirale barrata vista quasi di taglio, nell'Orsa Maggiore , a circa 50 milioni di anni luce. Dal nucleo si alza una bolla irregolare di gas caldo, larga oltre 3.000 anni luce e alta circa 3.500 anni luce sopra il disco, circondata da filamenti luminosi. Secondo la ricerca e' stata prodotta da un flusso di particelle ad alta velocita' emesso durante un picco di formazione stellare. Nel campo si vede in basso a sinistra anche NGC 3073, una piccola galassia piu' debole.
+
+IL DOPPIO QUASAR
+Nell'immagine e' cerchiato in arancione, in basso a destra, con ingrandimenti a binning 1, 2 e 4. Sono due punti vicini che sembrano due quasar, ma sono due immagini dello stesso quasar. Si trova a circa 10-14 primi d'arco da NGC 3079 (le fonti non concordano sul valore) ed e' solo una coincidenza prospettica: i due oggetti non sono legati fisicamente.
+
+Distanze (da Wikipedia):
+  Quasar: redshift z = 1,41, circa 8,7 miliardi di anni luce
+  Galassia lente: redshift z = 0,355, circa 3,7 miliardi di anni luce
+  Separazione tra le due immagini: circa 6 secondi d'arco
+  Magnitudini apparenti: circa 16,7 (A) e 16,5 (B), cioe' circa 17
+
+Il fenomeno: la lente gravitazionale
+Tra noi e il quasar si trova una galassia ellittica (YGKOW G1), che fa parte di un ammasso di galassie. La sua massa curva lo spazio-tempo e devia la luce del quasar. La luce arriva a noi lungo due percorsi diversi, e vediamo due immagini dello stesso oggetto. La massa dell'ammasso contribuisce all'effetto e spiega la separazione insolitamente grande. Einstein aveva previsto questo effetto nel 1936 come conseguenza della Relativita' Generale.
+
+I due percorsi hanno lunghezze diverse (differenza di circa 1,1 anni luce), quindi la luce dell'immagine A arriva circa 417 giorni (circa 14 mesi) prima di quella dell'immagine B. Osservando le variazioni di luminosita' del quasar in entrambe le immagini si misura questo ritardo, che serve a stimare la costante di Hubble.
+
+Storia: e' stata la prima lente gravitazionale mai scoperta, nel 1979. Dennis Walsh, Robert Carswell e Ray Weymann, con il telescopio da 2,1 m di Kitt Peak, notarono due quasar vicini con spettri quasi identici e ipotizzarono che fossero la stessa sorgente. Poco dopo un getto radio fu trovato nell'immagine A con il VLA; nel 1983 osservazioni VLBI mostrarono due getti identici nelle due immagini, confermando l'interpretazione.
+
+Purtroppo nella mia foto le stelle non sono puntiformi perchè il Tdig non insegue bene e quindi le stelle sono tutte mosse e quindi allungate
+
+FONTI
+https://it.wikipedia.org/wiki/Doppio_Quasar
+https://www.astronomy.com/science/ngc-3079-and-q0957561/

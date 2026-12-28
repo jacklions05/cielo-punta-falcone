@@ -748,6 +748,57 @@
     "byte": 162661
    },
    {
+    "file": "NGC3079/J_NGC3079_2026-04-25.jpg",
+    "anteprima": "anteprime/J_NGC3079_2026-04-25.jpg",
+    "titolo": "J · TDIG, LRGB · 25 apr 2026 · 6 h 21",
+    "w": 6378,
+    "h": 4891,
+    "byte": 12518759,
+    "gruppo": "Versioni J",
+    "chi": "J",
+    "scheda": "NGC3079/J_NGC3079_testo.txt"
+   },
+   {
+    "file": "NGC3079/J_NGC3079_2026-04-25_mappa_con_nomi.jpg",
+    "anteprima": "anteprime/J_NGC3079_2026-04-25_mappa_con_nomi.jpg",
+    "titolo": "J · Con i nomi e lo zoom sul Twin Quasar",
+    "w": 6378,
+    "h": 4891,
+    "byte": 10176439,
+    "gruppo": "Versioni J",
+    "chi": "J"
+   },
+   {
+    "file": "NGC3079/J_NGC3079_2026-04-25_zoom_quasar.jpg",
+    "anteprima": "anteprime/J_NGC3079_2026-04-25_zoom_quasar.jpg",
+    "titolo": "J · Con lo zoom sul Twin Quasar, senza nomi",
+    "w": 6378,
+    "h": 4891,
+    "byte": 10033888,
+    "gruppo": "Versioni J",
+    "chi": "J"
+   },
+   {
+    "file": "NGC3079/J_TwinQuasar_2026-04-25_dettagli_binning.jpg",
+    "anteprima": "anteprime/J_TwinQuasar_2026-04-25_dettagli_binning.jpg",
+    "titolo": "J · Twin Quasar ingrandito, a binning 1, 2 e 4",
+    "w": 1900,
+    "h": 700,
+    "byte": 247002,
+    "gruppo": "Versioni J",
+    "chi": "J"
+   },
+   {
+    "file": "NGC3079/J_TwinQuasar_2026-04-25_cerchiato.jpg",
+    "anteprima": "anteprime/J_TwinQuasar_2026-04-25_cerchiato.jpg",
+    "titolo": "J · Twin Quasar cerchiato",
+    "w": 1126,
+    "h": 772,
+    "byte": 347705,
+    "gruppo": "Versioni J",
+    "chi": "J"
+   },
+   {
     "file": "NGC3079/NGC3079_prova_LRGB_2.jpg",
     "anteprima": "anteprime/NGC3079_prova_LRGB_2.jpg",
     "titolo": "Prima prova LRGB, seconda versione",
@@ -770,6 +821,10 @@
    {
     "file": "NGC3079/TwinQuasar_testo.txt",
     "titolo": "La storia del Twin Quasar"
+   },
+   {
+    "file": "NGC3079/J_NGC3079_testo.txt",
+    "titolo": "Il testo di J sulla foto e sul Twin Quasar"
    }
   ]
  },
