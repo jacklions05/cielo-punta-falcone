@@ -2515,6 +2515,36 @@
   "tipo": "Galassie",
   "foto": [
    {
+    "file": "NGC7331/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v1_naturale.jpg",
+    "anteprima": "anteprime/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v1_naturale.jpg",
+    "titolo": "J+C · TDIG, rifatta da prima della nitidezza, naturale · 28 dic 2026 · 4 h 03",
+    "w": 1977,
+    "h": 1604,
+    "byte": 827715,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
+    "file": "NGC7331/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v2_dettaglio.jpg",
+    "anteprima": "anteprime/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v2_dettaglio.jpg",
+    "titolo": "J+C · TDIG, rifatta da prima della nitidezza, più dettaglio · 28 dic 2026 · 4 h 03",
+    "w": 1977,
+    "h": 1604,
+    "byte": 833775,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
+    "file": "NGC7331/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v3_parti_deboli.jpg",
+    "anteprima": "anteprime/JC_NGC7331_2026-12-28_LRGB_4h03_TDIG_v3_parti_deboli.jpg",
+    "titolo": "J+C · TDIG, rifatta da prima della nitidezza, parti deboli in evidenza · 28 dic 2026 · 4 h 03",
+    "w": 1977,
+    "h": 1604,
+    "byte": 1023000,
+    "gruppo": "Foto",
+    "chi": "J+C"
+   },
+   {
     "file": "NGC7331/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
     "anteprima": "anteprime/NGC7331_v2_2026_LRGB_5h57_GSO-TDIG_1_base.jpg",
     "titolo": "Versione 2, GSO e TDIG insieme, nord in alto, base · 5 h 57",
