@@ -526,7 +526,7 @@
     "titolo": "Versione 8, rifatta da zero, base · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1224773,
+    "byte": 1160526,
     "gruppo": "Foto"
    },
    {
@@ -535,7 +535,7 @@
     "titolo": "Versione 8, rifatta da zero, meno stelle · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1196769,
+    "byte": 1128590,
     "gruppo": "Foto"
    },
    {
@@ -544,7 +544,7 @@
     "titolo": "Versione 8, rifatta da zero, cielo più scuro · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1147301,
+    "byte": 1092715,
     "gruppo": "Foto"
    },
    {
@@ -553,7 +553,7 @@
     "titolo": "Versione 8, rifatta da zero, più luminosa · 7 h 15",
     "w": 3776,
     "h": 3476,
-    "byte": 1342724,
+    "byte": 1270599,
     "gruppo": "Foto"
    },
    {
@@ -662,7 +662,7 @@
     "titolo": "Dettagli",
     "w": 2772,
     "h": 1716,
-    "byte": 450637
+    "byte": 440959
    }
   ],
   "testi": [
