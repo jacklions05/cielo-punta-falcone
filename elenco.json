@@ -4,6 +4,33 @@
   "nome": "M33, Galassia del Triangolo",
   "foto": [
    {
+    "file": "M33/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_1_tante_stelle.jpg",
+    "anteprima": "anteprime/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_1_tante_stelle.jpg",
+    "titolo": "Due telescopi uniti con Hα, tante stelle · 30 h 15",
+    "w": 3076,
+    "h": 3802,
+    "byte": 3560555,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M33/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_2_tantissime_stelle.jpg",
+    "anteprima": "anteprime/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_2_tantissime_stelle.jpg",
+    "titolo": "Due telescopi uniti con Hα, tantissime stelle · 30 h 15",
+    "w": 3076,
+    "h": 3802,
+    "byte": 3648406,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "M33/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_3_tante_stelle_luminosa.jpg",
+    "anteprima": "anteprime/M33_2026_LRGBHa_30h15_GSO_TDIG_v2_3_tante_stelle_luminosa.jpg",
+    "titolo": "Due telescopi uniti con Hα, tante stelle e più luminosa · 30 h 15",
+    "w": 3076,
+    "h": 3802,
+    "byte": 3793873,
+    "gruppo": "Foto"
+   },
+   {
     "file": "M33/M33_25h39_GSO_versione_8_bracci_e_colore_tante_stelle.jpg",
     "anteprima": "anteprime/M33_25h39_GSO_versione_8_bracci_e_colore_tante_stelle.jpg",
     "titolo": "GSO, bracci e colore, tante stelle · 25 h 39",
@@ -583,6 +610,26 @@
     "h": 3928,
     "byte": 2832050,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "M101/JC_M101_2026-12-28_con_luminanza_TDIG_1_naturale.jpg",
+    "anteprima": "anteprime/JC_M101_2026-12-28_con_luminanza_TDIG_1_naturale.jpg",
+    "titolo": "J+C · Versione J di dicembre con la luminanza del TDIG · 17 h 32",
+    "w": 3870,
+    "h": 3928,
+    "byte": 3965710,
+    "gruppo": "Versioni J",
+    "chi": "J+C"
+   },
+   {
+    "file": "M101/JC_M101_2026-12-28_con_luminanza_TDIG_2_piu_dettaglio.jpg",
+    "anteprima": "anteprime/JC_M101_2026-12-28_con_luminanza_TDIG_2_piu_dettaglio.jpg",
+    "titolo": "J+C · Versione J di dicembre con la luminanza del TDIG, polveri più marcate · 17 h 32",
+    "w": 3870,
+    "h": 3928,
+    "byte": 3965408,
+    "gruppo": "Versioni J",
+    "chi": "J+C"
    }
   ],
   "testi": [
@@ -1196,6 +1243,24 @@
   "nome": "Tripletto del Drago, NGC 5981, 5982 e 5985",
   "foto": [
    {
+    "file": "NGC5982/TriplettoDrago_8h54_GSO_v4a_naturale.jpg",
+    "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v4a_naturale.jpg",
+    "titolo": "Versione 4, galassia centrale senza grumi · 8 h 54",
+    "w": 3600,
+    "h": 2400,
+    "byte": 640350,
+    "gruppo": "Foto"
+   },
+   {
+    "file": "NGC5982/TriplettoDrago_8h54_GSO_v4b_cielo_scuro.jpg",
+    "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v4b_cielo_scuro.jpg",
+    "titolo": "Versione 4, cielo più scuro · 8 h 54",
+    "w": 3600,
+    "h": 2400,
+    "byte": 647461,
+    "gruppo": "Foto"
+   },
+   {
     "file": "NGC5982/TriplettoDrago_8h54_GSO_v3a_naturale.jpg",
     "anteprima": "anteprime/TriplettoDrago_8h54_GSO_v3a_naturale.jpg",
     "titolo": "Versione 3, naturale · 8 h 54",
@@ -1313,6 +1378,26 @@
     "h": 3693,
     "byte": 5024034,
     "gruppo": "Versioni J"
+   },
+   {
+    "file": "ABELL1656/J_ABELL1656_2026-12-14.jpg",
+    "anteprima": "anteprime/J_ABELL1656_2026-12-14.jpg",
+    "titolo": "J · Cielo pulito, fondo grigio · 14 dic 2026 · 15 h 27",
+    "w": 4055,
+    "h": 3845,
+    "byte": 3771441,
+    "gruppo": "Versioni J",
+    "chi": "J"
+   },
+   {
+    "file": "ABELL1656/J_ABELL1656_2026-12-24.jpg",
+    "anteprima": "anteprime/J_ABELL1656_2026-12-24.jpg",
+    "titolo": "J · Più stelle, cielo scuro · 24 dic 2026 · 15 h 27",
+    "w": 4055,
+    "h": 3845,
+    "byte": 4353185,
+    "gruppo": "Versioni J",
+    "chi": "J"
    },
    {
     "file": "ABELL1656/Abell1656_dettagli.jpg",
