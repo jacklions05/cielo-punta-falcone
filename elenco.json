@@ -417,6 +417,38 @@
   "nome": "M101, Galassia Girandola",
   "foto": [
    {
+    "file": "M101/M101_v5_RGB_16h02_ASI2600_GSO_1_base.jpg",
+    "anteprima": "anteprime/M101_v5_RGB_16h02_ASI2600_GSO_1_base.jpg",
+    "titolo": "Versione 5, sfumata (base) · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 3706471
+   },
+   {
+    "file": "M101/M101_v5_RGB_16h02_ASI2600_GSO_2_piu_morbida.jpg",
+    "anteprima": "anteprime/M101_v5_RGB_16h02_ASI2600_GSO_2_piu_morbida.jpg",
+    "titolo": "Versione 5, più morbida · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 3670247
+   },
+   {
+    "file": "M101/M101_v5_RGB_16h02_ASI2600_GSO_3_cielo_scuro.jpg",
+    "anteprima": "anteprime/M101_v5_RGB_16h02_ASI2600_GSO_3_cielo_scuro.jpg",
+    "titolo": "Versione 5, cielo più scuro · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 3549842
+   },
+   {
+    "file": "M101/M101_v5_RGB_16h02_ASI2600_GSO_4_meno_stelle.jpg",
+    "anteprima": "anteprime/M101_v5_RGB_16h02_ASI2600_GSO_4_meno_stelle.jpg",
+    "titolo": "Versione 5, meno stelle · 16 h 02",
+    "w": 3824,
+    "h": 3632,
+    "byte": 3691980
+   },
+   {
     "file": "M101/M101_LRGB_17h32_GSO_TDIG_v4a_naturale.jpg",
     "anteprima": "anteprime/M101_LRGB_17h32_GSO_TDIG_v4a_naturale.jpg",
     "titolo": "Versione 4, naturale, con luminanza · 17 h 32",
