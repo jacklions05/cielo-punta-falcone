@@ -3337,5 +3337,23 @@
     "gruppo": "Versioni J"
    }
   ]
+ },
+ 
+ {
+  "id": "SOLE",
+  "nome": "Sole, tramonto sull'Elba",
+  "tipo": "Sole",
+  "foto": [
+    {
+      "file": "Sole/tramonto_elba.mp4",
+      "anteprima": "Sole/tramonto_elba.jpg",
+      "titolo": "Tramonto sull'Elba · 28 dicembre 2026",
+      "w": 1920,
+      "h": 1080,
+      "byte": 17888905,
+      "video": true
+   }
+  ]
  }
+
 ]
